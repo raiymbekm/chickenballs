@@ -618,7 +618,7 @@ function mkDb(sb){const cols={};
 async function afterLogin(){
  const email=(session.user.email||'').toLowerCase();
  const{data,error}=await sb.from('members').select('handle').eq('email',email).maybeSingle();
- if(error||!data||!USERS[data.handle]){closeSheet();const s=sheet(`<h3>Not on the list</h3><p>${esc(email)} isn’t one of this board’s members. Ask Raim to add it, then sign in again.</p><div class="sfoot"><span class="sp"></span><button class="btn" type="button" id="z-o">Sign out</button></div>`,true);s.querySelector('#z-o').onclick=()=>sb.auth.signOut();return}
+ if(error||!data||!USERS[data.handle]){closeSheet();const s=sheet(error?`<h3>Couldn’t check membership</h3><p>Signed in as ${esc(email)}, but the members list couldn’t be read: ${esc(error.message||error.code||'unknown error')}.</p><p class="drv">If it says “permission denied”, run the grant lines from schema.sql in Supabase’s SQL Editor, then reload.</p>`:`<h3>Not on the list</h3><p>${esc(email)} isn’t one of this board’s members. Ask Raim to add it, then sign in again.</p>`<div class="sfoot"><span class="sp"></span><button class="btn" type="button" id="z-o">Sign out</button></div>`,true);s.querySelector('#z-o').onclick=()=>sb.auth.signOut();return}
  ME=data.handle;paintMe();closeSheet();
  db=mkDb(sb);
  assets={async upload(file){const ext=((file.name.match(/\.(\w{2,5})$/)||[,'jpg'])[1]).toLowerCase();const path=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.'+ext;const{error}=await sb.storage.from('covers').upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});if(error)throw error;return{id:path,url:SB_PUBLIC+path}}};

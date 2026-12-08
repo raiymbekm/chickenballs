@@ -40,6 +40,11 @@ create policy "members add"    on public.docs for insert to authenticated with c
 create policy "members change" on public.docs for update to authenticated using (public.is_member()) with check (public.is_member());
 create policy "members remove" on public.docs for delete to authenticated using (public.is_member());
 
+-- Let signed-in users reach the tables (the rules above still limit them to members).
+grant select, insert, update, delete on public.docs to authenticated;
+grant select on public.members to authenticated;
+grant execute on function public.is_member() to authenticated;
+
 -- Live updates between the two of you.
 do $$ begin
   alter publication supabase_realtime add table public.docs;
