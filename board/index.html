@@ -233,7 +233,7 @@ body.has-player main{padding-bottom:260px}
 .car::-webkit-scrollbar{display:none}
 .slide{flex:0 0 min(100%,600px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
 .slide .im{position:relative;aspect-ratio:1;background:#101010}
-.slide .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .ctag,.ctop{position:absolute;top:12px;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctag{left:12px;background:#101010;color:#F7F7F2}
 .ctop{right:12px;background:#27D47B;color:#101010}
@@ -412,7 +412,7 @@ const ACLS={'Fetch Quest':'a-fq','peacepipe04':'a-pp','Audionerds':'a-an','Epic 
 const al=a=>`<span class="al ${ACLS[a]||'a-un'}">${esc(a||'Unassigned')}</span>`;
 const LNK={spotify:'Spotify',appleMusic:'Apple Music',youtubeMusic:'YT Music',tidal:'TIDAL',amazonMusic:'Amazon',deezer:'Deezer'};
 const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
-const imgOk=s=>typeof s==='string'&&(/^\.\.\/assets\/artwork\/[\w.\-]+$/.test(s)||/^https:\/\/api\.blueprintstudio\.ai\/storage\/v1\/(object|render\/image)\/public\/asset-generator\/[\w\-\/.]+(\?width=\d+&quality=\d+)?$/.test(s)||(SB_PUBLIC&&s.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+$/.test(s)))?s:null;
+const imgOk=s=>typeof s==='string'&&(/^\.\.\/assets\/artwork\/[\w.\-]+$/.test(s)||/^https:\/\/api\.blueprintstudio\.ai\/storage\/v1\/(object|render\/image)\/public\/asset-generator\/[\w\-\/.]+(\?width=\d+(&height=\d+)?&quality=\d+)?$/.test(s)||(SB_PUBLIC&&s.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+$/.test(s)))?s:null;
 const STATUS={'':'No status',wip:'In progress',ready:'Ready',release:'Release it',shelf:'Shelved'};
 const who=(o)=>o&&USERS[o.by]?`<span class="who ${o.by}">${USERS[o.by].name} · ${ago(o.at)}</span>`:'';
 const uid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -536,7 +536,7 @@ $('#artbar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b
 /* ---------- cover concepts: swipe + vote ---------- */
 const BPS='https://api.blueprintstudio.ai/storage/v1/',BPP='asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/';
 const CC_BASE=[['c-kw-hand','s1','Knucke walking','Giant knuckle-walking hand on a wind-up music box','1796780507020-m7g505'],['c-kw-hall','s1','Knucke walking','Shadow in a midnight toy shop, glowing music box','1796780509136-twyt3o'],['c-lamia','s1','Lamia','Porcelain serpent ballerina on a music box','1796780509183-bym1xm'],['c-warpipe','s2','War pipe','Tank-pipe firing yellow smoke rings','1796780506931-2wybym'],['c-mastodon','s2','Mastodon','Charging mastodon in rave shades','1796780506995-09nha1'],['c-titanoboa','s2','Titanoboa','Giant snake coiled round a sound system','1796780509155-3t6dpg']]
- .map(([id,track,title,idea,f])=>({id,track,title,idea,full:BPS+'object/public/'+BPP+f+'.png',img:BPS+'render/image/public/'+BPP+f+'.png?width=1400&quality=80'}));
+ .map(([id,track,title,idea,f])=>({id,track,title,idea,full:BPS+'object/public/'+BPP+f+'.png',img:BPS+'render/image/public/'+BPP+f+'.png?width=1400&height=1400&quality=80'}));
 const VAL={love:2,maybe:1,nope:-1},VL={love:'Love it',maybe:'Maybe',nope:'Nope'};
 let CV={},CO={},ccT='';const CCI={};
 function concepts(){const out=CC_BASE.map(c=>({...c}));for(const[id,o]of Object.entries(CO)){if(!o||o.del||!imgOk(o.img))continue;out.push({id,track:o.track,title:o.title||'Untitled',idea:o.idea||'',img:o.img,full:o.img,up:1})}return out}
