@@ -101,6 +101,10 @@ input[type=search]{flex:1 1 200px}
 .sched>.card{flex:0 0 min(88%,560px);scroll-snap-align:start}
 .sched>.empty{flex:1}
 .shnav{display:flex;gap:8px;align-items:center}
+@media(pointer:fine){.hist,.sched,.car{cursor:grab}}
+.hist.dragging,.sched.dragging,.car.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.hist.dragging *,.sched.dragging *,.car.dragging *{pointer-events:none}
+.hist img,.car img,.sched img{-webkit-user-drag:none;user-select:none}
 .card{border-radius:28px;padding:20px;background:var(--soft);border:3px solid transparent;position:relative}
 .card.next{background:var(--green);color:#101010}
 .card[data-by=adli]{border-color:var(--adli)}.card[data-by=raim]{border-color:var(--raim)}
@@ -494,6 +498,19 @@ addEventListener('hashchange',route);
 const days=s=>Math.round((pd(s)-TODAY)/864e5);
 function figs(){if(!$('#figs'))return;const I=items(),rel=I.filter(x=>x.kind==='released'),eps=new Set(rel.map(x=>x.ep).filter(e=>e&&e!=='Single')),nx=I.filter(x=>x.kind==='scheduled'&&x.d&&days(x.d)>=0).sort((a,b)=>a.d.localeCompare(b.d))[0];
  $('#figs').innerHTML=[[rel.length,'released tracks'],[eps.size,'EPs'],[I.filter(x=>x.kind==='unreleased').length,'unreleased'],[nx?days(nx.d)+' d':'—','to next drop']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
+/* drag to scroll with a mouse or trackpad; touch keeps the browser's own swipe */
+{const SEL='.hist,.sched,.car';let D=null;
+ const nearest=(el,x)=>{const kids=[...el.children].filter(c=>c.offsetWidth);let best=x,bd=1e9;for(const c of kids){const l=c.offsetLeft-el.offsetLeft;const d=Math.abs(l-x);if(d<bd){bd=d;best=l}}return best};
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||document.body.classList.contains('pen'))return;if(e.target.closest('input,textarea,select,label,[contenteditable]'))return;let el=e.target.closest(SEL);while(el&&el.scrollWidth<=el.clientWidth+2)el=el.parentElement?.closest(SEL);if(!el)return;
+  D={el,x:e.clientX,s:el.scrollLeft,moved:false,lx:e.clientX,lt:performance.now(),v:0,id:e.pointerId}});
+ document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.x;if(!D.moved){if(Math.abs(dx)<6)return;D.moved=true;D.el.classList.add('dragging');D.el.style.scrollSnapType='none';D.el.style.scrollBehavior='auto';try{D.el.setPointerCapture(e.pointerId)}catch(_){}}
+  const now=performance.now();D.v=(e.clientX-D.lx)/Math.max(1,now-D.lt);D.lx=e.clientX;D.lt=now;D.el.scrollLeft=D.s-dx;e.preventDefault()},{passive:false});
+ const end=e=>{if(!D||(e&&e.pointerId!==D.id))return;const{el,moved,v}=D;D=null;if(!moved)return;el.classList.remove('dragging');
+  const flung=el.scrollLeft-v*220,to=el.classList.contains('hist')?flung:nearest(el,flung);
+  el.style.scrollSnapType='';el.style.scrollBehavior='';el.scrollTo({left:Math.max(0,Math.min(el.scrollWidth-el.clientWidth,to)),behavior:'smooth'});
+  const stop=ev=>{ev.stopPropagation();ev.preventDefault()};window.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>window.removeEventListener('click',stop,{capture:true}),50)};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('dragstart',e=>{if(e.target.closest?.(SEL))e.preventDefault()})}
 let tlFirst=true;
 function timeline(){const box=$('#tlfig'),I=items(),by={};
  const add=(y,o)=>{(by[y]=by[y]||[]).push(o)};
