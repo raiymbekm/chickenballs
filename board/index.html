@@ -258,6 +258,13 @@ body.has-player main{padding-bottom:260px}
 .cin .slide{flex-basis:100%;border-radius:18px;color:var(--ink)}
 .cin .carnav{max-width:none}
 .card.next .cin .ccpos{color:#101010}
+.fin{font-weight:700;font-size:14px}
+.card.next .cin .drv{color:#101010;opacity:.75}
+.slide.final{flex:none;width:100%}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.files li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px}
+.files li>div{min-width:0;flex:1 1 180px}.files b{display:block;font-size:14px;overflow-wrap:anywhere}.files small{font-size:12px;color:var(--mute)}
+.upl{display:inline-grid;place-items:center;cursor:pointer}
 .card.next .dots button{background:rgba(16,16,16,.25)}.card.next .dots button.on{background:#101010}
 @media(max-width:700px){.lr{left:8px;right:64px;bottom:calc(8px + env(safe-area-inset-bottom,0px));grid-template-columns:64px minmax(0,1fr);grid-template-areas:"cov info" "tr tr" "seek seek";padding:10px 44px 10px 10px;border-radius:22px}.lr-cov{width:64px;height:64px}.lr-viz{display:none}.lr-tr{grid-auto-flow:column;justify-content:space-between;width:100%}.lr-info h3{font-size:18px}.lr-seek .lr-vol{width:64px}.lr.min{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"cov info tr"}.lr.min .lr-cov{width:44px;height:44px}.lr.min .lr-tr{width:auto}.lr-min{top:8px;right:8px}}
 /* sheets */
@@ -322,7 +329,7 @@ body.has-player main{padding-bottom:260px}
     <div class="sh"><h2>Unreleased</h2><button class="btn" data-add="unreleased">+ Add track</button></div>
     <p class="lead">Everything not officially out, from the site archive and the shared Drive folder.</p>
     <div class="bar"><input type="search" id="q" placeholder="Search titles" aria-label="Search titles"><select class="sel" id="fa" aria-label="Alias"></select><select class="sel" id="fs" aria-label="Status"><option value="">Any status</option><option value="none">No status</option><option value="wip">In progress</option><option value="ready">Ready</option><option value="release">Release it</option><option value="shelf">Shelved</option></select><button class="chip" id="fd" type="button">Shared Drive only</button></div>
-    <p class="drv" id="ucount"></p>
+    <p class="drv" id="drvsync" style="margin:0 0 4px"></p><p class="drv" id="ucount"></p>
     <div class="list" id="unrel"></div>
   </section>
   <section id="s-artwork" hidden>
@@ -443,14 +450,17 @@ function closeSheet(){scrim?.remove();scrim=null}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&scrim&&ME)closeSheet()});
 
 /* ---------- data ---------- */
+const DEFAULT_CHECKS=['Title final','Cover art','Uploaded to distributor','Teaser posted','Released','Added to chickenballsrecords.com'];
+const OLD_CHECKS={'Title final':'Title final','Mix & master done':null,'Cover art (3000 px, square)':'Cover art','Uploaded to distributor':'Uploaded to distributor','Added to chickenballsrecords.com':'Added to chickenballsrecords.com','Teaser posted':'Teaser posted'};
+function normChecks(ch){if(!Array.isArray(ch)||!ch.length||!ch.every(c=>Array.isArray(c)&&c[0] in OLD_CHECKS))return ch;const on={};ch.forEach(c=>{const k=OLD_CHECKS[c[0]];if(k&&c[1])on[k]=1});return DEFAULT_CHECKS.map(k=>[k,on[k]?1:0])}
 const SCHED_BASE=[
- {id:'s1',kind:'scheduled',t:'Knucke walking',alts:'Knucke walking / Lamia',d:'2026-12-16',au:'../assets/audio/scheduled/knucke-walking.mp3',a:'Fetch Quest',genre:'Deep dubstep with a creepy music-box melody',note:'Change title maybe, or keep the original.\nSpooky artwork.',checks:[['Title final',0],['Mix & master done',0],['Cover art (3000 px, square)',0],['Uploaded to distributor',0],['Added to chickenballsrecords.com',0],['Teaser posted',0]]},
- {id:'s2',kind:'scheduled',t:'War pipe',alts:'War pipe / Mastodon / Titanoboa',d:'2026-12-23',au:'../assets/audio/scheduled/war-pipe.mp3',a:'Fetch Quest',genre:'Jump-up DnB with uptempo hardstyle and an EDM melody',note:'Change title maybe.\n“War pipe” is more unusual and meme-y.',checks:[['Title final',0],['Mix & master done',0],['Cover art (3000 px, square)',0],['Uploaded to distributor',0],['Added to chickenballsrecords.com',0],['Teaser posted',0]]}
+ {id:'s1',kind:'scheduled',t:'Knucke walking',alts:'Knucke walking / Lamia',d:'2026-12-16',au:'../assets/audio/scheduled/knucke-walking.mp3',a:'Fetch Quest',genre:'Deep dubstep with a creepy music-box melody',note:'Change title maybe, or keep the original.\nSpooky artwork.',checks:DEFAULT_CHECKS.map(c=>[c,0])},
+ {id:'s2',kind:'scheduled',t:'War pipe',alts:'War pipe / Mastodon / Titanoboa',d:'2026-12-23',au:'../assets/audio/scheduled/war-pipe.mp3',a:'Fetch Quest',genre:'Jump-up DnB with uptempo hardstyle and an EDM melody',note:'Change title maybe.\n“War pipe” is more unusual and meme-y.',checks:DEFAULT_CHECKS.map(c=>[c,0])}
 ];
 const IDEA_BASE=[['Accord cigar 12','Thumbs up on the board'],['Universe trumpet 16','Thumbs up on the board'],['Calmness vape 24','Thumbs up on the board'],['A toast with cheese','“Past lives” EP idea · “Noice”'],['2 nerds in audio','“Past lives” EP idea · “Noice”'],['Fetch quests we did along the way','“Past lives” EP idea · “Noice”'],['Past lives','EP title idea'],['meatlick',''],['groin juice','“? xD”'],['Lil tractor',''],['Танец одного пакета','Doodle next to it'],['RnB swaga No.67 in D# minor','Marked “TOP”'],['Gods prank','Marked “like”'],['Big kahuna','“heck yeah”'],['Knucke walking','16 Dec single'],['Lamia','16 Dec single'],['War pipe','23 Dec single · “more unusual and meme-y”'],['Mastodon','23 Dec single'],['Titanoboa','23 Dec single']]
  .map(([t,n],i)=>{let h=7;for(const c of t)h=(h*31+c.codePointAt(0))>>>0;return{id:'i-'+(t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x')+'-'+h.toString(36),t,n,tier:'U',ord:i}});
 let BASE={},O={},IO={},INK={},PAD={text:''},db=null,dl=null,assets=null,live=false;
-function items(){const out=[];const ids=new Set([...Object.keys(BASE),...Object.keys(O)]);for(const id of ids){const b=BASE[id],o=O[id];if(!b&&!o)continue;const it={...(b||{}),...(o||{}),id};if(!it.kind||it.del)continue;it._o=o;out.push(it)}return out}
+function items(){const out=[];const ids=new Set([...Object.keys(BASE),...Object.keys(O)]);for(const id of ids){const b=BASE[id],o=O[id];if(!b&&!o)continue;const it={...(b||{}),...(o||{}),id};if(!it.kind||it.del)continue;if(it.kind==='scheduled')it.checks=normChecks(it.checks);it._o=o;out.push(it)}return out}
 function ideas(){const out=[];const ids=new Set([...IDEA_BASE.map(i=>i.id),...Object.keys(IO)]);for(const id of ids){const b=IDEA_BASE.find(i=>i.id===id),o=IO[id];const it={...(b||{}),...(o||{}),id};if(!it.t||it.del)continue;it._o=o;out.push(it)}return out}
 const queue={};
 async function write(col,id,data){if(!db)return;const k=col+'/'+id;const prev=queue[k]||Promise.resolve();queue[k]=prev.then(()=>db.collection(col).doc(id).set(data)).catch(()=>toast('Could not save, check your connection'));return queue[k]}
@@ -487,11 +497,12 @@ function renderSched(){const L=items().filter(x=>x.kind==='scheduled').sort((a,b
  LISTS.scheduled=L.map(x=>x.id);$('#sched').innerHTML=L.length?L.map((s,i)=>{const ch=Array.isArray(s.checks)?s.checks:[],done=ch.filter(c=>c[1]).length,d=s.d?days(s.d):null,opts=String(s.alts||'').split('/').map(x=>x.trim()).filter(Boolean),im=imgOk(s.img);
   return `<article class="card ${i===0?'next':''}" data-pid="${esc(s.id)}" data-by="${esc(s._o?.by||'')}">
    <div class="when"><b>${s.d?esc(pd(s.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'TBD'}</b><span>${d==null?'no date':d>0?'in '+d+' days':d===0?'today':Math.abs(d)+' days ago'}</span></div>
-   ${im?`<img class="cimg" src="${esc(im)}" alt="Cover">`:''}
+   ${im&&!s.coverFinal?`<img class="cimg" src="${esc(im)}" alt="Cover">`:''}
    <h3>${esc(s.t||'Untitled')}</h3>${al(s.a)} <span>${esc(s.genre||'')}</span>
    ${opts.length>1?`<div class="opts" role="group" aria-label="Pick the title">${opts.map(n=>`<button class="opt ${s.t===n?'on':''}" ${s.t===n&&USERS[s.pickBy]?`style="--pk:${USERS[s.pickBy].c}"`:''} data-pick="${esc(s.id)}" data-n="${esc(n)}" type="button">${esc(n)}</button>`).join('')}</div>`:''}
    ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
    ${ccCard(s)}
+   ${filesHtml(s)}
    <div class="checks">${ch.map((c,j)=>`<label><input type="checkbox" data-chk="${esc(s.id)}" data-j="${j}" ${c[1]?'checked':''}>${esc(c[0])}</label>`).join('')}</div>
    ${ch.length?`<div class="prog"><i style="width:${done/ch.length*100}%"></i></div>`:''}
    <div class="cfoot">${who(s._o)||'<span></span>'}<span class="acts">${playBtn(s,'scheduled')}<button class="ib" data-rel="${esc(s.id)}" type="button">Mark released</button><button class="ib" data-edit="${esc(s.id)}" type="button">Edit</button></span></div></article>`}).join(''):'<p class="empty">Nothing scheduled. Add the next release.</p>';L.forEach(s=>ccSync(s.id))}
@@ -541,16 +552,21 @@ const VAL={love:2,maybe:1,nope:-1},VL={love:'Love it',maybe:'Maybe',nope:'Nope'}
 let CV={},CO={},ccT='';const CCI={};
 function concepts(){const out=CC_BASE.filter(c=>!CO[c.id]?.del).map(c=>({...c}));for(const[id,o]of Object.entries(CO)){if(!o||o.del||CC_BASE.some(b=>b.id===id)||!imgOk(o.img))continue;out.push({id,track:o.track,title:o.title||'Untitled',idea:o.idea||'',img:o.img,full:o.img,up:1})}return out}
 const ccScore=id=>Object.keys(USERS).reduce((s,u)=>s+(VAL[CV[id]?.[u]]||0),0);
-const ccFor=k=>concepts().filter(c=>k==='art'?(!ccT||c.track===ccT):c.track===k);
+const ccFin=t=>!!items().find(x=>x.id===t&&x.coverFinal&&imgOk(x.img));
+const ccFor=k=>concepts().filter(c=>k==='art'?(!ccT||c.track===ccT)&&!ccFin(c.track):c.track===k);
 function ccLead(){const lead={};for(const c of concepts()){const s=ccScore(c.id);if(s>0&&(!lead[c.track]||s>lead[c.track].s))lead[c.track]={id:c.id,s}}return lead}
 function ccSlide(c,lead,inCard){const v=CV[c.id]||{},s=ccScore(c.id),mine=ME&&v[ME],tn=items().find(x=>x.id===c.track)?.t||'';
  return `<figure class="slide" data-cc="${esc(c.id)}"><div class="im"><img src="${esc(c.img)}" alt="${esc(c.title)} cover concept" loading="lazy" draggable="false"><span class="ctag">${inCard?esc(c.title):esc(tn)+' · '+esc(c.title)}</span>${lead[c.track]?.id===c.id?'<span class="ctop">Top pick</span>':''}</div>
   <div class="sb">${inCard?(c.idea?`<small>${esc(c.idea)}</small>`:''):`<div><h4>${esc(c.title)}</h4>${c.idea?`<small>${esc(c.idea)}</small>`:''}</div>`}
   <div class="votes" role="group" aria-label="Your vote">${Object.keys(VL).map(k=>`<button class="vb ${mine===k?'on':''}" data-vote="${esc(c.id)}" data-v="${k}" type="button" aria-pressed="${mine===k}">${VL[k]}</button>`).join('')}</div>
   <div class="tally">${Object.entries(USERS).map(([u,U])=>`<span style="--uc:${U.c}">${U.name}: ${v[u]?VL[v[u]]:'not voted'}</span>`).join('')}<b>Score ${s}</b></div>
-  <div class="cacts"><button class="ib" data-usecc="${esc(c.id)}" type="button">Use as cover</button><button class="ib" data-dlcc="${esc(c.id)}" type="button">Download full size</button><button class="ib" data-rmcc="${esc(c.id)}" type="button">Remove</button></div></div></figure>`}
+  <div class="cacts"><button class="ib" data-usecc="${esc(c.id)}" type="button">Finalize this cover</button><button class="ib" data-dlcc="${esc(c.id)}" type="button">Download full size</button><button class="ib" data-rmcc="${esc(c.id)}" type="button">Remove</button></div></div></figure>`}
 function ccNav(k){return `<div class="carnav" data-nav="${esc(k)}"><button class="ib" data-ccstep="-1" type="button" aria-label="Previous concept">←</button><div class="dots"></div><span class="ccpos"></span><button class="ib" data-ccstep="1" type="button" aria-label="Next concept">→</button></div>`}
-function ccCard(s){const L=ccFor(s.id),lead=ccLead();
+const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function filesHtml(s){const F=(Array.isArray(s.files)?s.files:[]).filter(f=>f&&typeof f.url==='string'&&SB_PUBLIC&&f.url.startsWith(SB_PUBLIC));
+ return `<div class="cin"><div class="cinh"><b>Files${F.length?' · '+F.length:''}</b><label class="ib upl">+ Upload file<input type="file" data-upf="${esc(s.id)}" hidden multiple></label></div>${F.length?`<ul class="files">${F.map(f=>{const aud=/\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(f.url),cur=s.au===f.url;return `<li><div><b>${esc(f.n)}</b><small>${esc(fmtSize(f.size||0))} · ${USERS[f.by]?`<span class="who ${f.by}">${USERS[f.by].name}</span> · `:''}${ago(f.at)}${cur?' · <strong>in player</strong>':''}</small></div><span class="acts">${aud&&!cur?`<button class="ib" data-fau="${esc(s.id)}" data-u="${esc(f.url)}" type="button">Use in player</button>`:''}<button class="ib" data-fdl="${esc(f.url)}" data-n="${esc(f.n)}" type="button">Download</button><button class="ib" data-fdel="${esc(s.id)}" data-u="${esc(f.url)}" type="button" aria-label="Delete ${esc(f.n)}">Delete</button></span></li>`}).join('')}</ul>`:'<p class="drv" style="margin:4px 0 0">Masters, stems, artwork, press shots: anything for this release.</p>'}</div>`}
+function ccCard(s){const im=imgOk(s.img);if(s.coverFinal&&im){const c=ccFind(s.coverFinal);return `<div class="cin"><div class="cinh"><b>Final cover</b><span class="fin">✓ Finalized${USERS[s.finBy]?' by '+USERS[s.finBy].name:''}</span></div><figure class="slide final"><div class="im"><img src="${esc(im)}" alt="Final cover for ${esc(s.t||'')}" loading="lazy"><span class="ctag">${esc(c?.title||s.t||'')}</span></div><div class="sb"><div class="cacts"><button class="ib" data-dlfin="${esc(s.id)}" type="button">Download full size</button><button class="ib" data-unfin="${esc(s.id)}" type="button">Reopen voting</button></div></div></figure></div>`}
+ const L=ccFor(s.id),lead=ccLead();
  return `<div class="cin"><div class="cinh"><b>Cover concepts</b><button class="ib" data-ccadd="${esc(s.id)}" type="button">+ Add</button></div>${L.length?`<div class="car" data-car="${esc(s.id)}" tabindex="0" aria-label="Cover concepts for ${esc(s.t||'this release')}">${L.map(c=>ccSlide(c,lead,1)).join('')}</div>${ccNav(s.id)}`:'<p class="drv" style="margin:4px 0 0">No concepts yet. Add one to vote on.</p>'}</div>`}
 const ccCar=k=>document.querySelector(`.car[data-car="${CSS.escape(k)}"]`);
 function ccSync(k){const car=ccCar(k);if(!car)return;const L=car.querySelectorAll('.slide'),nav=document.querySelector(`[data-nav="${CSS.escape(k)}"]`);
@@ -561,22 +577,31 @@ function ccGo(k,i){const car=ccCar(k);if(!car)return;const L=car.querySelectorAl
 function renderCC(){const car=$('#car');if(!car)return;const I=items(),all=concepts(),lead=ccLead();
  $('#ccbar').innerHTML=['',...new Set(all.map(c=>c.track))].map(t=>`<button class="chip ${ccT===t?'on':''}" data-cct="${esc(t)}" type="button">${esc(t?(I.find(x=>x.id===t)?.t||'Other'):'All')}</button>`).join('');
  const L=ccFor('art');car.innerHTML=L.length?L.map(c=>ccSlide(c,lead,0)).join(''):'<p class="empty">No concepts for this release yet. Add one.</p>';ccSync('art')}
+document.addEventListener('change',async e=>{const inp=e.target.closest?.('[data-upf]');if(!inp)return;const files=[...inp.files];inp.value='';if(!files.length||!needMe())return;if(!assets){toast('Uploading isn’t available here');return}
+ const id=inp.dataset.upf,lab=inp.closest('label');const done=[];for(const f of files){if(f.size>50*1048576){toast(f.name+' is over 50 MB, too big to upload here');continue}lab.firstChild.textContent='Uploading '+(done.length+1)+'/'+files.length+'…';try{const r=await assets.upload(f);done.push({n:f.name.slice(0,120),url:r.url,size:f.size,type:f.type,by:ME,at:Date.now()})}catch(err){toast('Upload failed: '+(err.message||err))}}
+ lab.firstChild.textContent='+ Upload file';if(!done.length)return;const it=items().find(x=>x.id===id);patchItem(id,{files:[...(Array.isArray(it?.files)?it.files:[]),...done]},'uploaded '+(done.length>1?done.length+' files':'“'+done[0].n+'”'));toast(done.length>1?done.length+' files uploaded':'File uploaded')});
 let ccs=0;document.addEventListener('scroll',e=>{const car=e.target;if(!car.dataset?.car)return;cancelAnimationFrame(ccs);ccs=requestAnimationFrame(()=>{const k=car.dataset.car,L=[...car.querySelectorAll('.slide')];if(!L.length)return;let best=0,bd=1e9;L.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-car.offsetLeft-car.scrollLeft);if(d<bd){bd=d;best=i}});if(best!==CCI[k]){CCI[k]=best;ccPaint(k)}})},{capture:true,passive:true});
 $('#ccbar').addEventListener('click',e=>{const b=e.target.closest('[data-cct]');if(b){ccT=b.dataset.cct;CCI.art=0;renderCC()}});
 addEventListener('keydown',e=>{if(scrim||e.target.closest?.('input,textarea,select,[contenteditable]'))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const car=e.target.closest?.('.car[data-car]'),k=car?car.dataset.car:TAB==='artwork'?'art':null;if(!k)return;e.preventDefault();ccGo(k,(CCI[k]||0)+(e.key==='ArrowRight'?1:-1))});
 const ccFind=id=>concepts().find(c=>c.id===id);
+async function saveUrl(u,name,keepName){const r=await fetch(u,{mode:'cors'});if(!r.ok)throw new Error(r.status);const b=await r.blob();const ext=(b.type.split('/')[1]||'bin').replace('jpeg','jpg').replace('mpeg','mp3');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=keepName?name:String(name).replace(/[^\w\- ]+/g,'')+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function ccBlob(c){const r=await fetch(c.full,{mode:'cors'});if(!r.ok)throw new Error(r.status);return r.blob()}
 const ccRefresh=()=>{renderSched();renderCC();renderFeed()};
 document.addEventListener('click',async e=>{
  const st=e.target.closest('[data-ccstep]');if(st){const k=st.closest('[data-nav]').dataset.nav;ccGo(k,(CCI[k]||0)+ +st.dataset.ccstep);return}
  const go=e.target.closest('[data-ccgo]');if(go){ccGo(go.closest('[data-nav]').dataset.nav,+go.dataset.ccgo);return}
  const ad=e.target.closest('[data-ccadd]');if(ad){ccAdd(ad.dataset.ccadd);return}
+ const fa=e.target.closest('[data-fau]');if(fa){patchItem(fa.dataset.fau,{au:fa.dataset.u},'set player audio to an uploaded file');toast('Player now uses this file');return}
+ const fd=e.target.closest('[data-fdl]');if(fd){toast('Preparing download…');try{await saveUrl(fd.dataset.fdl,fd.dataset.n,1)}catch(err){window.open(fd.dataset.fdl,'_blank','noopener')}return}
+ const fx=e.target.closest('[data-fdel]');if(fx){const it=items().find(x=>x.id===fx.dataset.fdel);if(!it)return;const before=Array.isArray(it.files)?it.files:[],gone=before.find(f=>f.url===fx.dataset.u);if(patchItem(it.id,{files:before.filter(f=>f.url!==fx.dataset.u),...(it.au===fx.dataset.u?{au:BASE[it.id]?.au||null}:{})},'deleted file “'+(gone?.n||'file')+'”'))undoBar('File deleted',()=>patchItem(it.id,{files:[...(items().find(x=>x.id===it.id)?.files||[]),gone]},'restored file “'+(gone?.n||'file')+'”'));return}
+ const uf=e.target.closest('[data-unfin]');if(uf){const it=items().find(x=>x.id===uf.dataset.unfin);if(it&&patchItem(it.id,{coverFinal:null},'reopened cover voting'))undoBar('Voting reopened for “'+(it.t||'release')+'”',()=>patchItem(it.id,{coverFinal:it.coverFinal},'finalized cover again'));return}
+ const df=e.target.closest('[data-dlfin]');if(df){const it=items().find(x=>x.id===df.dataset.dlfin);if(!it)return;const src=it.coverFull||ccFind(it.coverFinal)?.full||it.img;toast('Preparing download…');try{await saveUrl(src,(it.t||'cover')+' cover')}catch(err){window.open(src,'_blank','noopener')}return}
  const vb=e.target.closest('[data-vote]');if(vb){if(!needMe())return;const k=vb.closest('[data-car]')?.dataset.car,id=vb.dataset.vote,c=ccFind(id),o={...(CV[id]||{})},v=vb.dataset.v,set=o[ME]!==v;o[ME]=set?v:null;o.by=ME;o.at=Date.now();o.act=set?'voted '+VL[v]+' on cover':'cleared vote on cover';o.title=c?.title||'';CV[id]=o;write('cvotes',id,o);ccRefresh();if(set&&k&&(CCI[k]||0)<ccFor(k).length-1)setTimeout(()=>ccGo(k,(CCI[k]||0)+1),380);return}
- const dl2=e.target.closest('[data-dlcc]');if(dl2){const c=ccFind(dl2.dataset.dlcc);if(!c)return;toast('Preparing download…');try{const b=await ccBlob(c);const ext=(b.type.split('/')[1]||'png').replace('jpeg','jpg');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(c.title+' cover concept').replace(/[^\w\- ]+/g,'')+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(err){window.open(c.full,'_blank','noopener')}return}
+ const dl2=e.target.closest('[data-dlcc]');if(dl2){const c=ccFind(dl2.dataset.dlcc);if(!c)return;toast('Preparing download…');try{await saveUrl(c.full,c.title+' cover concept')}catch(err){window.open(c.full,'_blank','noopener')}return}
  const us=e.target.closest('[data-usecc]');if(us){if(!needMe())return;const c=ccFind(us.dataset.usecc);if(!c)return;const it=items().find(x=>x.id===c.track);if(!it){toast('That release isn’t on the board any more');return}
   us.disabled=true;us.textContent='Saving…';let url=c.img;
   if(!c.up&&assets){try{const b=await ccBlob(c);const r=await assets.upload(new File([b],c.id+'.png',{type:b.type||'image/png'}));url=r.url}catch(err){}}
-  patchItem(it.id,{img:url},'set cover to concept “'+c.title+'”');toast('Cover set for '+(it.t||'release'));return}
+  const ch=(it.checks||[]).map(x=>[...x]);const ci=ch.findIndex(x=>/^cover art/i.test(x[0]));if(ci>=0)ch[ci][1]=1;patchItem(it.id,{img:url,coverFinal:c.id,finBy:ME,coverFull:url===c.img?c.full:url,checks:ch},'finalized cover “'+c.title+'”');toast('Cover finalized for '+(it.t||'release'));return}
  const rm=e.target.closest('[data-rmcc]');if(rm){if(!needMe())return;const id=rm.dataset.rmcc,o={...(CO[id]||{}),title:CO[id]?.title||ccFind(id)?.title||'',del:true,by:ME,at:Date.now(),act:'removed cover concept'};CO[id]=o;write('concepts',id,o);ccRefresh();undoBar('Concept removed',()=>{const p={...CO[id],del:false,by:ME,at:Date.now(),act:'restored cover concept'};CO[id]=p;write('concepts',id,p);ccRefresh()})}});
 function ccAdd(pre){if(!needMe())return;const S=items().filter(x=>x.kind==='scheduled');pre=pre||ccT;
  const s=sheet(`<button class="ib shx" type="button" id="ccx" aria-label="Close">✕</button><h3>Add a cover concept</h3><form class="f" id="ccform"><label>Release<select id="cc-t">${S.map(x=>`<option value="${esc(x.id)}" ${x.id===pre?'selected':''}>${esc(x.t)}</option>`).join('')}</select></label><label>Concept name<input id="cc-n" required maxlength="80" placeholder="e.g. Snake on the decks"></label><label>Note<input id="cc-i" maxlength="160" placeholder="Optional"></label><label>Image (square works best)<input id="cc-f" type="file" accept="image/png,image/jpeg,image/webp" required></label><div class="sfoot"><span class="sp"></span><button class="btn ghost" type="button" id="ccc">Cancel</button><button class="btn" type="submit">Add</button></div></form>`);
@@ -587,7 +612,7 @@ function ccAdd(pre){if(!needMe())return;const S=items().filter(x=>x.kind==='sche
 /* ---------- edit sheet ---------- */
 const KINDS={scheduled:'Scheduled',released:'Released',unreleased:'Unreleased'};
 function openEdit(id,kind,draft){let it=id?items().find(x=>x.id===id):{kind,a:'Fetch Quest',t:''};if(!it)return;if(!ME){pickMe();return}
- if(draft)it={...it,...draft};const k=draft?.kind||it.kind,f=[];if(k==='scheduled'&&!Array.isArray(it.checks))it.checks=SCHED_BASE[0].checks.map(c=>[c[0],0]);
+ if(draft)it={...it,...draft};const k=draft?.kind||it.kind,f=[];if(k==='scheduled'&&!Array.isArray(it.checks))it.checks=DEFAULT_CHECKS.map(c=>[c,0]);
  f.push(`<label>Title<input id="e-t" value="${esc(it.t||'')}" maxlength="140" required></label>`);
  f.push(`<label>Section<span class="seg" role="group" aria-label="Section">${Object.entries(KINDS).map(([v,l])=>`<button type="button" class="chip ${v===k?'on':''}" data-kind="${v}">${l}</button>`).join('')}</span></label><label>Alias<select id="e-a">${ALIASES.map(a=>`<option ${a===(it.a||'Unassigned')?'selected':''}>${a}</option>`).join('')}</select></label>`);
  f.push(`<div class="r2"><label>${k==='released'?'Release date':k==='scheduled'?'Planned date':'Date'}<input type="date" id="e-d" value="${esc(it.d||'')}"></label><label>Length<input id="e-dur" value="${esc(it.dur||'')}" placeholder="3:20" maxlength="8"></label></div>`);
@@ -744,7 +769,7 @@ function maybeTag(sh,defText,tab,ref){const c=sh.querySelector('#x-tag');if(!c||
 const LISTS={};
 const PIC={play:'<path d="M7 4h4v3h4v3h4v4h-4v3h-4v3H7z"/>',pause:'<path d="M5 4h5v16H5zm9 0h5v16h-5z"/>',prev:'<path d="M4 5h3v14H4zm15 0v14h-4v-3h-4v-3H8v-2h3V8h4V5z"/>',next:'<path d="M17 5h3v14h-3zM5 5h4v3h4v3h3v2h-3v3H9v3H5z"/>',shuffle:'<path d="M3 6h5l8 12h4m-4-4 4 4-4 4M3 18h5L16 6h4m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/>',autoplay:'<path d="M3 3h18v4h-3V6H6v3H3zm18 9v9H3v-4h3v1h12v-6zM9 8h3v2h3v4h-3v2H9z"/>',repeat:'<path d="M5 7h14l-4-4m4 4-4 4M19 17H5l4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2"/>',repeat1:'<path d="M5 7h14l-4-4m4 4-4 4M19 17H5l4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 10h2v5h-2z"/>',minimize:'<path d="M4 15h16v3H4z"/>',expand:'<path d="M4 4h7v3H7v4H4zm9 0h7v7h-3V7h-4zM4 13h3v4h4v3H4zm13 0h3v7h-7v-3h4z"/>',mute:'<path d="M3 9h4V6h4V3h3v18h-3v-3H7v-3H3zM17 7h3v3h2v4h-2v3h-3v-3h2v-4h-2z"/>',muted:'<path d="M3 9h4V6h4V3h3v18h-3v-3H7v-3H3zm14 0h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z"/>',download:'<path d="M10 2h4v9h4v3h-3v3H9v-3H6v-3h4zM3 18h4v2h10v-2h4v5H3z"/>'};
 const pic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${PIC[n]}</svg>`;
-const audOk=u=>typeof u==='string'&&(/^\.\.\/assets\/audio\/[\w\-.\/]+\.mp3$/.test(u)||/^https:\/\/raw\.githubusercontent\.com\/raiymbekm\/chickenballs\/[\w\-.\/]+\.mp3$/.test(u))?u:null;
+const audOk=u=>typeof u==='string'&&(/^\.\.\/assets\/audio\/[\w\-.\/]+\.mp3$/.test(u)||/^https:\/\/raw\.githubusercontent\.com\/raiymbekm\/chickenballs\/[\w\-.\/]+\.mp3$/.test(u)||(SB_PUBLIC&&u.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(u)))?u:null;
 const P={id:null,q:null,queue:[],shuffle:false,autoplay:true,repeat:'off',min:false,ctx:null,an:null};
 const AL=new Audio(),AR=new Audio();AL.preload=AR.preload='metadata';let A=AL;
 try{const v=JSON.parse(localStorage.getItem('chicken-balls-volume')||'null');if(v&&Number.isFinite(v.volume)){AL.volume=AR.volume=v.volume;AL.muted=AR.muted=!!v.muted}}catch(e){}
@@ -809,11 +834,21 @@ function renderAll(){figs();timeline();nav();renderSched();renderReleased();rend
 $('#sw').innerHTML=[['Vivid violet','#6322F2','#F7F7F2'],['Cool green','#27D47B','#101010'],['Golden yellow','#FFC42E','#101010'],['Midpoint red','#F94A40','#101010'],['Blue','#2563EB','#F7F7F2'],['Near-black','#101010','#F7F7F2'],['Near-white','#F7F7F2','#101010']].map(([n,h,f])=>`<div style="background:${h};color:${f};${h==='#F7F7F2'?'outline:1px solid #d5d5cf':''}">${n}<small>${h}</small></div>`).join('');
 
 paintMe();
-fetch('tracks.json').then(r=>r.json()).then(T=>{
- for(const x of T){if(x.s==='official'&&x.a!=='Fetch Quest'&&x.a!=='peacepipe04')continue;BASE[x.id]={kind:x.s==='official'?'released':'unreleased',t:x.t,a:x.a,d:x.d,dur:x.dur,ep:x.ep||(x.s==='official'?'Single':''),img:x.img?x.img.replace(/^art\//,'../assets/artwork/'):null,links:x.links,au:x.au,drive:x.drive,yt:x.yt,shared:x.shared}}
- for(const s of SCHED_BASE)BASE[s.id]=s;
- route();renderAll();
-}).catch(()=>toast('The track list did not load. Reload the page.'));
+let loaded=false,lastLoad=0,SYNC=null;
+async function loadTracks(){lastLoad=Date.now();const nc='?t='+Math.floor(Date.now()/6e4);
+ const [T,C,S]=await Promise.all([fetch('tracks.json'+nc).then(r=>r.json()),fetch('../catalog.json'+nc).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('sync-status.json'+nc).then(r=>r.ok?r.json():null).catch(()=>null)]);
+ const NB={};
+ for(const x of T){if(x.s==='official'&&x.a!=='Fetch Quest'&&x.a!=='peacepipe04')continue;NB[x.id]={kind:x.s==='official'?'released':'unreleased',t:x.t,a:x.a,d:x.d,dur:x.dur,ep:x.ep||(x.s==='official'?'Single':''),img:x.img?x.img.replace(/^art\//,'../assets/artwork/'):null,links:x.links,au:x.au,drive:x.drive,yt:x.yt,shared:x.shared}}
+ /* the public site's catalog wins on release status, so tracks it marks official move to Released here too */
+ if(Array.isArray(C))for(const c of C){if(!c||typeof c.id!=='string')continue;const st=c.releaseStatus,mine=c.artist==='Fetch Quest'||c.artist==='peacepipe04',b=NB[c.id];
+  if(b){if(st==='official'&&mine&&b.kind!=='released'){b.kind='released';b.ep=b.ep||'Single'}if(st==='official'&&c.streamingLinks&&typeof c.streamingLinks==='object')b.links={...(b.links||{}),...c.streamingLinks};if(st==='official'&&(c.officialReleaseDate||c.releaseDate))b.d=c.officialReleaseDate||c.releaseDate}
+  else if(mine||st!=='official'){NB[c.id]={kind:st==='official'?'released':'unreleased',t:c.title,a:c.artist||'Unassigned',d:c.officialReleaseDate||c.releaseDate||null,dur:c.duration||null,ep:st==='official'?'Single':'',img:null,links:c.streamingLinks||{},au:typeof c.audio==='string'?'../'+c.audio:null,drive:c.drive||null,yt:c.youtube||null}}}
+ for(const s of SCHED_BASE)NB[s.id]=s;
+ BASE=NB;SYNC=S;loaded=true;paintSync();route();renderAll()}
+function paintSync(){const el=$('#drvsync');if(!el)return;el.textContent=SYNC&&SYNC.lastSync?`Drive folder last checked ${ago(Date.parse(SYNC.lastSync))}${SYNC.added&&SYNC.added.length?' · '+SYNC.added.length+' added that time':''} · checks every 3 hours`:''}
+loadTracks().catch(()=>toast('The track list did not load. Reload the page.'));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded&&Date.now()-lastLoad>120000)loadTracks().catch(()=>{})});
+setInterval(()=>{if(document.visibilityState==='visible'&&loaded)loadTracks().catch(()=>{})},10*6e4);
 
 /* ---------- standalone backend (Supabase) ---------- */
 dl={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
