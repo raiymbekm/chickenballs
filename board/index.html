@@ -226,6 +226,32 @@ body.has-player main{padding-bottom:260px}
 .fwrap{position:relative;display:block}
 .fplay{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:7px;border:0;background:#27D47B;color:#101010;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .fplay svg{width:18px;height:18px}
+.cc{margin:0 0 32px}
+.cch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cch h3{font:800 24px/1.1 "Funnel Sans",Arial,sans-serif;letter-spacing:-.01em;margin:0;flex:1 1 auto}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(100%,600px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.slide .im{position:relative;aspect-ratio:1;background:#101010}
+.slide .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ctag,.ctop{position:absolute;top:12px;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctag{left:12px;background:#101010;color:#F7F7F2}
+.ctop{right:12px;background:#27D47B;color:#101010}
+.sb{padding:14px 16px 16px;display:grid;gap:12px}
+.sb h4{margin:0;font:700 20px/1.2 "Funnel Sans",Arial,sans-serif}
+.sb small{color:var(--mute);font-size:14px}
+.votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vb{min-height:52px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
+.vb.on{background:var(--me,var(--violet));border-color:var(--me,var(--violet));color:#fff}
+.tally{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.tally span{border:2px solid var(--uc);color:var(--ink);border-radius:999px;padding:3px 10px;font-weight:600;white-space:nowrap}
+.tally b{margin-left:auto;white-space:nowrap}
+.cacts{display:flex;gap:8px;flex-wrap:wrap}
+.carnav{display:flex;align-items:center;gap:10px;margin-top:12px;max-width:600px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots button{width:10px;height:10px;border-radius:5px;border:0;background:var(--line);padding:0;cursor:pointer}
+.dots button.on{background:var(--violet);width:26px}
+.ccpos{font-size:13px;color:var(--mute);white-space:nowrap}
 @media(max-width:700px){.lr{left:8px;right:64px;bottom:calc(8px + env(safe-area-inset-bottom,0px));grid-template-columns:64px minmax(0,1fr);grid-template-areas:"cov info" "tr tr" "seek seek";padding:10px 44px 10px 10px;border-radius:22px}.lr-cov{width:64px;height:64px}.lr-viz{display:none}.lr-tr{grid-auto-flow:column;justify-content:space-between;width:100%}.lr-info h3{font-size:18px}.lr-seek .lr-vol{width:64px}.lr.min{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"cov info tr"}.lr.min .lr-cov{width:44px;height:44px}.lr.min .lr-tr{width:auto}.lr-min{top:8px;right:8px}}
 /* sheets */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:flex;align-items:flex-end;justify-content:center}
@@ -295,6 +321,14 @@ body.has-player main{padding-bottom:260px}
   <section id="s-artwork" hidden>
     <div class="sh"><h2>Artwork</h2></div>
     <p class="lead">Every cover on file. Tap one to open its track; add covers from a track’s edit sheet.</p>
+    <div class="cc">
+      <div class="cch"><h3>Cover concepts</h3><button class="btn ghost" id="ccadd" type="button">+ Add concept</button></div>
+      <p class="drv" style="margin:0 0 10px">Swipe through, vote Love, Maybe or Nope, and the highest score for each single is marked Top pick. “Use as cover” saves the full-size image to that release.</p>
+      <div class="bar" id="ccbar"></div>
+      <div class="car" id="car" tabindex="0" aria-label="Cover concepts, swipe or use arrow keys"></div>
+      <div class="carnav"><button class="ib" id="ccprev" type="button" aria-label="Previous concept">←</button><div class="dots" id="ccdots"></div><span class="ccpos" id="ccpos"></span><button class="ib" id="ccnext" type="button" aria-label="Next concept">→</button></div>
+    </div>
+    <h3 style="font:800 24px/1.1 'Funnel Sans',Arial,sans-serif;margin:0 0 10px">All covers</h3>
     <div class="bar" id="artbar"></div>
     <div class="gal" id="gal"></div>
   </section>
@@ -371,7 +405,7 @@ const ACLS={'Fetch Quest':'a-fq','peacepipe04':'a-pp','Audionerds':'a-an','Epic 
 const al=a=>`<span class="al ${ACLS[a]||'a-un'}">${esc(a||'Unassigned')}</span>`;
 const LNK={spotify:'Spotify',appleMusic:'Apple Music',youtubeMusic:'YT Music',tidal:'TIDAL',amazonMusic:'Amazon',deezer:'Deezer'};
 const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
-const imgOk=s=>typeof s==='string'&&(/^\.\.\/assets\/artwork\/[\w.\-]+$/.test(s)||(SB_PUBLIC&&s.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+$/.test(s)))?s:null;
+const imgOk=s=>typeof s==='string'&&(/^\.\.\/assets\/artwork\/[\w.\-]+$/.test(s)||/^https:\/\/api\.blueprintstudio\.ai\/storage\/v1\/(object|render\/image)\/public\/asset-generator\/[\w\-\/.]+(\?width=\d+&quality=\d+)?$/.test(s)||(SB_PUBLIC&&s.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+$/.test(s)))?s:null;
 const STATUS={'':'No status',wip:'In progress',ready:'Ready',release:'Release it',shelf:'Shelved'};
 const who=(o)=>o&&USERS[o.by]?`<span class="who ${o.by}">${USERS[o.by].name} · ${ago(o.at)}</span>`:'';
 const uid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -491,6 +525,52 @@ function renderArt(){const all=items().filter(x=>imgOk(x.img));const as=[...new 
  $('#gal').innerHTML=(artA?'':miss)+L.map(x=>`<figure data-edit="${esc(x.id)}" data-pid="${esc(x.id)}"><span class="fwrap"><img src="${esc(x.img)}" alt="${esc(x.t)} cover" loading="lazy">${x.au?`<button class="fplay" type="button" data-play="${esc(x.id)}" data-q="artwork" aria-label="Play ${esc(x.t)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M7 4h4v3h4v3h4v4h-4v3h-4v3H7z"/></svg></button>`:''}</span><figcaption>${esc(x.ep&&x.ep!=='Single'?x.ep:x.t)}<span>${esc(x.a)}</span></figcaption></figure>`).join('')}
 $('#artbar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){artA=b.dataset.a;renderArt()}});
 
+/* ---------- cover concepts: swipe + vote ---------- */
+const BPS='https://api.blueprintstudio.ai/storage/v1/',BPP='asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/';
+const CC_BASE=[['c-kw-hand','s1','Knucke walking','Giant knuckle-walking hand on a wind-up music box','1796780507020-m7g505'],['c-kw-hall','s1','Knucke walking','Shadow in a midnight toy shop, glowing music box','1796780509136-twyt3o'],['c-lamia','s1','Lamia','Porcelain serpent ballerina on a music box','1796780509183-bym1xm'],['c-warpipe','s2','War pipe','Tank-pipe firing yellow smoke rings','1796780506931-2wybym'],['c-mastodon','s2','Mastodon','Charging mastodon in rave shades','1796780506995-09nha1'],['c-titanoboa','s2','Titanoboa','Giant snake coiled round a sound system','1796780509155-3t6dpg']]
+ .map(([id,track,title,idea,f])=>({id,track,title,idea,full:BPS+'object/public/'+BPP+f+'.png',img:BPS+'render/image/public/'+BPP+f+'.png?width=1400&quality=80'}));
+const VAL={love:2,maybe:1,nope:-1},VL={love:'Love it',maybe:'Maybe',nope:'Nope'};
+let CV={},CO={},ccT='',ccI=0;
+function concepts(){const out=CC_BASE.map(c=>({...c}));for(const[id,o]of Object.entries(CO)){if(!o||o.del||!imgOk(o.img))continue;out.push({id,track:o.track,title:o.title||'Untitled',idea:o.idea||'',img:o.img,full:o.img,up:1})}return out}
+const ccScore=id=>Object.keys(USERS).reduce((s,u)=>s+(VAL[CV[id]?.[u]]||0),0);
+function ccList(){return concepts().filter(c=>!ccT||c.track===ccT)}
+function renderCC(){const car=$('#car');if(!car)return;const I=items(),trk=id=>I.find(x=>x.id===id),all=concepts();
+ const tracks=[...new Set(all.map(c=>c.track))];
+ $('#ccbar').innerHTML=['',...tracks].map(t=>`<button class="chip ${ccT===t?'on':''}" data-cct="${esc(t)}" type="button">${esc(t?(trk(t)?.t||'Other'):'All')}</button>`).join('');
+ const L=ccList(),lead={};for(const c of all){const s=ccScore(c.id);if(s>0&&(!lead[c.track]||s>lead[c.track].s))lead[c.track]={id:c.id,s}}
+ if(ccI>=L.length)ccI=Math.max(0,L.length-1);
+ car.innerHTML=L.length?L.map(c=>{const v=CV[c.id]||{},s=ccScore(c.id),mine=ME&&v[ME];
+  return `<figure class="slide" data-cc="${esc(c.id)}"><div class="im"><img src="${esc(c.img)}" alt="${esc(c.title)} cover concept" loading="lazy" draggable="false"><span class="ctag">${esc(trk(c.track)?.t||'')} · ${esc(c.title)}</span>${lead[c.track]?.id===c.id?'<span class="ctop">Top pick</span>':''}</div>
+  <div class="sb"><div><h4>${esc(c.title)}</h4>${c.idea?`<small>${esc(c.idea)}</small>`:''}</div>
+  <div class="votes" role="group" aria-label="Your vote">${Object.keys(VL).map(k=>`<button class="vb ${mine===k?'on':''}" data-vote="${esc(c.id)}" data-v="${k}" type="button" aria-pressed="${mine===k}">${VL[k]}</button>`).join('')}</div>
+  <div class="tally">${Object.entries(USERS).map(([u,U])=>`<span style="--uc:${U.c}">${U.name}: ${v[u]?VL[v[u]]:'not voted'}</span>`).join('')}<b>Score ${s}</b></div>
+  <div class="cacts"><button class="ib" data-usecc="${esc(c.id)}" type="button">Use as cover</button><button class="ib" data-dlcc="${esc(c.id)}" type="button">Download full size</button>${c.up?`<button class="ib" data-rmcc="${esc(c.id)}" type="button">Remove</button>`:''}</div></div></figure>`}).join(''):'<p class="empty">No concepts for this release yet. Add one.</p>';
+ $('#ccdots').innerHTML=L.map((c,i)=>`<button type="button" data-ccgo="${i}" aria-label="Concept ${i+1}"></button>`).join('');
+ const sl=car.children[ccI];if(sl&&sl.classList.contains('slide'))car.scrollTo({left:sl.offsetLeft-car.offsetLeft,behavior:'instant'});
+ ccPaint()}
+function ccPaint(){const n=ccList().length;$('#ccpos').textContent=n?`${ccI+1} / ${n}`:'';[...$('#ccdots').children].forEach((b,i)=>b.classList.toggle('on',i===ccI))}
+function ccGo(i){const car=$('#car'),L=car.querySelectorAll('.slide');if(!L.length)return;ccI=Math.max(0,Math.min(L.length-1,i));car.scrollTo({left:L[ccI].offsetLeft-car.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});ccPaint()}
+let ccs=0;$('#car').addEventListener('scroll',e=>{cancelAnimationFrame(ccs);ccs=requestAnimationFrame(()=>{const car=e.target,L=[...car.querySelectorAll('.slide')];if(!L.length)return;let best=0,bd=1e9;L.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-car.offsetLeft-car.scrollLeft);if(d<bd){bd=d;best=i}});if(best!==ccI){ccI=best;ccPaint()}})},{passive:true});
+$('#ccprev').onclick=()=>ccGo(ccI-1);$('#ccnext').onclick=()=>ccGo(ccI+1);
+$('#ccdots').addEventListener('click',e=>{const b=e.target.closest('[data-ccgo]');if(b)ccGo(+b.dataset.ccgo)});
+$('#ccbar').addEventListener('click',e=>{const b=e.target.closest('[data-cct]');if(b){ccT=b.dataset.cct;ccI=0;renderCC()}});
+addEventListener('keydown',e=>{if(TAB!=='artwork'||scrim||e.target.closest?.('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowRight'){e.preventDefault();ccGo(ccI+1)}else if(e.key==='ArrowLeft'){e.preventDefault();ccGo(ccI-1)}});
+const ccFind=id=>concepts().find(c=>c.id===id);
+async function ccBlob(c){const r=await fetch(c.full,{mode:'cors'});if(!r.ok)throw new Error(r.status);return r.blob()}
+$('#car').addEventListener('click',async e=>{
+ const vb=e.target.closest('[data-vote]');if(vb){if(!needMe())return;const id=vb.dataset.vote,c=ccFind(id),o={...(CV[id]||{})},k=vb.dataset.v,set=o[ME]!==k;o[ME]=set?k:null;o.by=ME;o.at=Date.now();o.act=set?'voted '+VL[k]+' on cover':'cleared vote on cover';o.title=c?.title||'';CV[id]=o;write('cvotes',id,o);renderCC();renderFeed();if(set&&ccI<ccList().length-1)setTimeout(()=>ccGo(ccI+1),380);return}
+ const dl2=e.target.closest('[data-dlcc]');if(dl2){const c=ccFind(dl2.dataset.dlcc);if(!c)return;toast('Preparing download…');try{const b=await ccBlob(c);const ext=(b.type.split('/')[1]||'png').replace('jpeg','jpg');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(c.title+' cover concept').replace(/[^\w\- ]+/g,'')+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(err){window.open(c.full,'_blank','noopener')}return}
+ const us=e.target.closest('[data-usecc]');if(us){if(!needMe())return;const c=ccFind(us.dataset.usecc);if(!c)return;const it=items().find(x=>x.id===c.track);if(!it){toast('That release isn’t on the board any more');return}
+  us.disabled=true;us.textContent='Saving…';let url=c.img;
+  if(!c.up&&assets){try{const b=await ccBlob(c);const r=await assets.upload(new File([b],c.id+'.png',{type:b.type||'image/png'}));url=r.url}catch(err){}}
+  patchItem(it.id,{img:url},'set cover to concept “'+c.title+'”');toast('Cover set for '+(it.t||'release'));return}
+ const rm=e.target.closest('[data-rmcc]');if(rm){if(!needMe())return;const id=rm.dataset.rmcc,o={...(CO[id]||{}),del:true,by:ME,at:Date.now(),act:'removed cover concept'};CO[id]=o;write('concepts',id,o);renderCC();renderFeed();undoBar('Concept removed',()=>{const p={...CO[id],del:false,by:ME,at:Date.now(),act:'restored cover concept'};CO[id]=p;write('concepts',id,p);renderCC();renderFeed()})}});
+$('#ccadd').onclick=()=>{if(!needMe())return;const S=items().filter(x=>x.kind==='scheduled');
+ const s=sheet(`<button class="ib shx" type="button" id="ccx" aria-label="Close">✕</button><h3>Add a cover concept</h3><form class="f" id="ccform"><label>Release<select id="cc-t">${S.map(x=>`<option value="${esc(x.id)}" ${x.id===ccT?'selected':''}>${esc(x.t)}</option>`).join('')}</select></label><label>Concept name<input id="cc-n" required maxlength="80" placeholder="e.g. Snake on the decks"></label><label>Note<input id="cc-i" maxlength="160" placeholder="Optional"></label><label>Image (square works best)<input id="cc-f" type="file" accept="image/png,image/jpeg,image/webp" required></label><div class="sfoot"><span class="sp"></span><button class="btn ghost" type="button" id="ccc">Cancel</button><button class="btn" type="submit">Add</button></div></form>`);
+ s.querySelector('#ccx').onclick=s.querySelector('#ccc').onclick=closeSheet;
+ s.querySelector('#ccform').addEventListener('submit',async ev=>{ev.preventDefault();const f=s.querySelector('#cc-f').files[0];if(!f)return;if(!assets){toast('Uploading isn’t available here');return}const btn=ev.submitter||s.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Uploading…';
+  try{const r=await assets.upload(f);const id=uid(),o={track:s.querySelector('#cc-t').value,title:s.querySelector('#cc-n').value.trim(),idea:s.querySelector('#cc-i').value.trim(),img:r.url,by:ME,at:Date.now(),act:'added cover concept'};CO[id]=o;write('concepts',id,o);closeSheet();ccT=o.track;ccI=ccList().length-1;renderCC();renderFeed();toast('Concept added')}catch(err){btn.disabled=false;btn.textContent='Add';toast('Upload failed: '+(err.message||err))}})};
+
 /* ---------- edit sheet ---------- */
 const KINDS={scheduled:'Scheduled',released:'Released',unreleased:'Unreleased'};
 function openEdit(id,kind,draft){let it=id?items().find(x=>x.id===id):{kind,a:'Fetch Quest',t:''};if(!it)return;if(!ME){pickMe();return}
@@ -558,11 +638,13 @@ $('#tiers').addEventListener('keydown',e=>{const c=e.target.closest('.idea');if(
 /* ---------- activity ---------- */
 function renderFeed(){const ev=[];for(const[id,o]of Object.entries(O)){const it={...(BASE[id]||{}),...o};ev.push({by:o.by,at:o.at,txt:`${o.act||'edited'} · ${it.t||'a track'}`,id,del:o.del,c:'items'})}
  for(const[id,o]of Object.entries(IO)){const b=IDEA_BASE.find(i=>i.id===id);ev.push({by:o.by,at:o.at,txt:`${o.act||'moved'} idea · ${o.t||b?.t||''}`,id,del:o.del,c:'ideas'})}
+ for(const[id,o]of Object.entries(CV))if(o&&o.at)ev.push({by:o.by,at:o.at,txt:`${o.act||'voted on cover'} · ${o.title||ccFind(id)?.title||''}`});
+ for(const[id,o]of Object.entries(CO))if(o&&o.at)ev.push({by:o.by,at:o.at,txt:`${o.act||'added cover concept'} · ${o.title||''}`,id,del:o.del,c:'concepts'});
  if(PAD.at)ev.push({by:PAD.by,at:PAD.at,txt:'edited the notepad'});
  const ink=Object.values(INK);for(const u of Object.keys(USERS)){const mine=ink.filter(s=>s.by===u);if(mine.length)ev.push({by:u,at:Math.max(...mine.map(s=>s.at||0)),txt:`has ${mine.length} drawing${mine.length>1?'s':''} on the board`})}
  ev.sort((a,b)=>(b.at||0)-(a.at||0));
  $('#feed').innerHTML=ev.length?ev.slice(0,120).map(x=>`<div><span class="who ${esc(x.by)}">${esc(USERS[x.by]?.name||'Someone')}</span><span>${esc(x.txt)}</span>${x.del?`<button class="ib" data-restore="${esc(x.c)}|${esc(x.id)}" type="button">Restore</button>`:''}<time>${ago(x.at)}</time></div>`).join(''):'<p class="empty">No changes yet. Edits, moves and drawings will show here in each person’s colour.</p>'}
-$('#feed').addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(!b)return;const[c,id]=b.dataset.restore.split('|');if(c==='items')patchItem(id,{del:false},'restored');else patchIdea(id,{del:false},'restored')});
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(!b)return;const[c,id]=b.dataset.restore.split('|');if(c==='items')patchItem(id,{del:false},'restored');else if(c==='concepts'){if(!needMe())return;const o={...CO[id],del:false,by:ME,at:Date.now(),act:'restored cover concept'};CO[id]=o;write('concepts',id,o);renderCC();renderFeed()}else patchIdea(id,{del:false},'restored')});
 
 /* ---------- ink ---------- */
 const ink=$('#ink'),stage=$('#stage');let MODE=null;let cur=null,eraseHits=null;
@@ -710,7 +792,7 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&P.id&&!e.target.closest('inp
 if('mediaSession'in navigator){try{navigator.mediaSession.setActionHandler('play',toggle);navigator.mediaSession.setActionHandler('pause',toggle);navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('seekto',d=>{if(d.seekTime!=null)A.currentTime=d.seekTime})}catch(e){}}
 
 /* ---------- render all ---------- */
-function renderAll(){figs();timeline();nav();renderSched();renderReleased();renderUnreleased();renderArt();renderIdeas();renderFeed();renderInk();if(P.id)paintPlayer()}
+function renderAll(){figs();timeline();nav();renderSched();renderReleased();renderUnreleased();renderArt();renderCC();renderIdeas();renderFeed();renderInk();if(P.id)paintPlayer()}
 $('#sw').innerHTML=[['Vivid violet','#6322F2','#F7F7F2'],['Cool green','#27D47B','#101010'],['Golden yellow','#FFC42E','#101010'],['Midpoint red','#F94A40','#101010'],['Blue','#2563EB','#F7F7F2'],['Near-black','#101010','#F7F7F2'],['Near-white','#F7F7F2','#101010']].map(([n,h,f])=>`<div style="background:${h};color:${f};${h==='#F7F7F2'?'outline:1px solid #d5d5cf':''}">${n}<small>${h}</small></div>`).join('');
 
 paintMe();
@@ -744,7 +826,7 @@ async function afterLogin(){
  assets={async upload(file){const ext=((file.name.match(/\.(\w{2,5})$/)||[,'jpg'])[1]).toLowerCase();const path=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.'+ext;const{error}=await sb.storage.from('covers').upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});if(error)throw error;return{id:path,url:SB_PUBLIC+path}}};
  $('#sync').textContent='Connecting…';
  const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{live=true;const m={};s.docs.forEach(d=>m[d.id]=d.data());fn(m);if(Object.keys(BASE).length)rerender()},()=>{$('#sync').textContent='Could not reach shared data'});
- sub('items',m=>{O=m});sub('ideas',m=>{if(drag&&drag.on)return;IO=m});sub('ink',m=>{if(cur||eraseHits)return;INK=m});
+ sub('items',m=>{O=m});sub('cvotes',m=>{CV=m});sub('concepts',m=>{CO=m});sub('ideas',m=>{if(drag&&drag.on)return;IO=m});sub('ink',m=>{if(cur||eraseHits)return;INK=m});
  db.collection('chat').orderBy('at','desc').limit(200).onSnapshot(s=>{CHAT=s.docs.map(d=>d.data()).filter(m=>m&&m.text).reverse();renderChat()},()=>{});
  db.collection('notes').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());const fresh=Object.entries(m).filter(([id,n])=>notesReady&&!seenNotes.has(id)&&n.to===ME&&!n.read);fresh.forEach(([,n])=>toast((USERS[n.from]?.name||'Someone')+' tagged you: '+n.text));Object.keys(m).forEach(id=>seenNotes.add(id));notesReady=true;NOTES=m;renderBell()},()=>{});
  db.collection('pad').doc('main').onSnapshot(s=>{if(!s.exists)return;const d=s.data();PAD={text:String(d.text||''),by:d.by,at:d.at};if(Date.now()-typing>2500&&document.activeElement!==ta)ta.value=PAD.text;renderPadWho()},()=>{});
@@ -760,7 +842,7 @@ async function afterLogin(){
 /* ---------- import a backup from the old Claude board ---------- */
 $('#impf')?.addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!needMe())return;
  try{const j=JSON.parse(await f.text());if(j.format!=='cbr-board-backup'||!Array.isArray(j.rows))throw new Error('not a board backup');
-  const ok=new Set(['items','ideas','ink','chat','notes','pad']);const rows=j.rows.filter(r=>ok.has(r.col)&&typeof r.id==='string'&&/^[\w\-.~:@+]{1,200}$/.test(r.id)&&r.data&&typeof r.data==='object').map(r=>({col:r.col,id:r.id,data:r.data,updated_at:new Date().toISOString()}));
+  const ok=new Set(['items','ideas','ink','chat','notes','pad','cvotes','concepts']);const rows=j.rows.filter(r=>ok.has(r.col)&&typeof r.id==='string'&&/^[\w\-.~:@+]{1,200}$/.test(r.id)&&r.data&&typeof r.data==='object').map(r=>({col:r.col,id:r.id,data:r.data,updated_at:new Date().toISOString()}));
   for(let i=0;i<rows.length;i+=200){const{error}=await sb.from('docs').upsert(rows.slice(i,i+200));if(error)throw error}
   toast('Imported '+rows.length+' saved items. Reloading…');setTimeout(()=>location.reload(),1500)}catch(err){toast('Import failed: '+(err.message||err))}});
 let rr=0;function rerender(){cancelAnimationFrame(rr);rr=requestAnimationFrame(()=>{if(scrim&&scrim.querySelector('form'))return renderInk();renderAll()})}
