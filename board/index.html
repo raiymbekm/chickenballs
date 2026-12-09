@@ -40,7 +40,19 @@ h1{font:400 clamp(30px,5vw,52px)/.95 CB,"Barlow Condensed",Impact,sans-serif;mar
 .dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px "Funnel Sans";color:#fff;flex:none}
 .tl{background:#101010;color:#F7F7F2;padding-block:16px 12px}
 .tlh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
-.fig{position:relative;height:150px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hist{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent;padding-bottom:8px}
+.yr{flex:none;display:grid;grid-template-rows:auto auto;gap:8px;padding:0 14px;border-left:1px solid rgba(247,247,242,.18);scroll-snap-align:start}
+.yr:first-child{border-left:0;padding-left:0}
+.yr b{font:800 20px/1 "Funnel Sans",Arial,sans-serif;letter-spacing:-.01em}
+.yr b small{font:600 12px "Funnel Sans";opacity:.6;margin-left:6px;letter-spacing:0}
+.covs{display:flex;gap:6px}
+.hc{flex:none;width:76px;height:76px;padding:0;border:0;background:#6322F2;cursor:pointer;display:block;position:relative;overflow:hidden}
+.hc img{width:100%;height:100%;object-fit:cover;display:block}
+.hc.soon{background:#27D47B;outline:3px solid #27D47B;outline-offset:-3px;color:#101010;font:700 12px/1.15 "Funnel Sans";text-align:left;padding:6px}
+.hc.soon img{position:absolute;inset:0}
+.hc:focus-visible{outline:3px solid #FFC42E;outline-offset:2px}
+.tlnav{display:flex;gap:6px}
+.tlnav button{width:34px;height:34px;border-radius:8px;border:1px solid rgba(247,247,242,.3);background:none;color:#F7F7F2;cursor:pointer;font-size:16px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .in{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 nav .in::-webkit-scrollbar{display:none}
@@ -85,7 +97,10 @@ input[type=search]{flex:1 1 200px}
 .st[data-v=ready]{background:var(--green);color:#101010;border-color:var(--green)}
 .st[data-v=release]{background:var(--violet);color:#F7F7F2;border-color:var(--violet)}
 .st[data-v=shelf]{color:var(--mute)}
-.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.sched{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:10px;scrollbar-width:thin}
+.sched>.card{flex:0 0 min(88%,560px);scroll-snap-align:start}
+.sched>.empty{flex:1}
+.shnav{display:flex;gap:8px;align-items:center}
 .card{border-radius:28px;padding:20px;background:var(--soft);border:3px solid transparent;position:relative}
 .card.next{background:var(--green);color:#101010}
 .card[data-by=adli]{border-color:var(--adli)}.card[data-by=raim]{border-color:var(--raim)}
@@ -291,7 +306,7 @@ body.has-player main{padding-bottom:260px}
 .toast.show{opacity:1}
 .sync{font-size:13px;opacity:.85}
 @media(max-width:760px){.top .logo{width:60px}}
-@media(max-width:600px){.fab{width:48px;height:48px;font-size:19px}.row{grid-template-columns:44px minmax(0,1fr);}.row .acts{grid-column:1/-1;justify-content:flex-start}.cov,.ph{width:44px;height:44px}.fig{height:110px}.f .r2{grid-template-columns:1fr}.tier{grid-template-columns:44px minmax(0,1fr)}.tier>b{font-size:26px}}
+@media(max-width:600px){.fab{width:48px;height:48px;font-size:19px}.row{grid-template-columns:44px minmax(0,1fr);}.row .acts{grid-column:1/-1;justify-content:flex-start}.cov,.ph{width:44px;height:44px}.hc{width:60px;height:60px}.f .r2{grid-template-columns:1fr}.tier{grid-template-columns:44px minmax(0,1fr)}.tier>b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -302,15 +317,15 @@ body.has-player main{padding-bottom:260px}
   <div><h1>Chicken Balls Records</h1><p class="sub">Label board for Fetch Quest &amp; peacepipe04</p><button class="me" id="me" type="button"><span class="dot">?</span><span>Choose who you are</span></button><button class="bell" id="bell" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="badge" id="bellb" hidden></span></button></div>
 </div></header>
 <div class="tl pad"><div class="in">
-  <div class="tlh"><span><strong>Every official release</strong> · December drops in green</span><span class="sync" id="sync">Connecting…</span></div>
-  <div class="fig" id="tlfig"></div>
+  <div class="tlh"><span><strong>Release history</strong> <span class="sync" id="sync">Connecting…</span></span><span class="tlnav"><button type="button" data-tl="-1" aria-label="Scroll back">←</button><button type="button" data-tl="1" aria-label="Scroll forward">→</button></span></div>
+  <div class="hist" id="tlfig" tabindex="0" aria-label="Release covers by year"></div>
 </div></div>
 <nav class="pad"><div class="in" id="nav"></div></nav>
 <div id="stage">
 <svg id="ink" aria-hidden="true"></svg>
 <main class="pad"><div class="in">
   <section id="s-scheduled">
-    <div class="sh"><h2>Scheduled</h2><button class="btn" data-add="scheduled">+ Add release</button></div>
+    <div class="sh"><h2>Scheduled</h2><div class="shnav"><button class="ib" type="button" data-sch="-1" aria-label="Previous release">←</button><button class="ib" type="button" data-sch="1" aria-label="Next release">→</button><button class="btn" data-add="scheduled">+ Add release</button></div></div>
     <p class="lead">Tap a title option to pick it, tick steps as you go, or edit anything. Most distributors want files 1–3 weeks before release day.</p>
     <div class="sched" id="sched"></div>
   </section>
@@ -479,22 +494,21 @@ addEventListener('hashchange',route);
 const days=s=>Math.round((pd(s)-TODAY)/864e5);
 function figs(){if(!$('#figs'))return;const I=items(),rel=I.filter(x=>x.kind==='released'),eps=new Set(rel.map(x=>x.ep).filter(e=>e&&e!=='Single')),nx=I.filter(x=>x.kind==='scheduled'&&x.d&&days(x.d)>=0).sort((a,b)=>a.d.localeCompare(b.d))[0];
  $('#figs').innerHTML=[[rel.length,'released tracks'],[eps.size,'EPs'],[I.filter(x=>x.kind==='unreleased').length,'unreleased'],[nx?days(nx.d)+' d':'—','to next drop']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
-let tlro=null;
-function timeline(){const box=$('#tlfig'),I=items(),rel=I.filter(x=>x.kind==='released'&&x.d).sort((a,b)=>a.d.localeCompare(b.d)),sch=I.filter(x=>x.kind==='scheduled'&&x.d);
- const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const ys=[...rel,...sch].map(x=>pd(x.d).getFullYear());const y0=Math.min(2017,...ys),y1=Math.max(2026,...ys)+1.05,L=4,R=W-4;
-  const x=d=>{const t=pd(d);const v=t.getFullYear()+(t-new Date(t.getFullYear(),0,1))/31536e6;return L+(v-y0)/(y1-y0)*(R-L)};
-  const sz=Math.max(14,Math.min(28,W/40)),base=H-24;let out='',stack={};
-  for(let y=y0;y<y1-1;y++){const xx=x(y+'-01-01');out+=`<line x1="${xx}" x2="${xx}" y1="${base}" y2="${base+5}" stroke="#F7F7F2" stroke-opacity=".5"/>`;if(W>=560||y%2===1)out+=`<text x="${xx+3}" y="${H-3}" font-size="13" fill="#F7F7F2" fill-opacity=".75">${W<560?"'"+String(y).slice(2):y}</text>`}
-  out+=`<line x1="${L}" x2="${R}" y1="${base}" y2="${base}" stroke="#F7F7F2" stroke-opacity=".5"/>`;
-  const put=(t,fill)=>{let xx=Math.min(R-sz,Math.max(L,x(t.d)-sz/2));const slot=Math.round(xx/(sz*.9));stack[slot]=(stack[slot]||0)+1;const yy=Math.max(2,base-5-stack[slot]*(sz+3));const im=imgOk(t.img);
-   out+=fill?`<rect x="${xx}" y="${yy}" width="${sz}" height="${sz}" fill="${fill}"><title>${esc(t.t)} · ${fmt(t.d)}</title></rect>`:im?`<image href="${esc(im)}" x="${xx}" y="${yy}" width="${sz}" height="${sz}" preserveAspectRatio="xMidYMid slice"><title>${esc(t.t)} · ${fmt(t.d)}</title></image>`:`<rect x="${xx}" y="${yy}" width="${sz}" height="${sz}" fill="#6322F2"/>`};
-  rel.forEach(t=>put(t));sch.forEach(t=>put(t,'#27D47B'));
-  box.innerHTML=`<svg role="img" aria-label="Timeline of releases">${out}</svg>`};
- if(!tlro){tlro=new ResizeObserver(()=>timeline.d&&timeline.d());tlro.observe(box)}timeline.d=draw;draw()}
+let tlFirst=true;
+function timeline(){const box=$('#tlfig'),I=items(),by={};
+ const add=(y,o)=>{(by[y]=by[y]||[]).push(o)};
+ const rel=I.filter(x=>x.kind==='released'&&x.d).sort((a,b)=>a.d.localeCompare(b.d)),seen=new Set();
+ for(const t of rel){const im=imgOk(t.img),key=im||t.id;if(seen.has(key))continue;seen.add(key);add(pd(t.d).getFullYear(),{t,im,soon:0})}
+ for(const t of I.filter(x=>x.kind==='scheduled'&&x.d).sort((a,b)=>a.d.localeCompare(b.d)))add(pd(t.d).getFullYear(),{t,im:imgOk(t.img),soon:1});
+ const ys=Object.keys(by).map(Number).sort((a,b)=>a-b),keep=box.scrollLeft,atEnd=box.scrollLeft+box.clientWidth>=box.scrollWidth-8;
+ box.innerHTML=ys.map(y=>`<div class="yr"><b>${y}<small>${by[y].filter(o=>!o.soon).length||''}</small></b><div class="covs">${by[y].map(({t,im,soon})=>`<button type="button" class="hc ${soon?'soon':''}" data-edit="${esc(t.id)}" title="${esc(t.t)} · ${esc(fmt(t.d))}${soon?' · scheduled':''}" aria-label="${esc(t.t)}, ${esc(fmt(t.d))}">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:soon?esc(pd(t.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):''}</button>`).join('')}</div></div>`).join('');
+ if(tlFirst||atEnd){box.scrollLeft=box.scrollWidth;tlFirst=false}else box.scrollLeft=keep}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tl]');if(t){const b=$('#tlfig');b.scrollBy({left:+t.dataset.tl*b.clientWidth*.8,behavior:'smooth'});return}
+ const sc=e.target.closest('[data-sch]');if(sc){const b=$('#sched'),c=b.querySelector('.card');b.scrollBy({left:+sc.dataset.sch*((c?.offsetWidth||b.clientWidth)+16),behavior:'smooth'})}});
 
 /* ---------- scheduled ---------- */
 function renderSched(){const L=items().filter(x=>x.kind==='scheduled').sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'));
- LISTS.scheduled=L.map(x=>x.id);$('#sched').innerHTML=L.length?L.map((s,i)=>{const ch=Array.isArray(s.checks)?s.checks:[],done=ch.filter(c=>c[1]).length,d=s.d?days(s.d):null,opts=String(s.alts||'').split('/').map(x=>x.trim()).filter(Boolean),im=imgOk(s.img);
+ const sk=$('#sched').scrollLeft;LISTS.scheduled=L.map(x=>x.id);$('#sched').innerHTML=L.length?L.map((s,i)=>{const ch=Array.isArray(s.checks)?s.checks:[],done=ch.filter(c=>c[1]).length,d=s.d?days(s.d):null,opts=String(s.alts||'').split('/').map(x=>x.trim()).filter(Boolean),im=imgOk(s.img);
   return `<article class="card ${i===0?'next':''}" data-pid="${esc(s.id)}" data-by="${esc(s._o?.by||'')}">
    <div class="when"><b>${s.d?esc(pd(s.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'TBD'}</b><span>${d==null?'no date':d>0?'in '+d+' days':d===0?'today':Math.abs(d)+' days ago'}</span></div>
    ${im&&!s.coverFinal?`<img class="cimg" src="${esc(im)}" alt="Cover">`:''}
@@ -505,7 +519,7 @@ function renderSched(){const L=items().filter(x=>x.kind==='scheduled').sort((a,b
    ${filesHtml(s)}
    <div class="checks">${ch.map((c,j)=>`<label><input type="checkbox" data-chk="${esc(s.id)}" data-j="${j}" ${c[1]?'checked':''}>${esc(c[0])}</label>`).join('')}</div>
    ${ch.length?`<div class="prog"><i style="width:${done/ch.length*100}%"></i></div>`:''}
-   <div class="cfoot">${who(s._o)||'<span></span>'}<span class="acts">${playBtn(s,'scheduled')}<button class="ib" data-rel="${esc(s.id)}" type="button">Mark released</button><button class="ib" data-edit="${esc(s.id)}" type="button">Edit</button></span></div></article>`}).join(''):'<p class="empty">Nothing scheduled. Add the next release.</p>';L.forEach(s=>ccSync(s.id))}
+   <div class="cfoot">${who(s._o)||'<span></span>'}<span class="acts">${playBtn(s,'scheduled')}<button class="ib" data-rel="${esc(s.id)}" type="button">Mark released</button><button class="ib" data-edit="${esc(s.id)}" type="button">Edit</button></span></div></article>`}).join(''):'<p class="empty">Nothing scheduled. Add the next release.</p>';L.forEach(s=>ccSync(s.id));$('#sched').scrollLeft=sk}
 $('#sched').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){patchItem(p.dataset.pick,{t:p.dataset.n,pickBy:ME},'picked title “'+p.dataset.n+'”');return}
  const r=e.target.closest('[data-rel]');if(r){const id=r.dataset.rel,it=items().find(x=>x.id===id);if(patchItem(id,{kind:'released',ep:it?.ep||'Single'},'marked released'))undoBar('“'+(it?.t||'Track')+'” moved to Released',()=>patchItem(id,{kind:'scheduled'},'moved back to Scheduled'));return}});
 $('#sched').addEventListener('change',e=>{const c=e.target.closest('[data-chk]');if(!c)return;const it=items().find(x=>x.id===c.dataset.chk);const ch=(it.checks||[]).map(x=>[...x]);ch[+c.dataset.j][1]=c.checked?1:0;if(!patchItem(it.id,{checks:ch},(c.checked?'ticked “':'unticked “')+ch[+c.dataset.j][0]+'”'))c.checked=!c.checked});
