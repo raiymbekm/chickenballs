@@ -49,7 +49,7 @@ window.latestRelease = {
   "genre": "Electronic",
   "label": "Chicken Balls Records",
   "copyright": "© 2026 Chicken Balls Records ℗ 2026 Chicken Balls Records",
-  "artwork": "assets/artwork/uzi-boomstick-cover-3000.jpg",
+  "artwork": "assets/artwork/uzi-boomstick-cover-2026-12.jpg",
   "artworkNote": "High-resolution original cover supplied by the artist",
   "description": "UZI Boomstick, the new single from peacepipe04, released on Chicken Balls Records.",
   "descriptionSource": "Release information",

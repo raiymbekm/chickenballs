@@ -271,7 +271,7 @@ const artwork = {
   },
   "G1nBOYhlirA": {
     "title": "peacepipe04 - UZI Boomstick",
-    "artwork": "assets/artwork/uzi-boomstick-cover-3000.jpg",
+    "artwork": "assets/artwork/uzi-boomstick-cover-2026-12.jpg",
     "artworkSource": "Project owner",
     "provider": "Artist-supplied original",
     "verifiedAt": "2026-10-20"
