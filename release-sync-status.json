@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-10-22T09:33:15.101Z",
+  "checkedAt": "2026-12-13T15:04:58.223Z",
   "sources": [
     {
       "source": "YouTube peacepipe04",
@@ -9,7 +9,7 @@
     {
       "source": "YouTube Music Fetch Quest",
       "ok": false,
-      "detail": "No channel videos found"
+      "detail": "YouTube channel data missing"
     },
     {
       "source": "SoundCloud",
@@ -19,8 +19,8 @@
     {
       "source": "Spotify",
       "ok": true,
-      "detail": "Spotify: 8 releases checked, 8 verified releases (excluded titles skipped)"
+      "detail": "Spotify: 8 releases checked, 4 verified releases (excluded titles skipped)"
     }
   ],
-  "candidateCount": 17
+  "candidateCount": 13
 }
