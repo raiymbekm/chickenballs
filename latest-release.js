@@ -2,7 +2,7 @@ window.latestRelease = {
   "title": "Puppet Master",
   "id": "spotify-5HK2OL2RTGQmqXt9jahbWL",
   "duration": "3:07",
-  "durationSeconds": 187,
+  "durationSeconds": 187.25,
   "artist": "peacepipe04",
   "type": "Release",
   "releaseStatus": "official",
@@ -28,7 +28,7 @@ window.latestRelease = {
   "releaseDateSource": "Spotify release page",
   "officialReleaseDate": "2026-12-16",
   "officialReleaseDateSource": "Spotify release page",
-  "genre": null,
+  "genre": "Deep dubstep with a creepy music-box melody",
   "label": "Chicken Balls Records",
   "copyright": "© 2026 Chicken Balls Records ℗ 2026 Chicken Balls Records",
   "artwork": "assets/artwork/puppet-master-cover.jpg",
@@ -38,5 +38,11 @@ window.latestRelease = {
   "sourceUrl": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
   "verifiedAt": "2026-12-19",
   "featureColor": "purple",
-  "youtube": "_c1djWOISHg"
+  "youtube": "_c1djWOISHg",
+  "audio": "assets/audio/scheduled/knucke-walking.mp3",
+  "audioBytes": 7489884,
+  "audioBitrateKbps": 320,
+  "audioSha256": "b0a66abb98f9eb87e9ad037ae46a4c6b910ea86f7258e5793e49ca3a6e0d75d2",
+  "originalFilename": "knucke-walking.mp3",
+  "boardId": "s1"
 };
