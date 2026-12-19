@@ -8,8 +8,8 @@
 // featured as the latest release if it is the newest. Later runs keep adding
 // links as more services list the track, for 90 days after release.
 //
-// Needs the SUPABASE_SERVICE_KEY repository secret (Supabase → Project
-// Settings → API → service_role key). Without it the script does nothing.
+// Needs the SUPABASE_SERVICE_KEY repository secret: the project's secret API key
+// (Supabase → Project Settings → API Keys → Secret keys, starts with sb_secret_). Without it the script does nothing.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -48,7 +48,9 @@ const text = async url => (await get(url)).text();
 const json = async url => (await get(url)).json();
 
 // ---- Board ----
-const db = {apikey: key, Authorization: `Bearer ${key}`};
+// New-style Supabase secret keys (sb_secret_…) go in the apikey header only; a
+// legacy service_role key is a JWT and also goes in Authorization.
+const db = key.startsWith('sb_') ? {apikey: key} : {apikey: key, Authorization: `Bearer ${key}`};
 async function boardItems() {
   const response = await fetch(`${supabase}/rest/v1/docs?select=id,data&col=eq.items&limit=5000`, {headers: db, signal: AbortSignal.timeout(25000)});
   if (!response.ok) throw Error(`Board read failed: ${response.status} ${await response.text()}`);
