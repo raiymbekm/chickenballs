@@ -160,12 +160,12 @@ const artwork = {
   },
   "f0JpJon_YqM": {
     "title": "Angry Teenagers",
-    "artwork": "assets/artwork/drive-1RXBcv_NzsuEXv8oTsqB7D7VcshyZ_fDH.jpg",
-    "artworkSource": "https://drive.google.com/file/d/1RXBcv_NzsuEXv8oTsqB7D7VcshyZ_fDH/view?usp=drivesdk",
+    "artwork": "assets/artwork/drive-1V016dtM5o60T9ltksFG1rypDv_m3zngy.jpg",
+    "artworkSource": "https://drive.google.com/file/d/1V016dtM5o60T9ltksFG1rypDv_m3zngy/view?usp=drivesdk",
     "provider": "Label-supplied artwork",
     "missing": false,
-    "originalArtworkFilename": "Angry Teenagers - Cover final.jpg",
-    "driveFileId": "1RXBcv_NzsuEXv8oTsqB7D7VcshyZ_fDH"
+    "originalArtworkFilename": "Angry teenagers new.jpeg",
+    "driveFileId": "1V016dtM5o60T9ltksFG1rypDv_m3zngy"
   },
   "s4lCTG9Pzq4": {
     "title": "Trapwire",
@@ -592,14 +592,14 @@ const artwork = {
     "missing": true
   },
   "drive-1qGjOPDqB3Wf224F9IU_B2StYnIkogYMM": {
-    "artwork": "assets/artwork/drive-10J4WnXPPrMasxor1fI_EaVup7rRBThX3.jpg",
+    "artwork": "assets/artwork/drive-1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m.jpg",
     "source": "https://drive.google.com/file/d/1qGjOPDqB3Wf224F9IU_B2StYnIkogYMM/view?usp=drivesdk",
     "missing": false,
     "title": "WYCBA",
-    "artworkSource": "https://drive.google.com/file/d/10J4WnXPPrMasxor1fI_EaVup7rRBThX3/view?usp=drivesdk",
+    "artworkSource": "https://drive.google.com/file/d/1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m/view?usp=drivesdk",
     "provider": "Label-supplied artwork",
-    "originalArtworkFilename": "Fetch Quest - WYCBA - Cover final.jpg",
-    "driveFileId": "10J4WnXPPrMasxor1fI_EaVup7rRBThX3"
+    "originalArtworkFilename": "wycba new.jpg",
+    "driveFileId": "1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m"
   },
   "drive-1rIn_zRT1H1dT9oI2DGNjINC90cq0f38E": {
     "artwork": "assets/artwork/cover-not-on-file.svg",
