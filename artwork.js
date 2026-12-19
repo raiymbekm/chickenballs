@@ -1,4 +1,10 @@
 const artwork = {
+  "spotify-5HK2OL2RTGQmqXt9jahbWL": {
+    "title": "peacepipe04 - Puppet Master",
+    "artwork": "assets/artwork/puppet-master-cover.jpg",
+    "artworkSource": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
+    "provider": "Official release artwork"
+  },
   "dG6aKvJk3sM": {
     "title": "Vernyi",
     "artwork": "assets/artwork/drive-16Tt6JyDwxwYtlmF0IY6dlYp8hQQoYykQ.jpg",

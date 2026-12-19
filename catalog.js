@@ -1,5 +1,36 @@
 const catalog = [
   {
+    "title": "Puppet Master",
+    "id": "spotify-5HK2OL2RTGQmqXt9jahbWL",
+    "duration": "3:07",
+    "durationSeconds": 187,
+    "artist": "peacepipe04",
+    "type": "Release",
+    "releaseStatus": "official",
+    "spotify": "5HK2OL2RTGQmqXt9jahbWL",
+    "spotifyKind": "track",
+    "spotifyAlbum": "0k9L3rYxEaxPLB82XKJq1E",
+    "streamingLinks": {
+      "spotify": "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL"
+    },
+    "releaseVerification": {
+      "checkedAt": "2026-12-19",
+      "reason": "Exact title and artist verified on Spotify. Spotify confirms release date 16 December 2026 and Chicken Balls Records credits.",
+      "source": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
+      "sources": [
+        "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E"
+      ]
+    },
+    "releaseDate": "2026-12-16",
+    "releaseDateSource": "Spotify release page",
+    "officialReleaseDate": "2026-12-16",
+    "officialReleaseDateSource": "Spotify release page",
+    "genre": null,
+    "label": "Chicken Balls Records",
+    "copyright": "© 2026 Chicken Balls Records ℗ 2026 Chicken Balls Records",
+    "artwork": "assets/artwork/puppet-master-cover.jpg"
+  },
+  {
     "title": "Waverider",
     "id": "WrjCeMjexWc",
     "duration": "3:14",
