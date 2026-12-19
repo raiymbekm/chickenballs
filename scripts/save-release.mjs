@@ -20,7 +20,7 @@ if (remoteHead() !== base) {
 } else {
   git('config', 'user.name', 'Chicken Balls release updater');
   git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com');
-  git('add', '*.html', '*.css', 'latest-release.json', 'latest-release.js', 'catalog.json', 'catalog.js', 'artwork.js', 'assets/artwork/', 'audio-upload-manifest.json', 'audio-import-audit.json', 'audio-import-audit.csv', 'assets/audio/drive-archive/');
+  git('add', '*.html', '*.css', 'latest-release.json', 'latest-release.js', 'catalog.json', 'catalog.js', 'artwork.js', 'assets/artwork/', 'assets/audio/board/', 'audio-upload-manifest.json', 'audio-import-audit.json', 'audio-import-audit.csv', 'assets/audio/drive-archive/');
   const diff = spawnSync('git', ['diff', '--cached', '--quiet']);
   if (diff.status === 0) {
     output(process.env.GITHUB_EVENT_NAME !== 'schedule');
