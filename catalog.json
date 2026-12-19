@@ -964,8 +964,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "Ruk54SRuRJg",
-    "audio": "assets/audio/platform-Ruk54SRuRJg.mp3",
-    "audioBytes": 5226429,
     "originalFilename": "peacepipe04 - Ian Oliver ft. Eastenders - Vino Vino_-_slowed w reverb.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=Ruk54SRuRJg",
@@ -978,8 +976,7 @@
     },
     "durationSeconds": 191.379,
     "releaseDate": "2026-09-19",
-    "releaseDateSource": "https://www.youtube.com/watch?v=Ruk54SRuRJg",
-    "audioBitrateKbps": 218
+    "releaseDateSource": "https://www.youtube.com/watch?v=Ruk54SRuRJg"
   },
   {
     "title": "generic indie pop song",
@@ -988,8 +985,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "oasfLfWYgTo",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1TyzUHLWybby4NPNgcZBQTxFaD_EcXwMv.mp3",
-    "audioBytes": 8354015,
     "originalFilename": "peacepipe04 - generic indie pop song.mp3",
     "audioSource": "https://www.youtube.com/watch?v=oasfLfWYgTo",
     "releaseStatus": "unofficial",
@@ -1002,8 +997,6 @@
     "durationSeconds": 208.849,
     "releaseDate": "2026-06-21",
     "drive": "https://drive.google.com/file/d/1TyzUHLWybby4NPNgcZBQTxFaD_EcXwMv/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "d7cc29f96aaeaf86ddc68d3d03ad87fe4f28e51052194216537e803c7dd86e9b",
     "archiveSources": [
       {
         "driveId": "1TyzUHLWybby4NPNgcZBQTxFaD_EcXwMv",
@@ -1020,8 +1013,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "Z6MmnzhYt7I",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1gMfudIIuyRE65N0sL85iQuBXIaWDrYEW.mp3",
-    "audioBytes": 5415762,
     "originalFilename": "the trashbird.mp3",
     "audioSource": "https://www.youtube.com/watch?v=Z6MmnzhYt7I",
     "releaseStatus": "unofficial",
@@ -1035,8 +1026,6 @@
     "releaseDate": "2026-05-09",
     "releaseDateSource": "https://www.youtube.com/watch?v=Z6MmnzhYt7I",
     "drive": "https://drive.google.com/file/d/1gMfudIIuyRE65N0sL85iQuBXIaWDrYEW/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "0f62ff20024df6bbec1dcefaa34e69b0a65c23c40d61c2fa2a9dd8a255f9ec3c",
     "archiveSources": [
       {
         "driveId": "1gMfudIIuyRE65N0sL85iQuBXIaWDrYEW",
@@ -1053,10 +1042,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "ZODS3DRGkhc",
-    "audio": "assets/audio/1lwZiPgcz-1PF-RVO4AzwHLEhjfJL3WUc.mp3",
     "drive": "https://drive.google.com/file/d/1lwZiPgcz-1PF-RVO4AzwHLEhjfJL3WUc/view?usp=drivesdk",
     "originalFilename": "Instrumental_Cupcakke - Duck Duck Goose peacepipe04 disco remix.mp3",
-    "audioBytes": 6001949,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1067,8 +1054,6 @@
     "durationSeconds": 150.047,
     "releaseDate": "2026-05-09",
     "releaseDateSource": "https://www.youtube.com/watch?v=ZODS3DRGkhc",
-    "audioBitrateKbps": 320,
-    "audioSha256": "350947b5cd22b41f10ec8f998d6298e52e7306ce42c160dd8bd2ed4ab6cd0a62",
     "archiveSources": [
       {
         "driveId": "1lwZiPgcz-1PF-RVO4AzwHLEhjfJL3WUc",
@@ -1085,10 +1070,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "4DikQvqlHYI",
-    "audio": "assets/audio/11KmavVwV2B3bz45uOEUph4G-I_9sFcLU.mp3",
     "drive": "https://drive.google.com/file/d/11KmavVwV2B3bz45uOEUph4G-I_9sFcLU/view?usp=drivesdk",
     "originalFilename": "Cupcakke - Duck Duck Goose peacepipe04 disco remix.mp3",
-    "audioBytes": 6195256,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1099,8 +1082,6 @@
     "durationSeconds": 154.88,
     "releaseDate": "2026-04-13",
     "releaseDateSource": "https://www.youtube.com/watch?v=4DikQvqlHYI",
-    "audioBitrateKbps": 320,
-    "audioSha256": "6296363aaf6d79592e24bf08a04a8e8bf5c763f5460e0aef1e1df75d9a9b386a",
     "archiveSources": [
       {
         "driveId": "11KmavVwV2B3bz45uOEUph4G-I_9sFcLU",
@@ -1117,10 +1098,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "h8mS3jgxp58",
-    "audio": "assets/audio/18WlrYhLvsZqqFJcSAichEuj0AVXO5VjT.mp3",
     "drive": "https://drive.google.com/file/d/18WlrYhLvsZqqFJcSAichEuj0AVXO5VjT/view?usp=drivesdk",
     "originalFilename": "Animals remix.mp3",
-    "audioBytes": 4889133,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1131,8 +1110,6 @@
     "durationSeconds": 122.227,
     "releaseDate": "2026-02-21",
     "releaseDateSource": "https://www.youtube.com/watch?v=h8mS3jgxp58",
-    "audioBitrateKbps": 320,
-    "audioSha256": "d1825046b5a5b573d4e152e41a71c9552f2f502b97b6a6c595f009a0dc0063dc",
     "archiveSources": [
       {
         "driveId": "18WlrYhLvsZqqFJcSAichEuj0AVXO5VjT",
@@ -1186,10 +1163,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "k9DkmBd2SFg",
-    "audio": "assets/audio/1P8pH3wu4Bm5bOPX7bk9KzPz1jgfgrnzR.mp3",
     "drive": "https://drive.google.com/file/d/1P8pH3wu4Bm5bOPX7bk9KzPz1jgfgrnzR/view?usp=drivesdk",
     "originalFilename": "Phil Fuldner - Miami Pop (peacepipe04 remix).mp3",
-    "audioBytes": 6078227,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1200,8 +1175,6 @@
     "durationSeconds": 151.954,
     "releaseDate": "2025-12-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=k9DkmBd2SFg",
-    "audioBitrateKbps": 320,
-    "audioSha256": "d2646ddcaaa9a1719fc035ad21ba0377699dbb1cbeef8c164ee97f51f264659e",
     "archiveSources": [
       {
         "driveId": "1P8pH3wu4Bm5bOPX7bk9KzPz1jgfgrnzR",
@@ -1218,10 +1191,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "ZAHhsKEW2jk",
-    "audio": "assets/audio/1Ni6SDJkM4WDSafBrux8DBZm8nXw3NtLa.mp3",
     "drive": "https://drive.google.com/file/d/1Ni6SDJkM4WDSafBrux8DBZm8nXw3NtLa/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - um jogo no paraiso_SPED UP.mp3",
-    "audioBytes": 7239109,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1232,8 +1203,6 @@
     "durationSeconds": 180.976,
     "releaseDate": "2025-11-13",
     "releaseDateSource": "https://www.youtube.com/watch?v=ZAHhsKEW2jk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "49acaa8bfa2ece80059ab0cfe0d0a592d426f7bf53f461aea0c42c4aa15b65d0",
     "archiveSources": [
       {
         "driveId": "1Ni6SDJkM4WDSafBrux8DBZm8nXw3NtLa",
@@ -1250,10 +1219,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "zB1mfz7o_-0",
-    "audio": "assets/audio/1SQRtHh-nH0mgMdWE0p8RFYmOHJ_NoQVZ.mp3",
     "drive": "https://drive.google.com/file/d/1SQRtHh-nH0mgMdWE0p8RFYmOHJ_NoQVZ/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - um jogo no paraiso.mp3",
-    "audioBytes": 8555680,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1264,8 +1231,6 @@
     "durationSeconds": 213.891,
     "releaseDate": "2025-11-11",
     "releaseDateSource": "https://www.youtube.com/watch?v=zB1mfz7o_-0",
-    "audioBitrateKbps": 320,
-    "audioSha256": "e4198c5f0e3a5cb8614cb258396ce9ee0799296018551c90baaa62e218ac8bb5",
     "archiveSources": [
       {
         "driveId": "1SQRtHh-nH0mgMdWE0p8RFYmOHJ_NoQVZ",
@@ -1282,10 +1247,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "GL55YP8_0E4",
-    "audio": "assets/audio/1i-MH0v35eHFjeIHpJJiQ9Fyj1zUr5wjN.mp3",
     "drive": "https://drive.google.com/file/d/1i-MH0v35eHFjeIHpJJiQ9Fyj1zUr5wjN/view?usp=drivesdk",
     "originalFilename": "Cupcakke - CPR but its 70s corno music_INSTRUMENTAL.mp3",
-    "audioBytes": 7488839,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1296,8 +1259,6 @@
     "durationSeconds": 187.22,
     "releaseDate": "2025-11-06",
     "releaseDateSource": "https://www.youtube.com/watch?v=GL55YP8_0E4",
-    "audioBitrateKbps": 320,
-    "audioSha256": "5efa4413bd27a42de1b3315fd2e0cfdde5b4de42159aa9c39ecc4edddbd908dc",
     "archiveSources": [
       {
         "driveId": "1i-MH0v35eHFjeIHpJJiQ9Fyj1zUr5wjN",
@@ -1314,10 +1275,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "ngFdLogRMtg",
-    "audio": "assets/audio/10i5S83Tww9JX4zEGZqTwNhMJi6wDJYOq.mp3",
     "drive": "https://drive.google.com/file/d/10i5S83Tww9JX4zEGZqTwNhMJi6wDJYOq/view?usp=drivesdk",
     "originalFilename": "Cupcakke - CPR but its 70s corno music.mp3",
-    "audioBytes": 7488839,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1328,8 +1287,6 @@
     "durationSeconds": 187.22,
     "releaseDate": "2025-10-11",
     "releaseDateSource": "https://www.youtube.com/watch?v=ngFdLogRMtg",
-    "audioBitrateKbps": 320,
-    "audioSha256": "280c9e801487e4a4d89d90676148c626a5b81d867c1ace1e853776a1fb0afb53",
     "archiveSources": [
       {
         "driveId": "10i5S83Tww9JX4zEGZqTwNhMJi6wDJYOq",
@@ -1346,8 +1303,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "p8XDTN84aKs",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1qXqk5dcgKeJjk_bwZe7qOivwEThicPjR.mp3",
-    "audioBytes": 10201394,
     "originalFilename": "naya - bubble town (peacepipe04 remix).mp3",
     "audioSource": "https://www.youtube.com/watch?v=p8XDTN84aKs",
     "releaseStatus": "unofficial",
@@ -1361,8 +1316,6 @@
     "releaseDate": "2025-07-28",
     "releaseDateSource": "https://www.youtube.com/watch?v=p8XDTN84aKs",
     "drive": "https://drive.google.com/file/d/1qXqk5dcgKeJjk_bwZe7qOivwEThicPjR/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "f4fa69b089a0bef3c4afa7d2a884a6ab45e711866d5d74cd28bf3cf40a527b69",
     "archiveSources": [
       {
         "driveId": "1qXqk5dcgKeJjk_bwZe7qOivwEThicPjR",
@@ -1379,10 +1332,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "T3e_CcZFl9w",
-    "audio": "assets/audio/15oyIgTutaewP4sC-Ipybq9-EX7BVbuE7.mp3",
     "drive": "https://drive.google.com/file/d/15oyIgTutaewP4sC-Ipybq9-EX7BVbuE7/view?usp=drivesdk",
     "originalFilename": "wipeout final pp04 remix.mp3",
-    "audioBytes": 4451321,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1393,8 +1344,6 @@
     "durationSeconds": 111.282,
     "releaseDate": "2025-07-15",
     "releaseDateSource": "https://www.youtube.com/watch?v=T3e_CcZFl9w",
-    "audioBitrateKbps": 320,
-    "audioSha256": "3568d8b73c85f6a391040882c1c678f0ed136147ee1a8879915eb82dec45f990",
     "archiveSources": [
       {
         "driveId": "15oyIgTutaewP4sC-Ipybq9-EX7BVbuE7",
@@ -1464,10 +1413,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "VHzt6B4mPl4",
-    "audio": "assets/audio/1skceFpjQ_E0n_Wx5t_NQVwZA5aUvkZhY.mp3",
     "drive": "https://drive.google.com/file/d/1skceFpjQ_E0n_Wx5t_NQVwZA5aUvkZhY/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - mad woman ting [ffll].mp3",
-    "audioBytes": 8981998,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1478,8 +1425,6 @@
     "durationSeconds": 224.549,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=VHzt6B4mPl4",
-    "audioBitrateKbps": 320,
-    "audioSha256": "c68e3e4bcc90aa0b407d73229c1be74ae7760ba3c5c21345a50499ef5e2b2626",
     "archiveSources": [
       {
         "driveId": "1skceFpjQ_E0n_Wx5t_NQVwZA5aUvkZhY",
@@ -1496,10 +1441,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "TXr-XnyhmzQ",
-    "audio": "assets/audio/1uVE_U4BtbIX4U3bPeKzZY4o0PXAs2xqN.mp3",
     "drive": "https://drive.google.com/file/d/1uVE_U4BtbIX4U3bPeKzZY4o0PXAs2xqN/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - a room of tools guided by marked knight [ffll].mp3",
-    "audioBytes": 8672709,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1510,8 +1453,6 @@
     "durationSeconds": 216.816,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=TXr-XnyhmzQ",
-    "audioBitrateKbps": 320,
-    "audioSha256": "e519551a8cf9e65fefd522c31f6024c1dfd8d244bdfcfb705a8813f4491e42f6",
     "archiveSources": [
       {
         "driveId": "1uVE_U4BtbIX4U3bPeKzZY4o0PXAs2xqN",
@@ -1528,10 +1469,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "ju_Drex7dG8",
-    "audio": "assets/audio/1XS8rW6VENFUvNPyfcLinHP2QRd0rVDEY.mp3",
     "drive": "https://drive.google.com/file/d/1XS8rW6VENFUvNPyfcLinHP2QRd0rVDEY/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - descendant decade [ffll].mp3",
-    "audioBytes": 8078162,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1542,8 +1481,6 @@
     "durationSeconds": 201.953,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=ju_Drex7dG8",
-    "audioBitrateKbps": 320,
-    "audioSha256": "ea2a8ac6a9eaa17e799b7669d6ba221a71a43acd1f96435a246cc72ec595773f",
     "archiveSources": [
       {
         "driveId": "1XS8rW6VENFUvNPyfcLinHP2QRd0rVDEY",
@@ -1560,10 +1497,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "xPmZbntLoDQ",
-    "audio": "assets/audio/19THyla51bqK_EMltZZ1nQy2iRnfATPMu.mp3",
     "drive": "https://drive.google.com/file/d/19THyla51bqK_EMltZZ1nQy2iRnfATPMu/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - ûëçåøßœîæ [ffll].mp3",
-    "audioBytes": 4201590,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1574,8 +1509,6 @@
     "durationSeconds": 105.038,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=xPmZbntLoDQ",
-    "audioBitrateKbps": 320,
-    "audioSha256": "4bd7779c5773ff871359f8e63edb542aaaefcd84b7d266d60cf884f09fd95443",
     "archiveSources": [
       {
         "driveId": "19THyla51bqK_EMltZZ1nQy2iRnfATPMu",
@@ -1592,10 +1525,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "lOeJPbG_mtw",
-    "audio": "assets/audio/1uyfUwfXk7CC15fL47rzKwOQuzdx-Xv0k.mp3",
     "drive": "https://drive.google.com/file/d/1uyfUwfXk7CC15fL47rzKwOQuzdx-Xv0k/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - ainsley kensington [ffll].mp3",
-    "audioBytes": 8207729,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1606,8 +1537,6 @@
     "durationSeconds": 205.192,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=lOeJPbG_mtw",
-    "audioBitrateKbps": 320,
-    "audioSha256": "257d2ba77b34a492bcb92a9348d4364e406110c1e602080a4b990060ecfb24b2",
     "archiveSources": [
       {
         "driveId": "1uyfUwfXk7CC15fL47rzKwOQuzdx-Xv0k",
@@ -1758,8 +1687,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "AF9uT6lS8rI",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1bpJ_KMI7OKsKYpWf2XSUinUNjsGmqofg.mp3",
-    "audioBytes": 13127123,
     "originalFilename": "Audionerds - I HOUSE U.mp3",
     "audioSource": "https://www.youtube.com/watch?v=AF9uT6lS8rI",
     "releaseStatus": "unofficial",
@@ -1773,8 +1700,6 @@
     "releaseDate": "2025-04-04",
     "releaseDateSource": "https://www.youtube.com/watch?v=AF9uT6lS8rI",
     "drive": "https://drive.google.com/file/d/1bpJ_KMI7OKsKYpWf2XSUinUNjsGmqofg/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "678be6a7fffacfe9f1c7403b3d27335a2898fd23ca30949e2bf52ad8ae021410",
     "archiveSources": [
       {
         "driveId": "1bpJ_KMI7OKsKYpWf2XSUinUNjsGmqofg",
@@ -1970,8 +1895,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "MkgNTNv5Bhw",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1usWl6aPdz9qIbZOeNlBP__0Hz6WFv2jz.mp3",
-    "audioBytes": 4219368,
     "originalFilename": "Soulja Boy X Wide Putin.mp3",
     "audioSource": "https://www.youtube.com/watch?v=MkgNTNv5Bhw",
     "releaseStatus": "unofficial",
@@ -1985,8 +1908,6 @@
     "releaseDate": "2025-02-28",
     "releaseDateSource": "https://www.youtube.com/watch?v=MkgNTNv5Bhw",
     "drive": "https://drive.google.com/file/d/1usWl6aPdz9qIbZOeNlBP__0Hz6WFv2jz/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "843ad31fd2026e33a2c1cd9da947af6d6ca741660c229985652d638df161aa4b",
     "archiveSources": [
       {
         "driveId": "1usWl6aPdz9qIbZOeNlBP__0Hz6WFv2jz",
@@ -2003,8 +1924,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "KV1enCR_pSA",
-    "audio": "assets/audio/platform-KV1enCR_pSA.mp3",
-    "audioBytes": 4395381,
     "originalFilename": "peacepipe04 - SexyBack but it’s only Timbaland.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=KV1enCR_pSA",
@@ -2017,8 +1936,7 @@
     },
     "durationSeconds": 196.975,
     "releaseDate": "2025-02-18",
-    "releaseDateSource": "https://www.youtube.com/watch?v=KV1enCR_pSA",
-    "audioBitrateKbps": 178
+    "releaseDateSource": "https://www.youtube.com/watch?v=KV1enCR_pSA"
   },
   {
     "title": "Loompaskettee & Bandlez - Riddim Track (peacepipe04 carnival color rawstyle ReR)",
@@ -2027,10 +1945,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "JEctLae7BG0",
-    "audio": "assets/audio/1kvWaGTc-_Lb0bbdUyAL84ako7oSD5Z7D.mp3",
     "drive": "https://drive.google.com/file/d/1kvWaGTc-_Lb0bbdUyAL84ako7oSD5Z7D/view?usp=drivesdk",
     "originalFilename": "Loompaskettee & Bandlez - Riddim Track (peacepipe04 carnival color rawstyle rer).mp3",
-    "audioBytes": 5156627,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2041,8 +1957,6 @@
     "durationSeconds": 128.914,
     "releaseDate": "2025-02-01",
     "releaseDateSource": "https://www.youtube.com/watch?v=JEctLae7BG0",
-    "audioBitrateKbps": 320,
-    "audioSha256": "35a2ebab09c834782a6627a2eadecc6c540e7831495a4c23fe7536979c013789",
     "archiveSources": [
       {
         "driveId": "1kvWaGTc-_Lb0bbdUyAL84ako7oSD5Z7D",
@@ -2059,8 +1973,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "O0sTEAC7zsA",
-    "audio": "assets/audio/platform-O0sTEAC7zsA.mp3",
-    "audioBytes": 1298733,
     "originalFilename": "peacepipe04 - sigma boy 🗿 but it’s cheap orchestra.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=O0sTEAC7zsA",
@@ -2073,8 +1985,7 @@
     },
     "durationSeconds": 53.499,
     "releaseDate": "2025-01-26",
-    "releaseDateSource": "https://www.youtube.com/watch?v=O0sTEAC7zsA",
-    "audioBitrateKbps": 194
+    "releaseDateSource": "https://www.youtube.com/watch?v=O0sTEAC7zsA"
   },
   {
     "title": "epic cheesy toast - art of war (peacepipe04 art of peace recolor)",
@@ -2083,10 +1994,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "up0emSzVhuQ",
-    "audio": "assets/audio/1AO44wwveT8qkLuMthGv34Yl1VM0Psii5.mp3",
     "drive": "https://drive.google.com/file/d/1AO44wwveT8qkLuMthGv34Yl1VM0Psii5/view?usp=drivesdk",
     "originalFilename": "epic cheesy toast - art of war (peacepipe04 art of peace recolor).mp3",
-    "audioBytes": 6620529,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2097,8 +2006,6 @@
     "durationSeconds": 165.512,
     "releaseDate": "2025-01-12",
     "releaseDateSource": "https://www.youtube.com/watch?v=up0emSzVhuQ",
-    "audioBitrateKbps": 320,
-    "audioSha256": "7de0d948ad5046cfbd8e21294fc190ab0db5ded43e47483cf2bafef4ab75f16c",
     "archiveSources": [
       {
         "driveId": "1AO44wwveT8qkLuMthGv34Yl1VM0Psii5",
@@ -2115,8 +2022,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "7dySB-q3W1w",
-    "audio": "assets/audio/1A_eNHvinSMvKYUWH1WosPNZPlT9ypOWQ.mp3",
-    "audioBytes": 7825310,
     "originalFilename": "Мамбетский Мидтехно 08.mp3",
     "audioSource": "https://www.youtube.com/watch?v=7dySB-q3W1w",
     "releaseStatus": "unofficial",
@@ -2130,8 +2035,6 @@
     "releaseDate": "2025-01-02",
     "releaseDateSource": "https://www.youtube.com/watch?v=7dySB-q3W1w",
     "drive": "https://drive.google.com/file/d/1A_eNHvinSMvKYUWH1WosPNZPlT9ypOWQ/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "ce5501530d174afc82bfdbe291ca5a425f1ae3f8eb65f796b9485f216dc8dbc8",
     "archiveSources": [
       {
         "driveId": "1A_eNHvinSMvKYUWH1WosPNZPlT9ypOWQ",
@@ -2182,10 +2085,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "COEG8DylnGk",
-    "audio": "assets/audio/1_k9OPWQCXHEKLnILJZVIF2G8Wi-CQs6d.mp3",
     "drive": "https://drive.google.com/file/d/1_k9OPWQCXHEKLnILJZVIF2G8Wi-CQs6d/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - baccpacc.mp3",
-    "audioBytes": 8986192,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2196,8 +2097,6 @@
     "durationSeconds": 224.653,
     "releaseDate": "2024-12-16",
     "releaseDateSource": "https://www.youtube.com/watch?v=COEG8DylnGk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "8236ac84b6b2e55d10bd6cf03acba59d46236b44ff086b708776dd23e895ff9d",
     "archiveSources": [
       {
         "driveId": "1_k9OPWQCXHEKLnILJZVIF2G8Wi-CQs6d",
@@ -2214,8 +2113,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "HSOTOJjwgC8",
-    "audio": "assets/audio/1faWYK58pOnWbULvQEG_48ZMXUvi8WMpr.mp3",
-    "audioBytes": 9346682,
     "originalFilename": "Drum N Bass 03_final.mp3",
     "audioSource": "https://www.youtube.com/watch?v=HSOTOJjwgC8",
     "releaseStatus": "unofficial",
@@ -2229,8 +2126,6 @@
     "releaseDate": "2024-12-14",
     "releaseDateSource": "https://www.youtube.com/watch?v=HSOTOJjwgC8",
     "drive": "https://drive.google.com/file/d/1faWYK58pOnWbULvQEG_48ZMXUvi8WMpr/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "f63bc57f5c8b9eb9ced44af9f664642a1a8481c68ddf68636a16a3a3d1da9d91",
     "archiveSources": [
       {
         "driveId": "1faWYK58pOnWbULvQEG_48ZMXUvi8WMpr",
@@ -2280,8 +2175,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "GW5OeSKUGGE",
-    "audio": "assets/audio/platform-GW5OeSKUGGE.mp3",
-    "audioBytes": 3464397,
     "originalFilename": "peacepipe04 - i like trains 🚂 [ambient].mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=GW5OeSKUGGE",
@@ -2294,8 +2187,7 @@
     },
     "durationSeconds": 152.044,
     "releaseDate": "2024-11-30",
-    "releaseDateSource": "https://www.youtube.com/watch?v=GW5OeSKUGGE",
-    "audioBitrateKbps": 182
+    "releaseDateSource": "https://www.youtube.com/watch?v=GW5OeSKUGGE"
   },
   {
     "title": "lepidoptera 🦋",
@@ -2304,8 +2196,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "Gm4EFFE6PFM",
-    "audio": "assets/audio/platform-Gm4EFFE6PFM.mp3",
-    "audioBytes": 2830893,
     "originalFilename": "peacepipe04 - lepidoptera 🦋.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=Gm4EFFE6PFM",
@@ -2318,8 +2208,7 @@
     },
     "durationSeconds": 112.733,
     "releaseDate": "2024-11-27",
-    "releaseDateSource": "https://www.youtube.com/watch?v=Gm4EFFE6PFM",
-    "audioBitrateKbps": 200
+    "releaseDateSource": "https://www.youtube.com/watch?v=Gm4EFFE6PFM"
   },
   {
     "title": "sport 🏀🥊",
@@ -2328,8 +2217,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "sf4qEpelhqQ",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/18NJn4e8CF4Rc7rfKdp4Akgb6y22ch1Hi.mp3",
-    "audioBytes": 3484790,
     "originalFilename": "sports_1.mp3",
     "audioSource": "https://www.youtube.com/watch?v=sf4qEpelhqQ",
     "releaseStatus": "unofficial",
@@ -2343,8 +2230,6 @@
     "releaseDate": "2024-11-17",
     "releaseDateSource": "https://www.youtube.com/watch?v=sf4qEpelhqQ",
     "drive": "https://drive.google.com/file/d/18NJn4e8CF4Rc7rfKdp4Akgb6y22ch1Hi/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "19a6ab5b9007dcea9456e5fb87370d87154564b04bdfac7974906e6c93086f13",
     "archiveSources": [
       {
         "driveId": "18NJn4e8CF4Rc7rfKdp4Akgb6y22ch1Hi",
@@ -2613,8 +2498,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/cowboy-original-mix",
     "soundcloudId": 157018699,
     "releaseDate": "2014-07-02",
-    "audio": "assets/audio/platform-sc-157018699.mp3",
-    "audioBytes": 5671287,
     "originalFilename": "Epic Cheesy Toast - Cowboy.mp3",
     "audioNote": "MP3 listening copy from the project’s SoundCloud upload.",
     "audioSource": "https://soundcloud.com/fetchquest/cowboy-original-mix",
@@ -2625,8 +2508,7 @@
       "reason": "Owner confirmed this artist’s catalog is not yet officially distributed.",
       "source": "Project owner"
     },
-    "durationSeconds": 354.403,
-    "audioBitrateKbps": 128
+    "durationSeconds": 354.403
   },
   {
     "id": "sc-151646095",
@@ -2637,8 +2519,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/cataclysm-preview-1",
     "soundcloudId": 151646095,
     "releaseDate": "2014-05-28",
-    "audio": "assets/audio/platform-sc-151646095.mp3",
-    "audioBytes": 786180,
     "originalFilename": "Epic Cheesy Toast - Cataclysm (Preview).mp3",
     "audioNote": "MP3 listening copy from the project’s SoundCloud upload.",
     "audioSource": "https://soundcloud.com/fetchquest/cataclysm-preview-1",
@@ -2649,8 +2529,7 @@
       "reason": "Owner confirmed this artist’s catalog is not yet officially distributed.",
       "source": "Project owner"
     },
-    "durationSeconds": 49.084,
-    "audioBitrateKbps": 128
+    "durationSeconds": 49.084
   },
   {
     "id": "sc-148327923",
@@ -2661,8 +2540,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/nerd-original-mix",
     "soundcloudId": 148327923,
     "releaseDate": "2014-05-07",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1YQC8Wg1qPkiHMqohEDi2CQvDlWv0CL2Z.mp3",
-    "audioBytes": 11627694,
     "originalFilename": "#NERD (self-mastered).mp3",
     "audioSource": "https://soundcloud.com/fetchquest/nerd-original-mix",
     "releaseStatus": "unofficial",
@@ -2674,8 +2551,6 @@
     },
     "durationSeconds": 290.691,
     "drive": "https://drive.google.com/file/d/1YQC8Wg1qPkiHMqohEDi2CQvDlWv0CL2Z/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "b333df05068b580e1e17152f8eb861c5bb00e80a97cfa31771d969e9e71f0b5c",
     "archiveSources": [
       {
         "driveId": "1YQC8Wg1qPkiHMqohEDi2CQvDlWv0CL2Z",
@@ -2700,8 +2575,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/popeska-feat-denny-white-heart",
     "soundcloudId": 143482171,
     "releaseDate": "2014-04-07",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1ma0EeWraivphpPSSSEJAJg93c93h3WxB.mp3",
-    "audioBytes": 11552461,
     "originalFilename": "Popeska ft. Denny White- Heart of Glass (ECT Remix).mp3",
     "audioSource": "https://soundcloud.com/fetchquest/popeska-feat-denny-white-heart",
     "releaseStatus": "unofficial",
@@ -2713,8 +2586,6 @@
     },
     "durationSeconds": 288.81,
     "drive": "https://drive.google.com/file/d/1ma0EeWraivphpPSSSEJAJg93c93h3WxB/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "6d1f754e60a66ccf8212f153d876365abff2994553b8c33d10bff0e8a3471be9",
     "archiveSources": [
       {
         "driveId": "1ma0EeWraivphpPSSSEJAJg93c93h3WxB",
@@ -2733,8 +2604,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/havoc-original-mix",
     "soundcloudId": 141846543,
     "releaseDate": "2014-03-28",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/10wZ7YBlC-p-ApIWdnWxS4OxuqLqMqlnw.mp3",
-    "audioBytes": 10508842,
     "originalFilename": "Epic Cheesy Toast - Havoc (Original Mix).mp3",
     "audioSource": "https://soundcloud.com/fetchquest/havoc-original-mix",
     "releaseStatus": "unofficial",
@@ -2746,8 +2615,6 @@
     },
     "durationSeconds": 246.309,
     "drive": "https://drive.google.com/file/d/10wZ7YBlC-p-ApIWdnWxS4OxuqLqMqlnw/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "b5dd6abb17d4061edc6b99d2c833a587659249877827e5e30942be063e41e2b6",
     "archiveSources": [
       {
         "driveId": "10wZ7YBlC-p-ApIWdnWxS4OxuqLqMqlnw",
@@ -2772,8 +2639,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/prmt-preview",
     "soundcloudId": 123517237,
     "releaseDate": "2013-12-06",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1IkfR18FhFs3FVb83CIk399JjUqx4OC3w.mp3",
-    "audioBytes": 6468741,
     "originalFilename": "PRMT Preview.mp3",
     "audioSource": "https://soundcloud.com/fetchquest/prmt-preview",
     "releaseStatus": "unofficial",
@@ -2785,8 +2650,6 @@
     },
     "durationSeconds": 135.053,
     "drive": "https://drive.google.com/file/d/1IkfR18FhFs3FVb83CIk399JjUqx4OC3w/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "f55fcc800c327c1de806366f230763c861e296c0c85e2b3ea20e5b6bf7b480dd",
     "archiveSources": [
       {
         "driveId": "1IkfR18FhFs3FVb83CIk399JjUqx4OC3w",
@@ -2805,8 +2668,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/kids-original-mix",
     "soundcloudId": 118080584,
     "releaseDate": "2013-11-01",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/16B_4VK1Pj-nd77yTB8GtIZ1JdSCzJfN5.mp3",
-    "audioBytes": 15634871,
     "originalFilename": "Kids.mp3",
     "audioSource": "https://soundcloud.com/fetchquest/kids-original-mix",
     "releaseStatus": "unofficial",
@@ -2818,8 +2679,6 @@
     },
     "durationSeconds": 243.644,
     "drive": "https://drive.google.com/file/d/16B_4VK1Pj-nd77yTB8GtIZ1JdSCzJfN5/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "b84c1adbb29b377e2f3b680db70b2da776db316552ad4ad423671692fbb24da9",
     "archiveSources": [
       {
         "driveId": "16B_4VK1Pj-nd77yTB8GtIZ1JdSCzJfN5",
@@ -2838,8 +2697,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/the-origin-of-life",
     "soundcloudId": 113620964,
     "releaseDate": "2013-10-03",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1IazbVm2OR_-0dLRh0ql3OtEFZM2GDPhf.mp3",
-    "audioBytes": 13483024,
     "originalFilename": "The Origin Of Life (Original Mix) [Self-Mastered].mp3",
     "audioSource": "https://soundcloud.com/fetchquest/the-origin-of-life",
     "releaseStatus": "unofficial",
@@ -2851,8 +2708,6 @@
     },
     "durationSeconds": 322.612,
     "drive": "https://drive.google.com/file/d/1IazbVm2OR_-0dLRh0ql3OtEFZM2GDPhf/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "16031c7724c40a06e2f80292454199f11ff6ca0e20480767d7eda69384f21df9",
     "archiveSources": [
       {
         "driveId": "1IazbVm2OR_-0dLRh0ql3OtEFZM2GDPhf",
@@ -2871,10 +2726,8 @@
     "soundcloud": "https://soundcloud.com/fetchquest/bonecrusher",
     "soundcloudId": 105887583,
     "releaseDate": "2013-08-17",
-    "audio": "assets/audio/0B6qg46ChnRO7eGV1UUFXMDVydk0.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7eGV1UUFXMDVydk0/view?usp=drivesdk&resourcekey=0-91mW5dj-LeerO3uVIBJ1rQ",
     "originalFilename": "Bonecrusher.mp3",
-    "audioBytes": 11701882,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2883,8 +2736,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 292.545,
-    "audioBitrateKbps": 320,
-    "audioSha256": "6feadec81fe28095621e663d3df95f50a0942dfd7c406fed2286ada72314de88",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7eGV1UUFXMDVydk0",
@@ -2903,10 +2754,8 @@
     "soundcloud": "https://soundcloud.com/fetchquest/epic-cheesy-toast-space-time",
     "soundcloudId": 78908151,
     "releaseDate": "2013-02-12",
-    "audio": "assets/audio/0B6qg46ChnRO7OGhqSkRWcWFKd1k.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7OGhqSkRWcWFKd1k/view?usp=drivesdk&resourcekey=0-IexnN_zso6vtvdumLLk8Qw",
     "originalFilename": "1. Space-Time Continuum.mp3",
-    "audioBytes": 12688275,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2915,8 +2764,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 316.918,
-    "audioBitrateKbps": 320,
-    "audioSha256": "6f0606c3fbbc0b5835fc5a5f5aa9bf2414ede68d8e07a486dcfd3386342796aa",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7OGhqSkRWcWFKd1k",
@@ -2933,10 +2780,8 @@
     "duration": "5:44",
     "type": "Early archive",
     "youtube": "1ZwcQz0s2tg",
-    "audio": "assets/audio/0B6qg46ChnRO7XzlCbFdPTVQ4VzQ.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7XzlCbFdPTVQ4VzQ/view?usp=drivesdk&resourcekey=0-7a9usBcIA_0Iko4NEffyEA",
     "originalFilename": "2. First Love Twice.mp3",
-    "audioBytes": 13769725,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2947,8 +2792,6 @@
     "durationSeconds": 343.954,
     "releaseDate": "2013-02-16",
     "releaseDateSource": "https://www.youtube.com/watch?v=1ZwcQz0s2tg",
-    "audioBitrateKbps": 320,
-    "audioSha256": "490b1004fe25cd22578e300d71a892f2437375fa86567e75e8dcd5d42e75848e",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7XzlCbFdPTVQ4VzQ",
@@ -2964,10 +2807,8 @@
     "artist": "peacepipe04",
     "type": "Studio archive · credit to confirm",
     "duration": "0:31",
-    "audio": "assets/audio/15P2bALLS297Ty5zmxQ-RscwPZcCvRK4r.mp3",
     "drive": "https://drive.google.com/file/d/15P2bALLS297Ty5zmxQ-RscwPZcCvRK4r/view?usp=drivesdk",
     "originalFilename": "lord of power_2.mp3",
-    "audioBytes": 1222586,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2975,8 +2816,6 @@
       "reason": "Owner-confirmed unofficial archive, artist established by matching recording and Drive folder."
     },
     "durationSeconds": 30.563,
-    "audioBitrateKbps": 320,
-    "audioSha256": "9ab565cc3316496f6b30a04d075de675a4ba58af4bf178bcb5053d32db577240",
     "archiveSources": [
       {
         "driveId": "15P2bALLS297Ty5zmxQ-RscwPZcCvRK4r",
@@ -2992,10 +2831,8 @@
     "artist": "peacepipe04",
     "type": "Studio archive · credit to confirm",
     "duration": "1:46",
-    "audio": "assets/audio/1OoBD5bR9l5-x2llyNMZ7uTfFQjWVjFQW.mp3",
     "drive": "https://drive.google.com/file/d/1OoBD5bR9l5-x2llyNMZ7uTfFQjWVjFQW/view?usp=drivesdk",
     "originalFilename": "butterfly fever dream.mp3",
-    "audioBytes": 4222488,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3003,8 +2840,6 @@
       "reason": "Owner-confirmed unofficial archive, artist established by matching recording and Drive folder."
     },
     "durationSeconds": 105.561,
-    "audioBitrateKbps": 320,
-    "audioSha256": "908715d8881ec091e45462e39fe41df8007f4d361a1cf00b0ab907386ea17033",
     "archiveSources": [
       {
         "driveId": "1OoBD5bR9l5-x2llyNMZ7uTfFQjWVjFQW",
@@ -3057,10 +2892,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Studio archive · credit to confirm",
     "duration": "5:22",
-    "audio": "assets/audio/0B6qg46ChnRO7MjBra1pOeVVjNDg.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7MjBra1pOeVVjNDg/view?usp=drivesdk&resourcekey=0-5ns2yGpwkdGzEsHu2MGChg",
     "originalFilename": "Epic_Cheesy_Toast_-_Sometimes_Evolution_Sucks.mp3",
-    "audioBytes": 12860674,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3068,8 +2901,6 @@
       "reason": "Owner-confirmed unofficial archive, artist established by matching recording and Drive folder."
     },
     "durationSeconds": 321.515,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e56687193567a839a214fb7e0e1c74696ccdb1fc30dd632a2e166f5a7c229a91",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7MjBra1pOeVVjNDg",
@@ -3085,10 +2916,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:27",
-    "audio": "assets/audio/0B6qg46ChnRO7MkQyczU2TUVWUjg.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7MkQyczU2TUVWUjg/view?usp=drivesdk&resourcekey=0-RKDjXsGDwSW0Ceq6C4fyGA",
     "originalFilename": "Epic Cheesy Toast - Mighty Maggots.mp3",
-    "audioBytes": 13095777,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3097,8 +2926,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 327.288,
-    "audioBitrateKbps": 320,
-    "audioSha256": "39583a911cac2d46cb012e4deb45539442ba92a9c198bc6a44e4c3966d8a55b6",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7MkQyczU2TUVWUjg",
@@ -3114,10 +2941,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:08",
-    "audio": "assets/audio/0B6qg46ChnRO7aV9Ha3doNDNCNUU.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7aV9Ha3doNDNCNUU/view?usp=drivesdk&resourcekey=0-1v4SU43eo97NC8S_LeA_5A",
     "originalFilename": "Epic Cheesy Toast - ASIANS!.mp3",
-    "audioBytes": 12319418,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3126,8 +2951,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 307.879,
-    "audioBitrateKbps": 320,
-    "audioSha256": "6b4ded3ecd193752e9fe79333610c45006ce0fd4d59934ab4096bb723866937e",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7aV9Ha3doNDNCNUU",
@@ -3143,10 +2966,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "4:04",
-    "audio": "assets/audio/0B6qg46ChnRO7YWVJeWpOWnpFMkE.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7YWVJeWpOWnpFMkE/view?usp=drivesdk&resourcekey=0-Vx4TrPXvmXsY_gWmYpqzUg",
     "originalFilename": "Epic Cheesy Toast - Kleptomaniac.mp3",
-    "audioBytes": 9757371,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3155,8 +2976,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 243.827,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8b0c8d4142f31bfaad1e7401d06483b2e93390984cc0be150a06f74daa75554f",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7YWVJeWpOWnpFMkE",
@@ -3172,10 +2991,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "4:11",
-    "audio": "assets/audio/0B6qg46ChnRO7b0lIcUpyeC1DNGM.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7b0lIcUpyeC1DNGM/view?usp=drivesdk&resourcekey=0-g-JE-t6YqonQhmrin0F1Kw",
     "originalFilename": "Epic Cheesy Toast - Torque.mp3",
-    "audioBytes": 10056320,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3184,8 +3001,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 251.298,
-    "audioBitrateKbps": 320,
-    "audioSha256": "214e8521910fadd8b4dc27aac7e61dbf0da092ddc586a5c7b4983a60dc4dbba8",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7b0lIcUpyeC1DNGM",
@@ -3207,10 +3022,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "2:33",
-    "audio": "assets/audio/0B6qg46ChnRO7b3pYNzNkcVhCaFU.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7b3pYNzNkcVhCaFU/view?usp=drivesdk&resourcekey=0-EVLhW9tcekjaKVFpn2J2yQ",
     "originalFilename": "Epic Cheesy Toast - Chinese Mafia.mp3",
-    "audioBytes": 6105410,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3219,8 +3032,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 152.529,
-    "audioBitrateKbps": 320,
-    "audioSha256": "4965c3748e881328871f98ac4ccd4b1f2a2d5ce6bcd6b60ee4e5cc8efb50bef1",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7b3pYNzNkcVhCaFU",
@@ -3236,10 +3047,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "2:14",
-    "audio": "assets/audio/0B6qg46ChnRO7ajRlMjFkRkZkZlE.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7ajRlMjFkRkZkZlE/view?usp=drivesdk&resourcekey=0-xry6vkcGNB-YL5wbCv8XuA",
     "originalFilename": "Epic Cheese Toast - The Unleashed.mp3",
-    "audioBytes": 5377625,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3248,8 +3057,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 134.165,
-    "audioBitrateKbps": 320,
-    "audioSha256": "120ca8c624ae1702de192670cf687d5a2614ad3e0bfe028429f6d2c12417ba5e",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7ajRlMjFkRkZkZlE",
@@ -3271,10 +3078,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "4:30",
-    "audio": "assets/audio/0B6qg46ChnRO7WkVJakVqZkZ6dGc.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7WkVJakVqZkZ6dGc/view?usp=drivesdk&resourcekey=0-OsJtGsRJJHU6HEecg2RmLA",
     "originalFilename": "12. Coming Home.mp3",
-    "audioBytes": 10795049,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3283,8 +3088,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 269.584,
-    "audioBitrateKbps": 320,
-    "audioSha256": "b4c711f2b0c944f98c74e6e3314d934d245f1fb9c794f3fc5163af4e65d9698c",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7WkVJakVqZkZ6dGc",
@@ -3300,10 +3103,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:45",
-    "audio": "assets/audio/0B6qg46ChnRO7R3JqYzhsV3luZVE.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7R3JqYzhsV3luZVE/view?usp=drivesdk&resourcekey=0-vJmPclxHUtEQS1Pj7LaGHg",
     "originalFilename": "11. I'm Fine With That.mp3",
-    "audioBytes": 13797903,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3312,8 +3113,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 344.66,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ca55bc3d8d14e46ec42c3f9c58367a4d1a67891656ef47be6d503cee98c9ae3a",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7R3JqYzhsV3luZVE",
@@ -3329,10 +3128,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:35",
-    "audio": "assets/audio/0B6qg46ChnRO7Uy1fTURrX0ZJOEk.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7Uy1fTURrX0ZJOEk/view?usp=drivesdk&resourcekey=0-goABhDM086CzLZW4YYJ6pw",
     "originalFilename": "10. Hello America!.mp3",
-    "audioBytes": 13398724,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3341,8 +3138,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 334.681,
-    "audioBitrateKbps": 320,
-    "audioSha256": "559210651ce318680800503e18b8de7f72b6e14a61b3f6454367bf954a341504",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7Uy1fTURrX0ZJOEk",
@@ -3358,10 +3153,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:48",
-    "audio": "assets/audio/0B6qg46ChnRO7RUZMek5mZjhrWkE.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7RUZMek5mZjhrWkE/view?usp=drivesdk&resourcekey=0-zY9i3OgRZUQEZoloO_KNHg",
     "originalFilename": "9. Lunar.mp3",
-    "audioBytes": 13931561,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3370,8 +3163,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 348.003,
-    "audioBitrateKbps": 320,
-    "audioSha256": "4077f1dc6161ea289b13137e5f90cc695e80c0f62418ca872a5ef5ae60bbd40d",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7RUZMek5mZjhrWkE",
@@ -3387,10 +3178,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:38",
-    "audio": "assets/audio/0B6qg46ChnRO7b1Rud1dWaThaM1k.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7b1Rud1dWaThaM1k/view?usp=drivesdk&resourcekey=0-to-LQpp8OIg2aXfToHc5sg",
     "originalFilename": "8. Art Of War.mp3",
-    "audioBytes": 13532628,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3399,8 +3188,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 338.024,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8de1a89a3fe9d3e899cc42a3aa2e55d9ffb71662196b6b804cfb1bfc9eaac904",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7b1Rud1dWaThaM1k",
@@ -3422,10 +3209,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "4:56",
-    "audio": "assets/audio/0B6qg46ChnRO7RE9qeV9JOFNRVEE.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7RE9qeV9JOFNRVEE/view?usp=drivesdk&resourcekey=0-JuhoKb_apJWb8AvsTdtx-g",
     "originalFilename": "7. Grandma's Isotopes.mp3",
-    "audioBytes": 11864879,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3434,8 +3219,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 296.333,
-    "audioBitrateKbps": 320,
-    "audioSha256": "374739a84d34ff7a7a1b3fd23ebf2eed98bb97b925e63c677e3ff76f57998948",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7RE9qeV9JOFNRVEE",
@@ -3451,10 +3234,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:14",
-    "audio": "assets/audio/0B6qg46ChnRO7bWpndnlaeWFoSzA.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7bWpndnlaeWFoSzA/view?usp=drivesdk&resourcekey=0-K82mmh0xojbAzZLkn257Ew",
     "originalFilename": "6. Caffeine Addicted.mp3",
-    "audioBytes": 12570293,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3463,8 +3244,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 313.966,
-    "audioBitrateKbps": 320,
-    "audioSha256": "76794f6983a9aceda2458fd5569f1063e0a63d17c0d7635e0798385747eecd03",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7bWpndnlaeWFoSzA",
@@ -3480,10 +3259,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "5:12",
-    "audio": "assets/audio/0B6qg46ChnRO7RUVKcTJ0RXU1RWM.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7RUVKcTJ0RXU1RWM/view?usp=drivesdk&resourcekey=0-jGy9_3Twp6JRghRFWODkcA",
     "originalFilename": "5. Bassey Trebleson.mp3",
-    "audioBytes": 12507631,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3492,8 +3269,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 312.398,
-    "audioBitrateKbps": 320,
-    "audioSha256": "aac1972f2667f54179478088362937e5ad00cd81a2c4a522f68c19b18af466bb",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7RUVKcTJ0RXU1RWM",
@@ -3509,10 +3284,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "3:57",
-    "audio": "assets/audio/0B6qg46ChnRO7WXFnSElYRlNYN1k.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7WXFnSElYRlNYN1k/view?usp=drivesdk&resourcekey=0--nvM-14-GhFa9o_D98NhPg",
     "originalFilename": "4. Humanoids.mp3",
-    "audioBytes": 9474147,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3521,8 +3294,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 236.565,
-    "audioBitrateKbps": 320,
-    "audioSha256": "de240801af16a3227b04854cca0667af24b25d82d062195eeeec0ab8264642e3",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7WXFnSElYRlNYN1k",
@@ -3538,10 +3309,8 @@
     "artist": "Epic Cheesy Toast",
     "type": "Drive original",
     "duration": "6:31",
-    "audio": "assets/audio/0B6qg46ChnRO7V0tNUlJ5aTRHazA.mp3",
     "drive": "https://drive.google.com/file/d/0B6qg46ChnRO7V0tNUlJ5aTRHazA/view?usp=drivesdk&resourcekey=0-5UTTQGrVVy49LX5r7yuvSQ",
     "originalFilename": "3. Reminiscence.mp3",
-    "audioBytes": 15669275,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -3550,8 +3319,6 @@
       "source": "Project owner"
     },
     "durationSeconds": 391.445,
-    "audioBitrateKbps": 320,
-    "audioSha256": "eeeccedceaed62ad7202fd31b5a400985fbf52c52e419fc3158e9c65010021d8",
     "archiveSources": [
       {
         "driveId": "0B6qg46ChnRO7V0tNUlJ5aTRHazA",
@@ -3652,12 +3419,8 @@
     },
     "durationSeconds": 41.953,
     "duration": "0:42",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1TdlUMJaXf6thpFVttdsaGUOmN1iSvR5k.mp3",
     "originalFilename": "fetch quest - question mark.mp3",
     "drive": "https://drive.google.com/file/d/1TdlUMJaXf6thpFVttdsaGUOmN1iSvR5k/view?usp=drivesdk",
-    "audioBytes": 1684375,
-    "audioBitrateKbps": 320,
-    "audioSha256": "dab6447702300f8d1abc8714063dd7822799ed4bd41626f60ed6cd06553359b8",
     "archiveSources": [
       {
         "driveId": "1TdlUMJaXf6thpFVttdsaGUOmN1iSvR5k",
@@ -3684,12 +3447,8 @@
     },
     "durationSeconds": 32.052,
     "duration": "0:32",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1G__lXeSxdSoC-x2ILMuLv_iEtCWv13-x.mp3",
     "originalFilename": "fetch quest - trap.mp3",
     "drive": "https://drive.google.com/file/d/1G__lXeSxdSoC-x2ILMuLv_iEtCWv13-x/view?usp=drivesdk",
-    "audioBytes": 1339949,
-    "audioBitrateKbps": 320,
-    "audioSha256": "b0e7cf4115e1487a369313beae1a30e80dae92d5c4f99b15fc6bbd7ccfff232d",
     "archiveSources": [
       {
         "driveId": "1G__lXeSxdSoC-x2ILMuLv_iEtCWv13-x",
@@ -3716,12 +3475,8 @@
     },
     "durationSeconds": 69.016,
     "duration": "1:09",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1GKJxk_v8KJMbWENpNN03HFixySvjdI_J.mp3",
     "originalFilename": "fq - house.mp3",
     "drive": "https://drive.google.com/file/d/1GKJxk_v8KJMbWENpNN03HFixySvjdI_J/view?usp=drivesdk",
-    "audioBytes": 3221128,
-    "audioBitrateKbps": 320,
-    "audioSha256": "4682937bf6680e3c98c3b2f7d3400419186ea2b6097bb0e3cb49be4ec16620db",
     "archiveSources": [
       {
         "driveId": "1GKJxk_v8KJMbWENpNN03HFixySvjdI_J",
@@ -3748,12 +3503,8 @@
     },
     "durationSeconds": 69.878,
     "duration": "1:10",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1dixfOSnXOJsMNlnlSsoLtp4JUBS9Etpp.mp3",
     "originalFilename": "fq - synthwave3 (1).mp3",
     "drive": "https://drive.google.com/file/d/1dixfOSnXOJsMNlnlSsoLtp4JUBS9Etpp/view?usp=drivesdk",
-    "audioBytes": 2801347,
-    "audioBitrateKbps": 320,
-    "audioSha256": "9234b411fffb33145d1c8dcc164e2a458688003e4cf0aa7bbcc685e635776123",
     "archiveSources": [
       {
         "driveId": "1dixfOSnXOJsMNlnlSsoLtp4JUBS9Etpp",
@@ -3780,12 +3531,8 @@
     },
     "durationSeconds": 90.424,
     "duration": "1:30",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1145-PU2gzbjyFW5OJ0acmm2oAgoF8LXv.mp3",
     "originalFilename": "fq - lofi3.mp3",
     "drive": "https://drive.google.com/file/d/1145-PU2gzbjyFW5OJ0acmm2oAgoF8LXv/view?usp=drivesdk",
-    "audioBytes": 3623671,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e9960a128910640062c70df8a8615261653e5fcfd03d891e83e6c8712fcb2314",
     "archiveSources": [
       {
         "driveId": "1145-PU2gzbjyFW5OJ0acmm2oAgoF8LXv",
@@ -3812,12 +3559,8 @@
     },
     "durationSeconds": 24.021,
     "duration": "0:24",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1kCRqHIcB3CamAn7GVh5BQNuF9gMsuMLf.mp3",
     "originalFilename": "fq - dnb1.mp3",
     "drive": "https://drive.google.com/file/d/1kCRqHIcB3CamAn7GVh5BQNuF9gMsuMLf/view?usp=drivesdk",
-    "audioBytes": 967539,
-    "audioBitrateKbps": 320,
-    "audioSha256": "5739bdcb67d9cd8c97064624febc9360e1a71d2a7f72ab9593cd079418e43f76",
     "archiveSources": [
       {
         "driveId": "1kCRqHIcB3CamAn7GVh5BQNuF9gMsuMLf",
@@ -3844,12 +3587,8 @@
     },
     "durationSeconds": 76.84,
     "duration": "1:17",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1DOgCwIxbJpBXLU7RMLf1591j_mj2x4nX.mp3",
     "originalFilename": "fq - fb2_2.mp3",
     "drive": "https://drive.google.com/file/d/1DOgCwIxbJpBXLU7RMLf1591j_mj2x4nX/view?usp=drivesdk",
-    "audioBytes": 3534595,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e2095e2ad54f76943fa63025b28eb2cd727eeb6fe23cef6600eb5ae5af54509e",
     "archiveSources": [
       {
         "driveId": "1DOgCwIxbJpBXLU7RMLf1591j_mj2x4nX",
@@ -3876,12 +3615,8 @@
     },
     "durationSeconds": 45.049,
     "duration": "0:45",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1E8FuNmFPnjgK5uhVqb4VFfUi7Btqq5w8.mp3",
     "originalFilename": "fq - groovehouse1.mp3",
     "drive": "https://drive.google.com/file/d/1E8FuNmFPnjgK5uhVqb4VFfUi7Btqq5w8/view?usp=drivesdk",
-    "audioBytes": 1808697,
-    "audioBitrateKbps": 320,
-    "audioSha256": "fe907c56035d8f3c093f7ad592ef51ff9a3134104ee44a3cb79b2062538c9f34",
     "archiveSources": [
       {
         "driveId": "1E8FuNmFPnjgK5uhVqb4VFfUi7Btqq5w8",
@@ -3908,12 +3643,8 @@
     },
     "durationSeconds": 122.241,
     "duration": "2:02",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1uYf4dz8unlWpPSHdBy7X30m06GJhjG5F.mp3",
     "originalFilename": "fq - vapor.mp3",
     "drive": "https://drive.google.com/file/d/1uYf4dz8unlWpPSHdBy7X30m06GJhjG5F/view?usp=drivesdk",
-    "audioBytes": 4927626,
-    "audioBitrateKbps": 320,
-    "audioSha256": "499bbfec844e8657de557d596b8a685c24034d8eea906b583d399bdb21c5fcc1",
     "archiveSources": [
       {
         "driveId": "1uYf4dz8unlWpPSHdBy7X30m06GJhjG5F",
@@ -3940,12 +3671,8 @@
     },
     "durationSeconds": 69.866,
     "duration": "1:10",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1nPMS__btOTeUboCTVn5XkFgO67AiPfOD.mp3",
     "originalFilename": "fq - synthwave3.mp3",
     "drive": "https://drive.google.com/file/d/1nPMS__btOTeUboCTVn5XkFgO67AiPfOD/view?usp=drivesdk",
-    "audioBytes": 2801347,
-    "audioBitrateKbps": 320,
-    "audioSha256": "c70d0f16b8a292b2bb147cc498431b35a5c9e47aa0ff4281d2a5a83a84ae814c",
     "archiveSources": [
       {
         "driveId": "1nPMS__btOTeUboCTVn5XkFgO67AiPfOD",
@@ -3972,12 +3699,8 @@
     },
     "durationSeconds": 32.85,
     "duration": "0:33",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1vsRuvIVIg__RD0oXvnCNhYr93J03aDZl.mp3",
     "originalFilename": "fq - hiphop1.mp3",
     "drive": "https://drive.google.com/file/d/1vsRuvIVIg__RD0oXvnCNhYr93J03aDZl/view?usp=drivesdk",
-    "audioBytes": 1320720,
-    "audioBitrateKbps": 320,
-    "audioSha256": "188d92bf8eb3b698033996beb3c47a1e0fa2b7b200c085a6e66905606d7db61a",
     "archiveSources": [
       {
         "driveId": "1vsRuvIVIg__RD0oXvnCNhYr93J03aDZl",
@@ -4004,12 +3727,8 @@
     },
     "durationSeconds": 279.641,
     "duration": "4:40",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1x08ll07Ki7QnS2y1eKLFEAU3dZM6bUs_.mp3",
     "originalFilename": "synthwave3_2.mp3",
     "drive": "https://drive.google.com/file/d/1x08ll07Ki7QnS2y1eKLFEAU3dZM6bUs_/view?usp=drivesdk",
-    "audioBytes": 11185702,
-    "audioBitrateKbps": 320,
-    "audioSha256": "6877860eefa195bb8467069f177119be707b366fde90544c68a540c4e12a240f",
     "archiveSources": [
       {
         "driveId": "1-wKgLFJ67ItPmhoxXJiIuQ0QOoTVSKxf",
@@ -4048,12 +3767,8 @@
     },
     "durationSeconds": 52.233,
     "duration": "0:52",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1hl1sgzpSUPPpduiz5RfzCc2JtZbp23_V.mp3",
     "originalFilename": "fq - hiphop1_1.mp3",
     "drive": "https://drive.google.com/file/d/1hl1sgzpSUPPpduiz5RfzCc2JtZbp23_V/view?usp=drivesdk",
-    "audioBytes": 2096038,
-    "audioBitrateKbps": 320,
-    "audioSha256": "2753cf37addc77bc970efafe222cbc848cb9b4df7c6980998b66024be36ae7d1",
     "archiveSources": [
       {
         "driveId": "1hl1sgzpSUPPpduiz5RfzCc2JtZbp23_V",
@@ -4080,12 +3795,8 @@
     },
     "durationSeconds": 76.971,
     "duration": "1:17",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1ghzia8hirKnQjyb8QIMJ_GRuQDawTE6P.mp3",
     "originalFilename": "fq - lofi4.mp3",
     "drive": "https://drive.google.com/file/d/1ghzia8hirKnQjyb8QIMJ_GRuQDawTE6P/view?usp=drivesdk",
-    "audioBytes": 3085549,
-    "audioBitrateKbps": 320,
-    "audioSha256": "40d746ae46cf683504d69483e0f51dfa89923faac3368a4b203f734e63cb1b14",
     "archiveSources": [
       {
         "driveId": "1ghzia8hirKnQjyb8QIMJ_GRuQDawTE6P",
@@ -4112,12 +3823,8 @@
     },
     "durationSeconds": 44.605,
     "duration": "0:45",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Zw4kA2P2Z6jB4GmWVzOqj7xrx8W_LUot.mp3",
     "originalFilename": "fq - hiphop3.mp3",
     "drive": "https://drive.google.com/file/d/1Zw4kA2P2Z6jB4GmWVzOqj7xrx8W_LUot/view?usp=drivesdk",
-    "audioBytes": 1790924,
-    "audioBitrateKbps": 320,
-    "audioSha256": "dd5143a980fa7a0f53f5c20c91d8c9a2bf74e59830f1cc08d680930c820afdaa",
     "archiveSources": [
       {
         "driveId": "1Zw4kA2P2Z6jB4GmWVzOqj7xrx8W_LUot",
@@ -4144,12 +3851,8 @@
     },
     "durationSeconds": 130.482,
     "duration": "2:10",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1l4A78b5pRMNvfMtOD-oESdN6pcNGwOyj.mp3",
     "originalFilename": "futurebass1_4.mp3",
     "drive": "https://drive.google.com/file/d/1l4A78b5pRMNvfMtOD-oESdN6pcNGwOyj/view?usp=drivesdk",
-    "audioBytes": 5219334,
-    "audioBitrateKbps": 320,
-    "audioSha256": "bf3467b53ea8879c8d76342f4617e10fa2ed3acfb9cd663290e9062032c1e528",
     "archiveSources": [
       {
         "driveId": "1AgP_jAtst2UYkqdb4cG1nY7xG-3ERy5m",
@@ -4182,12 +3885,8 @@
     },
     "durationSeconds": 57.64,
     "duration": "0:58",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1GBDjvZWVkHNgBJPlCa3fw6qnfShY8iXn.mp3",
     "originalFilename": "fq - piano1.mp3",
     "drive": "https://drive.google.com/file/d/1GBDjvZWVkHNgBJPlCa3fw6qnfShY8iXn/view?usp=drivesdk",
-    "audioBytes": 2431303,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8e07c382e0b23fb3a2e101404b76097c43358f7fc3adeec116fdba1c7d2cb74a",
     "archiveSources": [
       {
         "driveId": "1GBDjvZWVkHNgBJPlCa3fw6qnfShY8iXn",
@@ -4214,12 +3913,8 @@
     },
     "durationSeconds": 212.376,
     "duration": "3:32",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1RcVL63QT-8yoohqUjqvf9CdAgtl3zOo2.mp3",
     "originalFilename": "experiment3 - TBF melodic future bass4.mp3",
     "drive": "https://drive.google.com/file/d/1RcVL63QT-8yoohqUjqvf9CdAgtl3zOo2/view?usp=drivesdk",
-    "audioBytes": 8495090,
-    "audioBitrateKbps": 320,
-    "audioSha256": "fc0e1889fd1c57dbe23244d43a1a67f59d6a11663e9becceee302182736b9eba",
     "archiveSources": [
       {
         "driveId": "1RcVL63QT-8yoohqUjqvf9CdAgtl3zOo2",
@@ -4241,12 +3936,8 @@
     },
     "durationSeconds": 198.531,
     "duration": "3:19",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1ddlfvPPbc3_22KvMKlE6KBiScsApRxSW.mp3",
     "originalFilename": "experiment3 - TBF melodic future bass3.mp3",
     "drive": "https://drive.google.com/file/d/1ddlfvPPbc3_22KvMKlE6KBiScsApRxSW/view?usp=drivesdk",
-    "audioBytes": 7941294,
-    "audioBitrateKbps": 320,
-    "audioSha256": "f5405a6f5a4390cdb6fe4710e036ad5a02b9536f9b3469c836ed320e43f5819c",
     "archiveSources": [
       {
         "driveId": "1ddlfvPPbc3_22KvMKlE6KBiScsApRxSW",
@@ -4268,12 +3959,8 @@
     },
     "durationSeconds": 143.543,
     "duration": "2:24",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1QJfeiyRQiSBVfTnqSzR92m8aXzb88uXq.mp3",
     "originalFilename": "Electro House 3 - Woohoo.mp3",
     "drive": "https://drive.google.com/file/d/1QJfeiyRQiSBVfTnqSzR92m8aXzb88uXq/view?usp=drivesdk",
-    "audioBytes": 5741784,
-    "audioBitrateKbps": 320,
-    "audioSha256": "bc7756a1ad26fc8ee032b133118b74e5a2286f215b893983e5c48ef6be2351d9",
     "archiveSources": [
       {
         "driveId": "1QJfeiyRQiSBVfTnqSzR92m8aXzb88uXq",
@@ -4295,12 +3982,8 @@
     },
     "durationSeconds": 10.736,
     "duration": "0:11",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1GDDvMHkZO9g8i37XU0BLmuCyQNJpkXJG.mp3",
     "originalFilename": "hiphop6 -weird stuf m8.mp3",
     "drive": "https://drive.google.com/file/d/1GDDvMHkZO9g8i37XU0BLmuCyQNJpkXJG/view?usp=drivesdk",
-    "audioBytes": 429522,
-    "audioBitrateKbps": 320,
-    "audioSha256": "2002dde162bba8cc7663fd6e8d0248e7d71631fc1aeeff1e3922b3fb116e96b9",
     "archiveSources": [
       {
         "driveId": "1GDDvMHkZO9g8i37XU0BLmuCyQNJpkXJG",
@@ -4322,12 +4005,8 @@
     },
     "durationSeconds": 76.931,
     "duration": "1:17",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/110dqo8utbQe-MtPTBrF3A5B4Rqh9nfVR.mp3",
     "originalFilename": "groovehouse1 - TBF good melody for the drop.mp3",
     "drive": "https://drive.google.com/file/d/110dqo8utbQe-MtPTBrF3A5B4Rqh9nfVR/view?usp=drivesdk",
-    "audioBytes": 3077294,
-    "audioBitrateKbps": 320,
-    "audioSha256": "61dff36dded1e82354aea0fc49af2f17ea1c4b1257699d95b61300bb1452dc3c",
     "archiveSources": [
       {
         "driveId": "110dqo8utbQe-MtPTBrF3A5B4Rqh9nfVR",
@@ -4349,12 +4028,8 @@
     },
     "durationSeconds": 136.934,
     "duration": "2:17",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1wGCLhWROCQBeJUgb_DMxk2TCr8Mt15Hq.mp3",
     "originalFilename": "groovehouse3 - TBF sick tune if done right.mp3",
     "drive": "https://drive.google.com/file/d/1wGCLhWROCQBeJUgb_DMxk2TCr8Mt15Hq/view?usp=drivesdk",
-    "audioBytes": 5477425,
-    "audioBitrateKbps": 320,
-    "audioSha256": "613aec7864401f8ce763f1abc62e208b1f4268770fb15c15d6d69078be1f531c",
     "archiveSources": [
       {
         "driveId": "1wGCLhWROCQBeJUgb_DMxk2TCr8Mt15Hq",
@@ -4376,12 +4051,8 @@
     },
     "durationSeconds": 11.024,
     "duration": "0:11",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1IoU5r2FGsvM3xBNqM_sNHPco26uZoUDw.mp3",
     "originalFilename": "hiphop5-1.mp3",
     "drive": "https://drive.google.com/file/d/1IoU5r2FGsvM3xBNqM_sNHPco26uZoUDw/view?usp=drivesdk",
-    "audioBytes": 441016,
-    "audioBitrateKbps": 320,
-    "audioSha256": "a85f64a1ad1f03768bd40f6b1f73bf37c2085486f17bfc9003e91449d872310a",
     "archiveSources": [
       {
         "driveId": "1IoU5r2FGsvM3xBNqM_sNHPco26uZoUDw",
@@ -4403,12 +4074,8 @@
     },
     "durationSeconds": 26.462,
     "duration": "0:26",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1NXu-wovmzyg9rWEYDmXzlazs91I_JbX-.mp3",
     "originalFilename": "Podcast2.mp3",
     "drive": "https://drive.google.com/file/d/1NXu-wovmzyg9rWEYDmXzlazs91I_JbX-/view?usp=drivesdk",
-    "audioBytes": 1058551,
-    "audioBitrateKbps": 320,
-    "audioSha256": "3a63dfcff5a9e9d71bb3eaab79cbc2036f7ca0c3fe797e98aa06eeb396ea3381",
     "archiveSources": [
       {
         "driveId": "1NXu-wovmzyg9rWEYDmXzlazs91I_JbX-",
@@ -4430,12 +4097,8 @@
     },
     "durationSeconds": 76.931,
     "duration": "1:17",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1trvXx-dmEwgskVtgOQaAFVnnYggEKeTz.mp3",
     "originalFilename": "groovehouse1_3.mp3",
     "drive": "https://drive.google.com/file/d/1trvXx-dmEwgskVtgOQaAFVnnYggEKeTz/view?usp=drivesdk",
-    "audioBytes": 3077294,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e1e3c5870e680270161e6f7cdf12393141c882d95f35468762846faa32d434dc",
     "archiveSources": [
       {
         "driveId": "1trvXx-dmEwgskVtgOQaAFVnnYggEKeTz",
@@ -4457,12 +4120,8 @@
     },
     "durationSeconds": 70.818,
     "duration": "1:11",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Y4FMIekIZ5m8m6xbDbnzY0MiqwUZXhDE.mp3",
     "originalFilename": "orchestral3.mp3",
     "drive": "https://drive.google.com/file/d/1Y4FMIekIZ5m8m6xbDbnzY0MiqwUZXhDE/view?usp=drivesdk",
-    "audioBytes": 2832788,
-    "audioBitrateKbps": 320,
-    "audioSha256": "48d1616a2e5ef641ef12db5368043c17c697fee191ca2123828ab39d45b39ebc",
     "archiveSources": [
       {
         "driveId": "1Y4FMIekIZ5m8m6xbDbnzY0MiqwUZXhDE",
@@ -4484,12 +4143,8 @@
     },
     "durationSeconds": 75.05,
     "duration": "1:15",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1EBv-7fJlarieL-f0eFgdoZSr-biyTVup.mp3",
     "originalFilename": "Orchestral2.mp3",
     "drive": "https://drive.google.com/file/d/1EBv-7fJlarieL-f0eFgdoZSr-biyTVup/view?usp=drivesdk",
-    "audioBytes": 3002061,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ae3fb66d78b13004f4f96962aee21f560de6e60297c9d672559654b3d1cc8ec7",
     "archiveSources": [
       {
         "driveId": "1EBv-7fJlarieL-f0eFgdoZSr-biyTVup",
@@ -4517,12 +4172,8 @@
     },
     "durationSeconds": 56.294,
     "duration": "0:56",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1akttX9CGiVa5kdl1r8ZG_YgVzLeDM82d.mp3",
     "originalFilename": "Orchestral1.mp3",
     "drive": "https://drive.google.com/file/d/1akttX9CGiVa5kdl1r8ZG_YgVzLeDM82d/view?usp=drivesdk",
-    "audioBytes": 2251825,
-    "audioBitrateKbps": 320,
-    "audioSha256": "fa8ab12cac8f448eeddb4b8367e734c5826d168c7660f4a1d39f8975805d47c8",
     "archiveSources": [
       {
         "driveId": "1akttX9CGiVa5kdl1r8ZG_YgVzLeDM82d",
@@ -4550,12 +4201,8 @@
     },
     "durationSeconds": 96.705,
     "duration": "1:37",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1N6xGY2KdQtjueeJ3Bt38TfzVijEkRwqd.mp3",
     "originalFilename": "lofi5.mp3",
     "drive": "https://drive.google.com/file/d/1N6xGY2KdQtjueeJ3Bt38TfzVijEkRwqd/view?usp=drivesdk",
-    "audioBytes": 3868281,
-    "audioBitrateKbps": 320,
-    "audioSha256": "5bc0e8ce314ca5e7334ab81c0144a0552ff2809b3f395b02186b08fdaf7915be",
     "archiveSources": [
       {
         "driveId": "1N6xGY2KdQtjueeJ3Bt38TfzVijEkRwqd",
@@ -4577,12 +4224,8 @@
     },
     "durationSeconds": 63.347,
     "duration": "1:03",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1jWXrn5iaSiea0K1eQoI00-K7oZfcZUC2.mp3",
     "originalFilename": "futurebass1_2.mp3",
     "drive": "https://drive.google.com/file/d/1jWXrn5iaSiea0K1eQoI00-K7oZfcZUC2/view?usp=drivesdk",
-    "audioBytes": 2533946,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8fafa41e4ebfc08c9079b50b78d3ef107f5f35bad78a2c17c4ceca8eeee80681",
     "archiveSources": [
       {
         "driveId": "1jWXrn5iaSiea0K1eQoI00-K7oZfcZUC2",
@@ -4604,12 +4247,8 @@
     },
     "durationSeconds": 175.438,
     "duration": "2:55",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/131CSRnyJX8_Oe6Z5jW_uNzzEeFiQtLnE.mp3",
     "originalFilename": "experiment3_3.mp3",
     "drive": "https://drive.google.com/file/d/131CSRnyJX8_Oe6Z5jW_uNzzEeFiQtLnE/view?usp=drivesdk",
-    "audioBytes": 7017604,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8dcd68e8e2a31bb1a1aea9964eca879047ef7daa555810f09c63043183f883d7",
     "archiveSources": [
       {
         "driveId": "131CSRnyJX8_Oe6Z5jW_uNzzEeFiQtLnE",
@@ -4631,12 +4270,8 @@
     },
     "durationSeconds": 63.347,
     "duration": "1:03",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1gK8J4REGIHqsKGrVY9U5Ln27O-teuIRQ.mp3",
     "originalFilename": "futurebass1_1.mp3",
     "drive": "https://drive.google.com/file/d/1gK8J4REGIHqsKGrVY9U5Ln27O-teuIRQ/view?usp=drivesdk",
-    "audioBytes": 2533946,
-    "audioBitrateKbps": 320,
-    "audioSha256": "a9e7647191d0993465520d88e755fb476edb9862383f3380d020a896c543ef81",
     "archiveSources": [
       {
         "driveId": "1gK8J4REGIHqsKGrVY9U5Ln27O-teuIRQ",
@@ -4658,12 +4293,8 @@
     },
     "durationSeconds": 29.074,
     "duration": "0:29",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1qlzpcG1t57ZJueUryXEQgfF45h6YGJa5.mp3",
     "originalFilename": "oriental hip hop.mp3",
     "drive": "https://drive.google.com/file/d/1qlzpcG1t57ZJueUryXEQgfF45h6YGJa5/view?usp=drivesdk",
-    "audioBytes": 1163041,
-    "audioBitrateKbps": 320,
-    "audioSha256": "44e45d40d24df279c8486dc1fa6091a5f231b9088fc8c3095a16271c977de4bc",
     "archiveSources": [
       {
         "driveId": "1qlzpcG1t57ZJueUryXEQgfF45h6YGJa5",
@@ -4685,12 +4316,8 @@
     },
     "durationSeconds": 121.443,
     "duration": "2:01",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1m48gscteeE2l-NU6X5dJ5raY9c8ZuxNz.mp3",
     "originalFilename": "test111215954.mp3",
     "drive": "https://drive.google.com/file/d/1m48gscteeE2l-NU6X5dJ5raY9c8ZuxNz/view?usp=drivesdk",
-    "audioBytes": 4857813,
-    "audioBitrateKbps": 320,
-    "audioSha256": "51d0aab0b0da8da27c18720137182c2bf3c6d2aea932315b67978b4da1688c29",
     "archiveSources": [
       {
         "driveId": "1m48gscteeE2l-NU6X5dJ5raY9c8ZuxNz",
@@ -4712,12 +4339,8 @@
     },
     "durationSeconds": 158.25,
     "duration": "2:38",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1vluML2zbjuwFmOWdlxpsjkRk2Kwi0NXg.mp3",
     "originalFilename": "some piano melodies.mp3",
     "drive": "https://drive.google.com/file/d/1vluML2zbjuwFmOWdlxpsjkRk2Kwi0NXg/view?usp=drivesdk",
-    "audioBytes": 6330061,
-    "audioBitrateKbps": 320,
-    "audioSha256": "c039a026fb2e52e9b941ae7bc6aa08743f1b63a3fa129ae51bbadad1fd86d030",
     "archiveSources": [
       {
         "driveId": "1vluML2zbjuwFmOWdlxpsjkRk2Kwi0NXg",
@@ -4739,12 +4362,8 @@
     },
     "durationSeconds": 18.338,
     "duration": "0:18",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1oBfhHFx9YBiP4g-4jU8jAvM5QO4wpnO0.mp3",
     "originalFilename": "is this epic..mp3",
     "drive": "https://drive.google.com/file/d/1oBfhHFx9YBiP4g-4jU8jAvM5QO4wpnO0/view?usp=drivesdk",
-    "audioBytes": 733588,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e0c366ded3af0703c96edc75f1de169a6b3fb8a0c09cf33611db2cb4e54e2b12",
     "archiveSources": [
       {
         "driveId": "1oBfhHFx9YBiP4g-4jU8jAvM5QO4wpnO0",
@@ -4766,12 +4385,8 @@
     },
     "durationSeconds": 18.808,
     "duration": "0:19",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1j486svB5KcUAMydJOrstnx7ICBnEp4A8.mp3",
     "originalFilename": "criteria.mp3",
     "drive": "https://drive.google.com/file/d/1j486svB5KcUAMydJOrstnx7ICBnEp4A8/view?usp=drivesdk",
-    "audioBytes": 752396,
-    "audioBitrateKbps": 320,
-    "audioSha256": "795bdadd5aba6ae470c179843e50fd0c3e958cb59ddcb384645cb4d1138b8aa5",
     "archiveSources": [
       {
         "driveId": "1j486svB5KcUAMydJOrstnx7ICBnEp4A8",
@@ -4793,12 +4408,8 @@
     },
     "durationSeconds": 15.935,
     "duration": "0:16",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1TnTRpbDzVWDuJE5lvz2pJfayBA17KDnP.mp3",
     "originalFilename": "lelelleel.mp3",
     "drive": "https://drive.google.com/file/d/1TnTRpbDzVWDuJE5lvz2pJfayBA17KDnP/view?usp=drivesdk",
-    "audioBytes": 637457,
-    "audioBitrateKbps": 320,
-    "audioSha256": "47bf6dc910460ca295e3fb3760015e03af35bcc50302a3408b2dacba333c6e9d",
     "archiveSources": [
       {
         "driveId": "1TnTRpbDzVWDuJE5lvz2pJfayBA17KDnP",
@@ -4820,12 +4431,8 @@
     },
     "durationSeconds": 94.041,
     "duration": "1:34",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/10JCiLWCbQ1aStaHwCVLbdI-vKvXWtcvu.mp3",
     "originalFilename": "Progressive 01.mp3",
     "drive": "https://drive.google.com/file/d/10JCiLWCbQ1aStaHwCVLbdI-vKvXWtcvu/view?usp=drivesdk",
-    "audioBytes": 3761702,
-    "audioBitrateKbps": 320,
-    "audioSha256": "2a99b4f1160b909f776c858e563e987f158b93de76ae227b15478c6f358c9180",
     "archiveSources": [
       {
         "driveId": "10JCiLWCbQ1aStaHwCVLbdI-vKvXWtcvu",
@@ -4847,12 +4454,8 @@
     },
     "durationSeconds": 38.478,
     "duration": "0:38",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/18vqWUJCyiCd0Y6xBLhhyDxh0Bt3dH7U-.mp3",
     "originalFilename": "Vargo.mp3",
     "drive": "https://drive.google.com/file/d/18vqWUJCyiCd0Y6xBLhhyDxh0Bt3dH7U-/view?usp=drivesdk",
-    "audioBytes": 1539204,
-    "audioBitrateKbps": 320,
-    "audioSha256": "6f350bcc3199950437c3f42955a7b3584007b6669aad7675cb92982391a0e2f3",
     "archiveSources": [
       {
         "driveId": "18vqWUJCyiCd0Y6xBLhhyDxh0Bt3dH7U-",
@@ -4874,12 +4477,8 @@
     },
     "durationSeconds": 70.557,
     "duration": "1:11",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1zd-rqPPIZOjsLGKJ7DG2QuBVnxVxDfEa.mp3",
     "originalFilename": "Trap (2).mp3",
     "drive": "https://drive.google.com/file/d/1zd-rqPPIZOjsLGKJ7DG2QuBVnxVxDfEa/view?usp=drivesdk",
-    "audioBytes": 2822338,
-    "audioBitrateKbps": 320,
-    "audioSha256": "c83ff58b4aec80f5c9358dddafc63152be6493a9e2e57f1415c1c990099220dc",
     "archiveSources": [
       {
         "driveId": "1zd-rqPPIZOjsLGKJ7DG2QuBVnxVxDfEa",
@@ -4901,12 +4500,8 @@
     },
     "durationSeconds": 44.199,
     "duration": "0:44",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1XnZL2UEfrBnd2FL40swGbqMrQz0ReacQ.mp3",
     "originalFilename": "payload.mp3",
     "drive": "https://drive.google.com/file/d/1XnZL2UEfrBnd2FL40swGbqMrQz0ReacQ/view?usp=drivesdk",
-    "audioBytes": 1768037,
-    "audioBitrateKbps": 320,
-    "audioSha256": "26656353f7717a7103fe4d4f603aff7cd208be9ffe2517e92c1206006fa3087c",
     "archiveSources": [
       {
         "driveId": "1XnZL2UEfrBnd2FL40swGbqMrQz0ReacQ",
@@ -4928,12 +4523,8 @@
     },
     "durationSeconds": 32.94,
     "duration": "0:33",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1lRXmLpH25UQ-iz8A7CD-EXcW1rRjl5Ga.mp3",
     "originalFilename": "future house 2.mp3",
     "drive": "https://drive.google.com/file/d/1lRXmLpH25UQ-iz8A7CD-EXcW1rRjl5Ga/view?usp=drivesdk",
-    "audioBytes": 1317686,
-    "audioBitrateKbps": 320,
-    "audioSha256": "7db5b384305c1cfd39c76be547c69fd154d64c4d7edeec9cb5d1d20fdc18bb3a",
     "archiveSources": [
       {
         "driveId": "1lRXmLpH25UQ-iz8A7CD-EXcW1rRjl5Ga",
@@ -4955,12 +4546,8 @@
     },
     "durationSeconds": 144.039,
     "duration": "2:24",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1zOOTYV-hWpuOuU_qddIsdlJDFYa8Cqk2.mp3",
     "originalFilename": "future house.mp3",
     "drive": "https://drive.google.com/file/d/1zOOTYV-hWpuOuU_qddIsdlJDFYa8Cqk2/view?usp=drivesdk",
-    "audioBytes": 5761637,
-    "audioBitrateKbps": 320,
-    "audioSha256": "7472bbd975ae245699dbca20a637e993b9a120854a2ad60bb92052837744a05b",
     "archiveSources": [
       {
         "driveId": "1zOOTYV-hWpuOuU_qddIsdlJDFYa8Cqk2",
@@ -4982,12 +4569,8 @@
     },
     "durationSeconds": 183.798,
     "duration": "3:04",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1--n5YGcZ_D1QaFOhhPFbhnTWDhyKfm3g.mp3",
     "originalFilename": "001.mp3",
     "drive": "https://drive.google.com/file/d/1--n5YGcZ_D1QaFOhhPFbhnTWDhyKfm3g/view?usp=drivesdk",
-    "audioBytes": 7351972,
-    "audioBitrateKbps": 320,
-    "audioSha256": "f17e9b3fe2974df08af57ab979441a96947c2e49231fb69a6e61512b91076cb0",
     "archiveSources": [
       {
         "driveId": "1--n5YGcZ_D1QaFOhhPFbhnTWDhyKfm3g",
@@ -5009,12 +4592,8 @@
     },
     "durationSeconds": 42.841,
     "duration": "0:43",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1EHwEGhV4OL9R8xNTZ51FX6fG34ljBwHj.mp3",
     "originalFilename": "Collab.mp3",
     "drive": "https://drive.google.com/file/d/1EHwEGhV4OL9R8xNTZ51FX6fG34ljBwHj/view?usp=drivesdk",
-    "audioBytes": 1713702,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8b3784f8b86c976ba05053d5f9a25115aeb3a04102507e63b2aa42750050c6eb",
     "archiveSources": [
       {
         "driveId": "1EHwEGhV4OL9R8xNTZ51FX6fG34ljBwHj",
@@ -5036,12 +4615,8 @@
     },
     "durationSeconds": 122.593,
     "duration": "2:03",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1vP-B9CQSCMhpZuyArc0SnS_HFese3JoP.mp3",
     "originalFilename": "Unlike.mp3",
     "drive": "https://drive.google.com/file/d/1vP-B9CQSCMhpZuyArc0SnS_HFese3JoP/view?usp=drivesdk",
-    "audioBytes": 4903776,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ac73162512481b1bd0caea9d91366556d786074d6ccdd3ff8065e176ca3646e3",
     "archiveSources": [
       {
         "driveId": "1vP-B9CQSCMhpZuyArc0SnS_HFese3JoP",
@@ -5063,12 +4638,8 @@
     },
     "durationSeconds": 32.392,
     "duration": "0:32",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1mnZLJcbTxWUQIE-AxfOToxgmOjYjwAZR.mp3",
     "originalFilename": "Electro Hoose.mp3",
     "drive": "https://drive.google.com/file/d/1mnZLJcbTxWUQIE-AxfOToxgmOjYjwAZR/view?usp=drivesdk",
-    "audioBytes": 1295743,
-    "audioBitrateKbps": 320,
-    "audioSha256": "4908fd93e24aba29c009ff7910dd35669bd536e77a0a1d55baeab2587f2a1a61",
     "archiveSources": [
       {
         "driveId": "1mnZLJcbTxWUQIE-AxfOToxgmOjYjwAZR",
@@ -5090,12 +4661,8 @@
     },
     "durationSeconds": 98.064,
     "duration": "1:38",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1n9kX8RKdRp8bYWURmMMn-UrCvuqzRSZw.mp3",
     "originalFilename": "Bad Boy (3).mp3",
     "drive": "https://drive.google.com/file/d/1n9kX8RKdRp8bYWURmMMn-UrCvuqzRSZw/view?usp=drivesdk",
-    "audioBytes": 1961344,
-    "audioBitrateKbps": 160,
-    "audioSha256": "877981be9fbc50b4cffe3e522f46046f8264d23d8757c1a3ee4db10133edbdad",
     "archiveSources": [
       {
         "driveId": "1n9kX8RKdRp8bYWURmMMn-UrCvuqzRSZw",
@@ -5117,12 +4684,8 @@
     },
     "durationSeconds": 70.713,
     "duration": "1:11",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1O5utR3n8CeT00ZAGMD8AgidxZUeK5vNU.mp3",
     "originalFilename": "Extremely.mp3",
     "drive": "https://drive.google.com/file/d/1O5utR3n8CeT00ZAGMD8AgidxZUeK5vNU/view?usp=drivesdk",
-    "audioBytes": 1414339,
-    "audioBitrateKbps": 160,
-    "audioSha256": "17c48af93c6c21ce4b958c53291606ef9ad0e997d87a616680b84fbcd51aea3a",
     "archiveSources": [
       {
         "driveId": "1O5utR3n8CeT00ZAGMD8AgidxZUeK5vNU",
@@ -5144,12 +4707,8 @@
     },
     "durationSeconds": 145.711,
     "duration": "2:26",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1KFWfpgwgqfry4R0RDOKBxZbiqkTwaddU.mp3",
     "originalFilename": "woohoo preview.mp3",
     "drive": "https://drive.google.com/file/d/1KFWfpgwgqfry4R0RDOKBxZbiqkTwaddU/view?usp=drivesdk",
-    "audioBytes": 5828510,
-    "audioBitrateKbps": 320,
-    "audioSha256": "b68952cd35651e5777df2c22e8841d079a37e1d00f92ab655dc07ff1ba2a77dd",
     "archiveSources": [
       {
         "driveId": "1KFWfpgwgqfry4R0RDOKBxZbiqkTwaddU",
@@ -5171,12 +4730,8 @@
     },
     "durationSeconds": 79.752,
     "duration": "1:20",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1ziPhBPgMJ0fee6H50V34jlsVMB1qv_9y.mp3",
     "originalFilename": "prakresif haus.mp3",
     "drive": "https://drive.google.com/file/d/1ziPhBPgMJ0fee6H50V34jlsVMB1qv_9y/view?usp=drivesdk",
-    "audioBytes": 3190143,
-    "audioBitrateKbps": 320,
-    "audioSha256": "da8f8443a25483f73fd97c9a3619dd14f772d6a1ddade1c001256f3cf654ee71",
     "archiveSources": [
       {
         "driveId": "1ziPhBPgMJ0fee6H50V34jlsVMB1qv_9y",
@@ -5198,12 +4753,8 @@
     },
     "durationSeconds": 86.309,
     "duration": "1:26",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1jqaouaJ2R2JR1JZ8AvFgLj-RiwfR0Wur.mp3",
     "originalFilename": "unlike edit.mp3",
     "drive": "https://drive.google.com/file/d/1jqaouaJ2R2JR1JZ8AvFgLj-RiwfR0Wur/view?usp=drivesdk",
-    "audioBytes": 3452412,
-    "audioBitrateKbps": 320,
-    "audioSha256": "99c9cffef9bf4800ad6140536605bc5d9c4d45e745b6fac4009bff4914087208",
     "archiveSources": [
       {
         "driveId": "1jqaouaJ2R2JR1JZ8AvFgLj-RiwfR0Wur",
@@ -5225,12 +4776,8 @@
     },
     "durationSeconds": 285.048,
     "duration": "4:45",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/15nqbOKMSome2Htd9nu2YlibMnu7tYtfF.mp3",
     "originalFilename": "Cerberus.mp3",
     "drive": "https://drive.google.com/file/d/15nqbOKMSome2Htd9nu2YlibMnu7tYtfF/view?usp=drivesdk",
-    "audioBytes": 12003742,
-    "audioBitrateKbps": 320,
-    "audioSha256": "d678c7a0bd7b7bd5dd3a6f63b35a5556142a315d79d96b97666f31c84dd9a926",
     "archiveSources": [
       {
         "driveId": "15nqbOKMSome2Htd9nu2YlibMnu7tYtfF",
@@ -5252,12 +4799,8 @@
     },
     "durationSeconds": 174.707,
     "duration": "2:55",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1M9hG1_S7q226xWJhm4o17dUvGKpvBYAB.mp3",
     "originalFilename": "Cataclysm (3).mp3",
     "drive": "https://drive.google.com/file/d/1M9hG1_S7q226xWJhm4o17dUvGKpvBYAB/view?usp=drivesdk",
-    "audioBytes": 6988347,
-    "audioBitrateKbps": 320,
-    "audioSha256": "c8236b87a4b57eaf3677aff76778fb87648efc97340ffad7728d1de3480852e2",
     "archiveSources": [
       {
         "driveId": "1M9hG1_S7q226xWJhm4o17dUvGKpvBYAB",
@@ -5279,12 +4822,8 @@
     },
     "durationSeconds": 285.048,
     "duration": "4:45",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1E6CiPaasVhUWczUrbyLGB-V24korJ8Ij.mp3",
     "originalFilename": "Unlike (Edit).mp3",
     "drive": "https://drive.google.com/file/d/1E6CiPaasVhUWczUrbyLGB-V24korJ8Ij/view?usp=drivesdk",
-    "audioBytes": 11401996,
-    "audioBitrateKbps": 320,
-    "audioSha256": "a0f6da4579041c6b053e2c36d3690b12c954ce35a9fa4a981765d1342ac3e132",
     "archiveSources": [
       {
         "driveId": "1E6CiPaasVhUWczUrbyLGB-V24korJ8Ij",
@@ -5306,12 +4845,8 @@
     },
     "durationSeconds": 354.429,
     "duration": "5:54",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l.mp3",
     "originalFilename": "ECT_-_Cowboy.mp3",
     "drive": "https://drive.google.com/file/d/1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l/view?usp=drivesdk",
-    "audioBytes": 14177245,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e46d11a4787da9c9e728f0bb4b1885e4bddca9acc7eef65d22291bef3b797edb",
     "archiveSources": [
       {
         "driveId": "1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l",
@@ -5333,12 +4868,8 @@
     },
     "durationSeconds": 264.385,
     "duration": "4:24",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Of7d8dwFwA2qda_uTX2NOMY5bUOxDiQx.mp3",
     "originalFilename": "ECT - Machinist.mp3",
     "drive": "https://drive.google.com/file/d/1Of7d8dwFwA2qda_uTX2NOMY5bUOxDiQx/view?usp=drivesdk",
-    "audioBytes": 10575482,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8ba11386df5e36a297ced76531593369da284facce00adec3487a7dcb0168894",
     "archiveSources": [
       {
         "driveId": "1Of7d8dwFwA2qda_uTX2NOMY5bUOxDiQx",
@@ -5360,12 +4891,8 @@
     },
     "durationSeconds": 285.048,
     "duration": "4:45",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1UF8lItZ8HP2VLwIcGa8PLPiSQyZ6PhZP.mp3",
     "originalFilename": "Unlike (Original Mix).mp3",
     "drive": "https://drive.google.com/file/d/1UF8lItZ8HP2VLwIcGa8PLPiSQyZ6PhZP/view?usp=drivesdk",
-    "audioBytes": 12445471,
-    "audioBitrateKbps": 320,
-    "audioSha256": "9e4a5d79abcdf0b3fecec8c15a83e4409f6b00b75ae91d630c41c143f780ac9e",
     "archiveSources": [
       {
         "driveId": "1UF8lItZ8HP2VLwIcGa8PLPiSQyZ6PhZP",
@@ -5387,12 +4914,8 @@
     },
     "durationSeconds": 69.956,
     "duration": "1:10",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1wAKcnubIfvfjRqxEaNtp97RndJVX8inK.mp3",
     "originalFilename": "Simon.mp3",
     "drive": "https://drive.google.com/file/d/1wAKcnubIfvfjRqxEaNtp97RndJVX8inK/view?usp=drivesdk",
-    "audioBytes": 7686716,
-    "audioBitrateKbps": 320,
-    "audioSha256": "1e75a9c7bea4218d29f57671eef37c85b4b96b60bf571b8b3e7ed2c22b612948",
     "archiveSources": [
       {
         "driveId": "1wAKcnubIfvfjRqxEaNtp97RndJVX8inK",
@@ -5414,12 +4937,8 @@
     },
     "durationSeconds": 127.687,
     "duration": "2:08",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1427NdjnKvMZqWjlXDfvYKuMNCbvuuxn-.mp3",
     "originalFilename": "Preview_ECT_-_Badass_Gemini_From_Past.mp3",
     "drive": "https://drive.google.com/file/d/1427NdjnKvMZqWjlXDfvYKuMNCbvuuxn-/view?usp=drivesdk",
-    "audioBytes": 5107531,
-    "audioBitrateKbps": 320,
-    "audioSha256": "c887c5769ea95109e90e0de082570e3c80ed4a73e0049cc7b11e7af5e0541409",
     "archiveSources": [
       {
         "driveId": "1427NdjnKvMZqWjlXDfvYKuMNCbvuuxn-",
@@ -5447,12 +4966,8 @@
     },
     "durationSeconds": 121.208,
     "duration": "2:01",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/15MCaSz0n5I_6nXRxEkWoz7qB4uHz7CvT.mp3",
     "originalFilename": "Kleph.mp3",
     "drive": "https://drive.google.com/file/d/15MCaSz0n5I_6nXRxEkWoz7qB4uHz7CvT/view?usp=drivesdk",
-    "audioBytes": 5321460,
-    "audioBitrateKbps": 320,
-    "audioSha256": "b8eac9041ed695418f455629c1f6d86ace3b3c9f044923a68f4a420acc129b47",
     "archiveSources": [
       {
         "driveId": "15MCaSz0n5I_6nXRxEkWoz7qB4uHz7CvT",
@@ -5474,12 +4989,8 @@
     },
     "durationSeconds": 309.42,
     "duration": "5:09",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1NIxuW3RNG7SVDywqlXMR9knc5Lx00gMd.mp3",
     "originalFilename": "epic cheesy toast - Cupcake Cocktail.mp3",
     "drive": "https://drive.google.com/file/d/1NIxuW3RNG7SVDywqlXMR9knc5Lx00gMd/view?usp=drivesdk",
-    "audioBytes": 12386160,
-    "audioBitrateKbps": 320,
-    "audioSha256": "745ac4c72061c17937ab5e40a38ee78214c43db3462be68c0fdd17a9bc2c16dc",
     "archiveSources": [
       {
         "driveId": "1NIxuW3RNG7SVDywqlXMR9knc5Lx00gMd",
@@ -5501,12 +5012,8 @@
     },
     "durationSeconds": 264.438,
     "duration": "4:24",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1rNAWDWbsIn2qhoAi-GKsTIaO4yFNx2Ua.mp3",
     "originalFilename": "epic cheesy toast - Recluse.mp3",
     "drive": "https://drive.google.com/file/d/1rNAWDWbsIn2qhoAi-GKsTIaO4yFNx2Ua/view?usp=drivesdk",
-    "audioBytes": 10581711,
-    "audioBitrateKbps": 320,
-    "audioSha256": "a1e76e39d0bb251b52ec22bd9d408438177e662572a19fad2938724c079c2dd0",
     "archiveSources": [
       {
         "driveId": "1rNAWDWbsIn2qhoAi-GKsTIaO4yFNx2Ua",
@@ -5528,12 +5035,8 @@
     },
     "durationSeconds": 306.782,
     "duration": "5:07",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1jPNN4W2RkW2F7m64NqWLRjhaAqXMUiMq.mp3",
     "originalFilename": "epic cheesy toast - Rocket Jump.mp3",
     "drive": "https://drive.google.com/file/d/1jPNN4W2RkW2F7m64NqWLRjhaAqXMUiMq/view?usp=drivesdk",
-    "audioBytes": 6139893,
-    "audioBitrateKbps": 160,
-    "audioSha256": "229a754e7441890cad7f9d5a13f742648f08abb80409344a6ea7eb23fcb5bedd",
     "archiveSources": [
       {
         "driveId": "1jPNN4W2RkW2F7m64NqWLRjhaAqXMUiMq",
@@ -5555,12 +5058,8 @@
     },
     "durationSeconds": 123.82,
     "duration": "2:04",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/131llZ3DoAj4WCt00fQh-2w9xdPd1TYtW.mp3",
     "originalFilename": "Machinist Preview.mp3",
     "drive": "https://drive.google.com/file/d/131llZ3DoAj4WCt00fQh-2w9xdPd1TYtW/view?usp=drivesdk",
-    "audioBytes": 4952886,
-    "audioBitrateKbps": 320,
-    "audioSha256": "7c6723f8b0c1f2b92394390c5c166ed6de6bcaf9c1eb3f279d9260d0b207d2af",
     "archiveSources": [
       {
         "driveId": "131llZ3DoAj4WCt00fQh-2w9xdPd1TYtW",
@@ -5582,12 +5081,8 @@
     },
     "durationSeconds": 36.989,
     "duration": "0:37",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1IOYM-VD0hhSYsu38axBvvpSeOSODBAfl.mp3",
     "originalFilename": "trap.mp3",
     "drive": "https://drive.google.com/file/d/1IOYM-VD0hhSYsu38axBvvpSeOSODBAfl/view?usp=drivesdk",
-    "audioBytes": 1479645,
-    "audioBitrateKbps": 320,
-    "audioSha256": "157a011344f3045179c68622592fe0e8b55f4f95f999ed317a4cc9b713426884",
     "archiveSources": [
       {
         "driveId": "1IOYM-VD0hhSYsu38axBvvpSeOSODBAfl",
@@ -5609,12 +5104,8 @@
     },
     "durationSeconds": 61.492,
     "duration": "1:01",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1MW8vwrFdng8OVlV8TR-kSsNdOEFKOzfr.mp3",
     "originalFilename": "Caravan.mp3",
     "drive": "https://drive.google.com/file/d/1MW8vwrFdng8OVlV8TR-kSsNdOEFKOzfr/view?usp=drivesdk",
-    "audioBytes": 2459759,
-    "audioBitrateKbps": 320,
-    "audioSha256": "04bda1636a94a3c749f8e54fa33dceecd62c0159eba123c50ba727ad88d5c789",
     "archiveSources": [
       {
         "driveId": "1MW8vwrFdng8OVlV8TR-kSsNdOEFKOzfr",
@@ -5636,12 +5127,8 @@
     },
     "durationSeconds": 59.167,
     "duration": "0:59",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1fRRj3u4uJ4b2wBlV8AAKoAKO48U6S6Cg.mp3",
     "originalFilename": "Trap.mp3",
     "drive": "https://drive.google.com/file/d/1fRRj3u4uJ4b2wBlV8AAKoAKO48U6S6Cg/view?usp=drivesdk",
-    "audioBytes": 2366762,
-    "audioBitrateKbps": 320,
-    "audioSha256": "845ec172c0049cf36cdde5c3c5b69818c37a9894f2a74d4e40270f8d5597d85a",
     "archiveSources": [
       {
         "driveId": "1fRRj3u4uJ4b2wBlV8AAKoAKO48U6S6Cg",
@@ -5663,12 +5150,8 @@
     },
     "durationSeconds": 32.758,
     "duration": "0:33",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1wbLQBRbx7n4DzuCTXp7WPglWdwd2m1Zx.mp3",
     "originalFilename": "ID.mp3",
     "drive": "https://drive.google.com/file/d/1wbLQBRbx7n4DzuCTXp7WPglWdwd2m1Zx/view?usp=drivesdk",
-    "audioBytes": 1310372,
-    "audioBitrateKbps": 320,
-    "audioSha256": "d93a9a0ff9a9887685eeca74467ce6f5e835bc53ef437b0bceead7ea1ce98964",
     "archiveSources": [
       {
         "driveId": "1wbLQBRbx7n4DzuCTXp7WPglWdwd2m1Zx",
@@ -5690,12 +5173,8 @@
     },
     "durationSeconds": 22.544,
     "duration": "0:23",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1UU_CwjsS0R1zjR8DNlyXJQXDHNgYoKec.mp3",
     "originalFilename": "Us.mp3",
     "drive": "https://drive.google.com/file/d/1UU_CwjsS0R1zjR8DNlyXJQXDHNgYoKec/view?usp=drivesdk",
-    "audioBytes": 901817,
-    "audioBitrateKbps": 320,
-    "audioSha256": "8097754b90faa5ca787ce80d1b0a8bd4f3c8d5e439e7995d23ddf729153ac5ce",
     "archiveSources": [
       {
         "driveId": "1UU_CwjsS0R1zjR8DNlyXJQXDHNgYoKec",
@@ -5717,12 +5196,8 @@
     },
     "durationSeconds": 60.421,
     "duration": "1:00",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1gNtE13Gk4gc2-Y_70Y9LgEbGespvaOk2.mp3",
     "originalFilename": "Melody.mp3",
     "drive": "https://drive.google.com/file/d/1gNtE13Gk4gc2-Y_70Y9LgEbGespvaOk2/view?usp=drivesdk",
-    "audioBytes": 2416919,
-    "audioBitrateKbps": 320,
-    "audioSha256": "a3de0e483632990a5e8e3edba23db52c38bbe128d2ab8e1df6a6ca4c5eb376e5",
     "archiveSources": [
       {
         "driveId": "1gNtE13Gk4gc2-Y_70Y9LgEbGespvaOk2",
@@ -5744,12 +5219,8 @@
     },
     "durationSeconds": 202.606,
     "duration": "3:23",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Tj0Cl8xFslUiHd71-wop0mHkiuFDPFJA.mp3",
     "originalFilename": "MIX.mp3",
     "drive": "https://drive.google.com/file/d/1Tj0Cl8xFslUiHd71-wop0mHkiuFDPFJA/view?usp=drivesdk",
-    "audioBytes": 8104298,
-    "audioBitrateKbps": 320,
-    "audioSha256": "9b88a2036f1e4e1455afcf2332ff39f62eda562b67ebbc772aaf73d75ce53a7c",
     "archiveSources": [
       {
         "driveId": "1Tj0Cl8xFslUiHd71-wop0mHkiuFDPFJA",
@@ -5771,12 +5242,8 @@
     },
     "durationSeconds": 248.059,
     "duration": "4:08",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Bb80Thu01X9oLH6hbPt0ijv9xkIFFxCd.mp3",
     "originalFilename": "96.mp3",
     "drive": "https://drive.google.com/file/d/1Bb80Thu01X9oLH6hbPt0ijv9xkIFFxCd/view?usp=drivesdk",
-    "audioBytes": 9922434,
-    "audioBitrateKbps": 320,
-    "audioSha256": "85601f98e96d3d99447b2bd0e70cefc86bdfe527d5784c3c44a0919bdb3d2cf5",
     "archiveSources": [
       {
         "driveId": "1Bb80Thu01X9oLH6hbPt0ijv9xkIFFxCd",
@@ -5798,12 +5265,8 @@
     },
     "durationSeconds": 93.806,
     "duration": "1:34",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1527aivR5ZtboNwgss8JAC5-aY9WcOOS8.mp3",
     "originalFilename": "Cataclysm (2).mp3",
     "drive": "https://drive.google.com/file/d/1527aivR5ZtboNwgss8JAC5-aY9WcOOS8/view?usp=drivesdk",
-    "audioBytes": 3752298,
-    "audioBitrateKbps": 320,
-    "audioSha256": "e553e976265684ceceef15f3d231a4beefa5b5b54e449626ab5fa87fbfff5460",
     "archiveSources": [
       {
         "driveId": "1527aivR5ZtboNwgss8JAC5-aY9WcOOS8",
@@ -5825,12 +5288,8 @@
     },
     "durationSeconds": 165.042,
     "duration": "2:45",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1P4ECjBWTFoOYdnm4H7DY5SnZWmp2jDZN.mp3",
     "originalFilename": "Yooooopooooo.mp3",
     "drive": "https://drive.google.com/file/d/1P4ECjBWTFoOYdnm4H7DY5SnZWmp2jDZN/view?usp=drivesdk",
-    "audioBytes": 6601735,
-    "audioBitrateKbps": 320,
-    "audioSha256": "6a662e1a1ac84a9308e769728393a144012114e74345f5e4908cd7f6d43560bb",
     "archiveSources": [
       {
         "driveId": "1P4ECjBWTFoOYdnm4H7DY5SnZWmp2jDZN",
@@ -5852,12 +5311,8 @@
     },
     "durationSeconds": 49.345,
     "duration": "0:49",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1nRyI_fMBui1zfTIggBY5ULZJlkYfTMim.mp3",
     "originalFilename": "kik iz fluta.mp3",
     "drive": "https://drive.google.com/file/d/1nRyI_fMBui1zfTIggBY5ULZJlkYfTMim/view?usp=drivesdk",
-    "audioBytes": 1973882,
-    "audioBitrateKbps": 320,
-    "audioSha256": "0de684cfe114edef9d81a710084aa5ed364c204cc0d84188b7a8dc21818b993f",
     "archiveSources": [
       {
         "driveId": "1nRyI_fMBui1zfTIggBY5ULZJlkYfTMim",
@@ -5879,12 +5334,8 @@
     },
     "durationSeconds": 356.101,
     "duration": "5:56",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1zvJriko54wk-BiyM1aPvjXmJrlT66mp5.mp3",
     "originalFilename": "Good Old Days (Original Mix).mp3",
     "drive": "https://drive.google.com/file/d/1zvJriko54wk-BiyM1aPvjXmJrlT66mp5/view?usp=drivesdk",
-    "audioBytes": 14244119,
-    "audioBitrateKbps": 320,
-    "audioSha256": "5d6f2d43a580c734c1e1e232edec20028accc99478aae0c8fb25cb3165603580",
     "archiveSources": [
       {
         "driveId": "1zvJriko54wk-BiyM1aPvjXmJrlT66mp5",
@@ -5906,12 +5357,8 @@
     },
     "durationSeconds": 61.91,
     "duration": "1:02",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Q93N1YvWGPuh5aCxOMu1hvDN37H80t9g.mp3",
     "originalFilename": "Blackout (Preview).mp3",
     "drive": "https://drive.google.com/file/d/1Q93N1YvWGPuh5aCxOMu1hvDN37H80t9g/view?usp=drivesdk",
-    "audioBytes": 2476478,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ac558af8e79c653a2085d4fdf7735d54705574c69b13ff6a6c02097e16c39c07",
     "archiveSources": [
       {
         "driveId": "1Q93N1YvWGPuh5aCxOMu1hvDN37H80t9g",
@@ -5933,12 +5380,8 @@
     },
     "durationSeconds": 316.212,
     "duration": "5:16",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1xjPMjxmxXP3Pbln3rN5AUxV72WgpRopJ.mp3",
     "originalFilename": "Good Old Days (2).mp3",
     "drive": "https://drive.google.com/file/d/1xjPMjxmxXP3Pbln3rN5AUxV72WgpRopJ/view?usp=drivesdk",
-    "audioBytes": 12654358,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ebe7c9256e6430ccd260442bfc71c356ad8f7713f76fa5df146485b53c6092c4",
     "archiveSources": [
       {
         "driveId": "1xjPMjxmxXP3Pbln3rN5AUxV72WgpRopJ",
@@ -5960,12 +5403,8 @@
     },
     "durationSeconds": 263.105,
     "duration": "4:23",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1B46gE0cXUAxXMGwzeiivgxMypjcpvu_a.mp3",
     "originalFilename": "Good Old Days.mp3",
     "drive": "https://drive.google.com/file/d/1B46gE0cXUAxXMGwzeiivgxMypjcpvu_a/view?usp=drivesdk",
-    "audioBytes": 10529915,
-    "audioBitrateKbps": 320,
-    "audioSha256": "7054a8f87a8c29dd8e47986ff291a75161a078ae974e867194775e5a63818673",
     "archiveSources": [
       {
         "driveId": "1B46gE0cXUAxXMGwzeiivgxMypjcpvu_a",
@@ -5987,12 +5426,8 @@
     },
     "durationSeconds": 156.212,
     "duration": "2:36",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1PV0e4cRacFHKiDCwNpzgYW0aBGl1b675.mp3",
     "originalFilename": "Impulse.mp3",
     "drive": "https://drive.google.com/file/d/1PV0e4cRacFHKiDCwNpzgYW0aBGl1b675/view?usp=drivesdk",
-    "audioBytes": 6248559,
-    "audioBitrateKbps": 320,
-    "audioSha256": "3df511658e4627ded0b22e8adebc67378fab35a25c4f93420f112adfe0d18a61",
     "archiveSources": [
       {
         "driveId": "1PV0e4cRacFHKiDCwNpzgYW0aBGl1b675",
@@ -6014,12 +5449,8 @@
     },
     "durationSeconds": 108.278,
     "duration": "1:48",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1hN-0gga2Gb0hOjRIAfEPbLgf-c7HOqwI.mp3",
     "originalFilename": "Progressive BigRoom (2).mp3",
     "drive": "https://drive.google.com/file/d/1hN-0gga2Gb0hOjRIAfEPbLgf-c7HOqwI/view?usp=drivesdk",
-    "audioBytes": 6287077,
-    "audioBitrateKbps": 320,
-    "audioSha256": "03f87369684cd1c36038d121cc2bf5ec5483384219d4380633057fe3c01c9412",
     "archiveSources": [
       {
         "driveId": "1hN-0gga2Gb0hOjRIAfEPbLgf-c7HOqwI",
@@ -6041,12 +5472,8 @@
     },
     "durationSeconds": 252.839,
     "duration": "4:13",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1RyXloQ2Pu90inozwkloARcNLXLsNky8T.mp3",
     "originalFilename": "Tomahawk.mp3",
     "drive": "https://drive.google.com/file/d/1RyXloQ2Pu90inozwkloARcNLXLsNky8T/view?usp=drivesdk",
-    "audioBytes": 13669276,
-    "audioBitrateKbps": 320,
-    "audioSha256": "7824537dc8f76f1f3a9325c03fcff1aeee5a8d4eb5e2662462edbb9d7024d49a",
     "archiveSources": [
       {
         "driveId": "1RyXloQ2Pu90inozwkloARcNLXLsNky8T",
@@ -6068,12 +5495,8 @@
     },
     "durationSeconds": 76.669,
     "duration": "1:17",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Ow7vJ2jq0FI6CeZFyBbVCafZ301oQUzP.mp3",
     "originalFilename": "dmtr_vgs_lk_mk.mp3",
     "drive": "https://drive.google.com/file/d/1Ow7vJ2jq0FI6CeZFyBbVCafZ301oQUzP/view?usp=drivesdk",
-    "audioBytes": 1533458,
-    "audioBitrateKbps": 160,
-    "audioSha256": "beb915bc66a765e02d77f02b5b330eac2f62aad0b23289b5fcf47091d747b0b0",
     "archiveSources": [
       {
         "driveId": "1Ow7vJ2jq0FI6CeZFyBbVCafZ301oQUzP",
@@ -6095,12 +5518,8 @@
     },
     "durationSeconds": 79.752,
     "duration": "1:20",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1otCjJASlT_fjC5WDv5a1BTyZQ9bVm1w9.mp3",
     "originalFilename": "Progressive BigRoom.mp3",
     "drive": "https://drive.google.com/file/d/1otCjJASlT_fjC5WDv5a1BTyZQ9bVm1w9/view?usp=drivesdk",
-    "audioBytes": 3190143,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ae04092d39aa89bdaedef4cc7f09715f99b37da8e8b39496af0ed1cbe5e6a4dd",
     "archiveSources": [
       {
         "driveId": "1otCjJASlT_fjC5WDv5a1BTyZQ9bVm1w9",
@@ -6122,12 +5541,8 @@
     },
     "durationSeconds": 84.428,
     "duration": "1:24",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/19BWoYyeX-EBlz5RFMiX8MBX5ORxaQG1C.mp3",
     "originalFilename": "Bad Boy.mp3",
     "drive": "https://drive.google.com/file/d/19BWoYyeX-EBlz5RFMiX8MBX5ORxaQG1C/view?usp=drivesdk",
-    "audioBytes": 3377180,
-    "audioBitrateKbps": 320,
-    "audioSha256": "aefa668951f46efc6dfb6bc605a255f951d3d9930caad95727a9ef74a2df12be",
     "archiveSources": [
       {
         "driveId": "19BWoYyeX-EBlz5RFMiX8MBX5ORxaQG1C",
@@ -6149,12 +5564,8 @@
     },
     "durationSeconds": 110.681,
     "duration": "1:51",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/12DwbQietrT-RczxLabcC-93PO4yDS_Mm.mp3",
     "originalFilename": "Tomahawk (Working Title).mp3",
     "drive": "https://drive.google.com/file/d/12DwbQietrT-RczxLabcC-93PO4yDS_Mm/view?usp=drivesdk",
-    "audioBytes": 4427302,
-    "audioBitrateKbps": 320,
-    "audioSha256": "5582c7fb7c3661abfa8ea9ada109e2018b2fb1ba4dae4b5ba1ba557f048b062c",
     "archiveSources": [
       {
         "driveId": "12DwbQietrT-RczxLabcC-93PO4yDS_Mm",
@@ -6176,12 +5587,8 @@
     },
     "durationSeconds": 294.4,
     "duration": "4:54",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1oYWIjwrkE-H22CeW4iBJLXlX98YebccS.mp3",
     "originalFilename": "Afterlife (Working Title).mp3",
     "drive": "https://drive.google.com/file/d/1oYWIjwrkE-H22CeW4iBJLXlX98YebccS/view?usp=drivesdk",
-    "audioBytes": 12886941,
-    "audioBitrateKbps": 320,
-    "audioSha256": "0d9a55e34cf22a5121825c29b1ab18fabdd3b624dba708065944bd468b6bde19",
     "archiveSources": [
       {
         "driveId": "1oYWIjwrkE-H22CeW4iBJLXlX98YebccS",
@@ -6203,12 +5610,8 @@
     },
     "durationSeconds": 208.431,
     "duration": "3:28",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1-qhDNfXIGLDXdCGWhYotnsTnKqy1sZkT.mp3",
     "originalFilename": "Cataclysm.mp3",
     "drive": "https://drive.google.com/file/d/1-qhDNfXIGLDXdCGWhYotnsTnKqy1sZkT/view?usp=drivesdk",
-    "audioBytes": 9361972,
-    "audioBitrateKbps": 320,
-    "audioSha256": "9feef9ffb1a118ed4640b0b03f1aabe58fdf27eea1682f95de51bcfbb83d5771",
     "archiveSources": [
       {
         "driveId": "1-qhDNfXIGLDXdCGWhYotnsTnKqy1sZkT",
@@ -6230,12 +5633,8 @@
     },
     "durationSeconds": 167.236,
     "duration": "2:47",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/14z9g2qSOLiBfAbE1SuCHG-MmYMwRdQ4S.mp3",
     "originalFilename": "Kids 2.mp3",
     "drive": "https://drive.google.com/file/d/14z9g2qSOLiBfAbE1SuCHG-MmYMwRdQ4S/view?usp=drivesdk",
-    "audioBytes": 7935469,
-    "audioBitrateKbps": 320,
-    "audioSha256": "facb56204576aa27f51c0199086998eb702bc37284fa7a421937ba8068b1c035",
     "archiveSources": [
       {
         "driveId": "14z9g2qSOLiBfAbE1SuCHG-MmYMwRdQ4S",
@@ -6257,12 +5656,8 @@
     },
     "durationSeconds": 296.307,
     "duration": "4:56",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/11Wqvr8WmvAxrnDXddyOKsNSsH01WWGn5.mp3",
     "originalFilename": "Kappa Kabanna.mp3",
     "drive": "https://drive.google.com/file/d/11Wqvr8WmvAxrnDXddyOKsNSsH01WWGn5/view?usp=drivesdk",
-    "audioBytes": 12076382,
-    "audioBitrateKbps": 320,
-    "audioSha256": "1bc086723bb28538c37b3d22697a9e6becafa2752af5c1d62960355b429a6ddc",
     "archiveSources": [
       {
         "driveId": "11Wqvr8WmvAxrnDXddyOKsNSsH01WWGn5",
@@ -6284,12 +5679,8 @@
     },
     "durationSeconds": 422.165,
     "duration": "7:02",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1719QNcQrOwzRU-__Hjhn7IFH6f4JA-Wr.mp3",
     "originalFilename": "Ne Ponimation.mp3",
     "drive": "https://drive.google.com/file/d/1719QNcQrOwzRU-__Hjhn7IFH6f4JA-Wr/view?usp=drivesdk",
-    "audioBytes": 18494054,
-    "audioBitrateKbps": 320,
-    "audioSha256": "7729442570c7d1e8a9e01683f862525c26eba627b48a37dc94ae9cfd9191c926",
     "archiveSources": [
       {
         "driveId": "1719QNcQrOwzRU-__Hjhn7IFH6f4JA-Wr",
@@ -6311,12 +5702,8 @@
     },
     "durationSeconds": 113.267,
     "duration": "1:53",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1cThjpQmnYQ6w1GWONyFFfgmQYqa2xP4X.mp3",
     "originalFilename": "Untitled.mp3",
     "drive": "https://drive.google.com/file/d/1cThjpQmnYQ6w1GWONyFFfgmQYqa2xP4X/view?usp=drivesdk",
-    "audioBytes": 6406538,
-    "audioBitrateKbps": 320,
-    "audioSha256": "286ff8988dfc76d89cce736bd72b64bee2229dd97a26bddb87fe5023f3200dc3",
     "archiveSources": [
       {
         "driveId": "1cThjpQmnYQ6w1GWONyFFfgmQYqa2xP4X",
@@ -6338,12 +5725,8 @@
     },
     "durationSeconds": 67.239,
     "duration": "1:07",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1X2WDUUhKjUNCz1XC0oSqhwHDZ7BEu5vz.mp3",
     "originalFilename": "memes through desert.mp3",
     "drive": "https://drive.google.com/file/d/1X2WDUUhKjUNCz1XC0oSqhwHDZ7BEu5vz/view?usp=drivesdk",
-    "audioBytes": 2689623,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ad45c77181697b2c3e974e08ad7fca33c2f34f9bc47899470d8c143ea7ae1807",
     "archiveSources": [
       {
         "driveId": "1X2WDUUhKjUNCz1XC0oSqhwHDZ7BEu5vz",
@@ -6365,12 +5748,8 @@
     },
     "durationSeconds": 51.252,
     "duration": "0:51",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1TwqcNVJupGz7iPsDKC3MlmZMHLJwwswl.mp3",
     "originalFilename": "Playground_Moxxy.mp3",
     "drive": "https://drive.google.com/file/d/1TwqcNVJupGz7iPsDKC3MlmZMHLJwwswl/view?usp=drivesdk",
-    "audioBytes": 717587,
-    "audioBitrateKbps": 112,
-    "audioSha256": "09f00aa8f0ef00da36802fdbca86fbd49d2c8248188ba870119cb28e20604f61",
     "archiveSources": [
       {
         "driveId": "1TwqcNVJupGz7iPsDKC3MlmZMHLJwwswl",
@@ -6392,12 +5771,8 @@
     },
     "durationSeconds": 59.899,
     "duration": "1:00",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1cQuq1-wj9Ebs-K73s22a3vfHRMNwkwA0.mp3",
     "originalFilename": "PH+SHREK.mp3",
     "drive": "https://drive.google.com/file/d/1cQuq1-wj9Ebs-K73s22a3vfHRMNwkwA0/view?usp=drivesdk",
-    "audioBytes": 2396020,
-    "audioBitrateKbps": 320,
-    "audioSha256": "24546fe0c679b90434b536597263de1e1f8ad99269a25ef077612245a8376449",
     "archiveSources": [
       {
         "driveId": "1cQuq1-wj9Ebs-K73s22a3vfHRMNwkwA0",
@@ -6419,12 +5794,8 @@
     },
     "durationSeconds": 169.691,
     "duration": "2:50",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1O58lIMKV9fdfh9fxDWi8LQA5EkGOE8n_.mp3",
     "originalFilename": "MASH-UP.mp3",
     "drive": "https://drive.google.com/file/d/1O58lIMKV9fdfh9fxDWi8LQA5EkGOE8n_/view?usp=drivesdk",
-    "audioBytes": 6787727,
-    "audioBitrateKbps": 320,
-    "audioSha256": "5cc074a80845d9ab8e4f4bce5b356e7d003b80672102b9c70006c251e28aabb3",
     "archiveSources": [
       {
         "driveId": "1O58lIMKV9fdfh9fxDWi8LQA5EkGOE8n_",
@@ -6446,12 +5817,8 @@
     },
     "durationSeconds": 293.93,
     "duration": "4:54",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Ss5Xfa4UHKt4zzaxlJL3ONaW8k8zzWVs.mp3",
     "originalFilename": "MASH-UP 4 (69 + Breakbot).mp3",
     "drive": "https://drive.google.com/file/d/1Ss5Xfa4UHKt4zzaxlJL3ONaW8k8zzWVs/view?usp=drivesdk",
-    "audioBytes": 11757261,
-    "audioBitrateKbps": 320,
-    "audioSha256": "332ffe4fd25bcf4c183c7b5633b6f830ec04b94b2e71985128cc26f6e543b7f0",
     "archiveSources": [
       {
         "driveId": "1Ss5Xfa4UHKt4zzaxlJL3ONaW8k8zzWVs",
@@ -6473,12 +5840,8 @@
     },
     "durationSeconds": 22.256,
     "duration": "0:22",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/14PYDrRa6XYyhetZmWTyI-KHxpdn8DMp7.mp3",
     "originalFilename": "Madik_Intro_4_Final.mp3",
     "drive": "https://drive.google.com/file/d/14PYDrRa6XYyhetZmWTyI-KHxpdn8DMp7/view?usp=drivesdk",
-    "audioBytes": 890323,
-    "audioBitrateKbps": 320,
-    "audioSha256": "12ca0c3761127734e963d46ac6bf2d4ab18bb7c88dfb08f69446c130c4431d9d",
     "archiveSources": [
       {
         "driveId": "14PYDrRa6XYyhetZmWTyI-KHxpdn8DMp7",
@@ -6500,12 +5863,8 @@
     },
     "durationSeconds": 58.671,
     "duration": "0:59",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/19PfMI6f4DcwjMbkzYWL73TvL9YnH6DkD.mp3",
     "originalFilename": "Dream_Mastered.mp3",
     "drive": "https://drive.google.com/file/d/19PfMI6f4DcwjMbkzYWL73TvL9YnH6DkD/view?usp=drivesdk",
-    "audioBytes": 2346910,
-    "audioBitrateKbps": 320,
-    "audioSha256": "dce2ce08c32e5cf6b2ea3e72165602011875479cf1f070451404ffc2fae7e2b6",
     "archiveSources": [
       {
         "driveId": "19PfMI6f4DcwjMbkzYWL73TvL9YnH6DkD",
@@ -6527,12 +5886,8 @@
     },
     "durationSeconds": 48.065,
     "duration": "0:48",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l.mp3",
     "originalFilename": "BYDILDO 4.mp3",
     "drive": "https://drive.google.com/file/d/1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l/view?usp=drivesdk",
-    "audioBytes": 1922682,
-    "audioBitrateKbps": 320,
-    "audioSha256": "23876fccbdab7f171a4a87b6f9fe5c71c5e749d029b34dd53c4e782e941ffe04",
     "archiveSources": [
       {
         "driveId": "1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l",
