@@ -1,60 +1,37 @@
 {
-  "title": "UZI Boomstick",
-  "id": "G1nBOYhlirA",
-  "duration": "3:17",
+  "title": "Puppet Master",
+  "id": "spotify-5HK2OL2RTGQmqXt9jahbWL",
+  "duration": "3:07",
+  "durationSeconds": 187,
   "artist": "peacepipe04",
   "type": "Release",
-  "youtube": "Zv5tb4Af7AE",
-  "audio": "assets/audio/1okU0lcY0mQbmWU1wZLx8rRVU9SjZ6oFH.mp3",
-  "drive": "https://drive.google.com/file/d/1okU0lcY0mQbmWU1wZLx8rRVU9SjZ6oFH/view?usp=drivesdk",
-  "originalFilename": "peacepipe04 - UZI boomstick.mp3",
-  "audioBytes": 7871272,
   "releaseStatus": "official",
+  "spotify": "5HK2OL2RTGQmqXt9jahbWL",
+  "spotifyKind": "track",
+  "spotifyAlbum": "0k9L3rYxEaxPLB82XKJq1E",
   "streamingLinks": {
-    "spotify": "https://open.spotify.com/track/5CNDxo4CZHSylhEVEEz0iY",
-    "youtubeMusic": "https://music.youtube.com/watch?v=Zv5tb4Af7AE",
-    "tidal": "https://tidal.com/track/571259301",
-    "amazonMusic": "https://music.amazon.com/albums/B0HNLT46FJ?trackAsin=B0HNM91KTT",
-    "appleMusic": "https://music.apple.com/us/album/uzi-boomstick/6824657598?i=6824657729&uo=4"
+    "spotify": "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL"
   },
   "releaseVerification": {
-    "checkedAt": "2026-10-19",
-    "reason": "Exact title and artist verified on Spotify, YouTube Music, TIDAL and Amazon Music. Spotify confirms release date and Chicken Balls Records credits.",
-    "source": "https://open.spotify.com/track/5CNDxo4CZHSylhEVEEz0iY",
+    "checkedAt": "2026-12-19",
+    "reason": "Exact title and artist verified on Spotify. Spotify confirms release date 16 December 2026 and Chicken Balls Records credits.",
+    "source": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
     "sources": [
-      "https://open.spotify.com/track/5CNDxo4CZHSylhEVEEz0iY",
-      "https://music.youtube.com/watch?v=Zv5tb4Af7AE",
-      "https://tidal.com/track/571259301",
-      "https://music.amazon.com/albums/B0HNLT46FJ?trackAsin=B0HNM91KTT"
+      "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E"
     ]
   },
-  "durationSeconds": 196.78,
-  "releaseDate": "2026-10-19",
-  "releaseDateSource": "Project owner: release date corrected to 19 October 2026",
-  "audioBitrateKbps": 320,
-  "audioSha256": "cb22da85fe25690f840735834651bf14dc0feb1ab61cbd70fdfc759cd5e5d1c9",
-  "archiveSources": [
-    {
-      "driveId": "1okU0lcY0mQbmWU1wZLx8rRVU9SjZ6oFH",
-      "filename": "peacepipe04 - UZI boomstick.mp3",
-      "folder": "Peacepipe04",
-      "url": "https://drive.google.com/file/d/1okU0lcY0mQbmWU1wZLx8rRVU9SjZ6oFH/view?usp=drivesdk"
-    }
-  ],
-  "spotify": "5CNDxo4CZHSylhEVEEz0iY",
-  "officialReleaseDate": "2026-10-19",
-  "officialReleaseDateSource": "Project owner: release date corrected to 19 October 2026",
-  "originalUploadDate": "2025-06-20",
-  "originalYoutube": "G1nBOYhlirA",
-  "genre": "Electronic",
+  "releaseDate": "2026-12-16",
+  "releaseDateSource": "Spotify release page",
+  "officialReleaseDate": "2026-12-16",
+  "officialReleaseDateSource": "Spotify release page",
+  "genre": null,
   "label": "Chicken Balls Records",
   "copyright": "© 2026 Chicken Balls Records ℗ 2026 Chicken Balls Records",
-  "artwork": "assets/artwork/uzi-boomstick-cover-2026-12.jpg",
-  "artworkNote": "High-resolution original cover supplied by the artist",
-  "description": "UZI Boomstick, the new single from peacepipe04, released on Chicken Balls Records.",
+  "artwork": "assets/artwork/puppet-master-cover.jpg",
+  "artworkNote": "Official single cover from Spotify (640 × 640)",
+  "description": "Puppet Master, the new single from peacepipe04, released on Chicken Balls Records.",
   "descriptionSource": "Release information",
-  "sourceUrl": "https://open.spotify.com/track/5CNDxo4CZHSylhEVEEz0iY",
-  "verifiedAt": "2026-10-19",
-  "platformReleaseDate": "2026-10-13",
-  "featureColor": "green"
+  "sourceUrl": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
+  "verifiedAt": "2026-12-19",
+  "featureColor": "purple"
 }
