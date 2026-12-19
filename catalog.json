@@ -964,8 +964,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "Ruk54SRuRJg",
-    "audio": "assets/audio/platform-Ruk54SRuRJg.mp3",
-    "audioBytes": 5226429,
     "originalFilename": "peacepipe04 - Ian Oliver ft. Eastenders - Vino Vino_-_slowed w reverb.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=Ruk54SRuRJg",
@@ -978,8 +976,7 @@
     },
     "durationSeconds": 191.379,
     "releaseDate": "2026-09-19",
-    "releaseDateSource": "https://www.youtube.com/watch?v=Ruk54SRuRJg",
-    "audioBitrateKbps": 218
+    "releaseDateSource": "https://www.youtube.com/watch?v=Ruk54SRuRJg"
   },
   {
     "title": "generic indie pop song",
@@ -988,8 +985,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "oasfLfWYgTo",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1TyzUHLWybby4NPNgcZBQTxFaD_EcXwMv.mp3",
-    "audioBytes": 8354015,
     "originalFilename": "peacepipe04 - generic indie pop song.mp3",
     "audioSource": "https://www.youtube.com/watch?v=oasfLfWYgTo",
     "releaseStatus": "unofficial",
@@ -1001,9 +996,7 @@
     },
     "durationSeconds": 208.849,
     "releaseDate": "2026-06-21",
-    "drive": "https://drive.google.com/file/d/1TyzUHLWybby4NPNgcZBQTxFaD_EcXwMv/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "d7cc29f96aaeaf86ddc68d3d03ad87fe4f28e51052194216537e803c7dd86e9b",
+    "drive": "https://drive.google.com/file/d/1eY7hnlTmfOjbsFbIzuKVay5ioS0y7kob/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1TyzUHLWybby4NPNgcZBQTxFaD_EcXwMv",
@@ -1020,8 +1013,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "Z6MmnzhYt7I",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1gMfudIIuyRE65N0sL85iQuBXIaWDrYEW.mp3",
-    "audioBytes": 5415762,
     "originalFilename": "the trashbird.mp3",
     "audioSource": "https://www.youtube.com/watch?v=Z6MmnzhYt7I",
     "releaseStatus": "unofficial",
@@ -1034,9 +1025,7 @@
     "durationSeconds": 135.393,
     "releaseDate": "2026-05-09",
     "releaseDateSource": "https://www.youtube.com/watch?v=Z6MmnzhYt7I",
-    "drive": "https://drive.google.com/file/d/1gMfudIIuyRE65N0sL85iQuBXIaWDrYEW/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "0f62ff20024df6bbec1dcefaa34e69b0a65c23c40d61c2fa2a9dd8a255f9ec3c",
+    "drive": "https://drive.google.com/file/d/19Him4txe09tts3CwIYHgV65sTBA2vusy/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1gMfudIIuyRE65N0sL85iQuBXIaWDrYEW",
@@ -1053,10 +1042,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "ZODS3DRGkhc",
-    "audio": "assets/audio/1lwZiPgcz-1PF-RVO4AzwHLEhjfJL3WUc.mp3",
-    "drive": "https://drive.google.com/file/d/1lwZiPgcz-1PF-RVO4AzwHLEhjfJL3WUc/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1FM8WhaXMWswylkjmDXQloY5EAR2AXbAz/view?usp=drivesdk",
     "originalFilename": "Instrumental_Cupcakke - Duck Duck Goose peacepipe04 disco remix.mp3",
-    "audioBytes": 6001949,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1067,8 +1054,6 @@
     "durationSeconds": 150.047,
     "releaseDate": "2026-05-09",
     "releaseDateSource": "https://www.youtube.com/watch?v=ZODS3DRGkhc",
-    "audioBitrateKbps": 320,
-    "audioSha256": "350947b5cd22b41f10ec8f998d6298e52e7306ce42c160dd8bd2ed4ab6cd0a62",
     "archiveSources": [
       {
         "driveId": "1lwZiPgcz-1PF-RVO4AzwHLEhjfJL3WUc",
@@ -1085,10 +1070,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "4DikQvqlHYI",
-    "audio": "assets/audio/11KmavVwV2B3bz45uOEUph4G-I_9sFcLU.mp3",
-    "drive": "https://drive.google.com/file/d/11KmavVwV2B3bz45uOEUph4G-I_9sFcLU/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1cGB--ssjcJPF4BAGwfDIT3RoU2qaMCe7/view?usp=drivesdk",
     "originalFilename": "Cupcakke - Duck Duck Goose peacepipe04 disco remix.mp3",
-    "audioBytes": 6195256,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1099,8 +1082,6 @@
     "durationSeconds": 154.88,
     "releaseDate": "2026-04-13",
     "releaseDateSource": "https://www.youtube.com/watch?v=4DikQvqlHYI",
-    "audioBitrateKbps": 320,
-    "audioSha256": "6296363aaf6d79592e24bf08a04a8e8bf5c763f5460e0aef1e1df75d9a9b386a",
     "archiveSources": [
       {
         "driveId": "11KmavVwV2B3bz45uOEUph4G-I_9sFcLU",
@@ -1117,10 +1098,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "h8mS3jgxp58",
-    "audio": "assets/audio/18WlrYhLvsZqqFJcSAichEuj0AVXO5VjT.mp3",
-    "drive": "https://drive.google.com/file/d/18WlrYhLvsZqqFJcSAichEuj0AVXO5VjT/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1a-xxPBGzrqgNdD8HcoxuC7M7SkggNbQs/view?usp=drivesdk",
     "originalFilename": "Animals remix.mp3",
-    "audioBytes": 4889133,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1131,8 +1110,6 @@
     "durationSeconds": 122.227,
     "releaseDate": "2026-02-21",
     "releaseDateSource": "https://www.youtube.com/watch?v=h8mS3jgxp58",
-    "audioBitrateKbps": 320,
-    "audioSha256": "d1825046b5a5b573d4e152e41a71c9552f2f502b97b6a6c595f009a0dc0063dc",
     "archiveSources": [
       {
         "driveId": "18WlrYhLvsZqqFJcSAichEuj0AVXO5VjT",
@@ -1186,10 +1163,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "k9DkmBd2SFg",
-    "audio": "assets/audio/1P8pH3wu4Bm5bOPX7bk9KzPz1jgfgrnzR.mp3",
-    "drive": "https://drive.google.com/file/d/1P8pH3wu4Bm5bOPX7bk9KzPz1jgfgrnzR/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/10sEDfuMPmj6QrBKAPG9g8VU0mWNytUYS/view?usp=drivesdk",
     "originalFilename": "Phil Fuldner - Miami Pop (peacepipe04 remix).mp3",
-    "audioBytes": 6078227,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1200,8 +1175,6 @@
     "durationSeconds": 151.954,
     "releaseDate": "2025-12-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=k9DkmBd2SFg",
-    "audioBitrateKbps": 320,
-    "audioSha256": "d2646ddcaaa9a1719fc035ad21ba0377699dbb1cbeef8c164ee97f51f264659e",
     "archiveSources": [
       {
         "driveId": "1P8pH3wu4Bm5bOPX7bk9KzPz1jgfgrnzR",
@@ -1218,10 +1191,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "ZAHhsKEW2jk",
-    "audio": "assets/audio/1Ni6SDJkM4WDSafBrux8DBZm8nXw3NtLa.mp3",
-    "drive": "https://drive.google.com/file/d/1Ni6SDJkM4WDSafBrux8DBZm8nXw3NtLa/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1ADpT_tmoBnRaiRNiWwyDVy8xuzeuaurO/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - um jogo no paraiso_SPED UP.mp3",
-    "audioBytes": 7239109,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1232,8 +1203,6 @@
     "durationSeconds": 180.976,
     "releaseDate": "2025-11-13",
     "releaseDateSource": "https://www.youtube.com/watch?v=ZAHhsKEW2jk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "49acaa8bfa2ece80059ab0cfe0d0a592d426f7bf53f461aea0c42c4aa15b65d0",
     "archiveSources": [
       {
         "driveId": "1Ni6SDJkM4WDSafBrux8DBZm8nXw3NtLa",
@@ -1250,10 +1219,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "zB1mfz7o_-0",
-    "audio": "assets/audio/1SQRtHh-nH0mgMdWE0p8RFYmOHJ_NoQVZ.mp3",
-    "drive": "https://drive.google.com/file/d/1SQRtHh-nH0mgMdWE0p8RFYmOHJ_NoQVZ/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1hn6PzCESP_Nbr74WaLPN9wA4LYGwEAap/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - um jogo no paraiso.mp3",
-    "audioBytes": 8555680,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1264,8 +1231,6 @@
     "durationSeconds": 213.891,
     "releaseDate": "2025-11-11",
     "releaseDateSource": "https://www.youtube.com/watch?v=zB1mfz7o_-0",
-    "audioBitrateKbps": 320,
-    "audioSha256": "e4198c5f0e3a5cb8614cb258396ce9ee0799296018551c90baaa62e218ac8bb5",
     "archiveSources": [
       {
         "driveId": "1SQRtHh-nH0mgMdWE0p8RFYmOHJ_NoQVZ",
@@ -1282,10 +1247,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "GL55YP8_0E4",
-    "audio": "assets/audio/1i-MH0v35eHFjeIHpJJiQ9Fyj1zUr5wjN.mp3",
-    "drive": "https://drive.google.com/file/d/1i-MH0v35eHFjeIHpJJiQ9Fyj1zUr5wjN/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1gln2HpTcRVPwmTzDRAEU7PyDABu9mVRu/view?usp=drivesdk",
     "originalFilename": "Cupcakke - CPR but its 70s corno music_INSTRUMENTAL.mp3",
-    "audioBytes": 7488839,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1296,8 +1259,6 @@
     "durationSeconds": 187.22,
     "releaseDate": "2025-11-06",
     "releaseDateSource": "https://www.youtube.com/watch?v=GL55YP8_0E4",
-    "audioBitrateKbps": 320,
-    "audioSha256": "5efa4413bd27a42de1b3315fd2e0cfdde5b4de42159aa9c39ecc4edddbd908dc",
     "archiveSources": [
       {
         "driveId": "1i-MH0v35eHFjeIHpJJiQ9Fyj1zUr5wjN",
@@ -1314,10 +1275,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "ngFdLogRMtg",
-    "audio": "assets/audio/10i5S83Tww9JX4zEGZqTwNhMJi6wDJYOq.mp3",
-    "drive": "https://drive.google.com/file/d/10i5S83Tww9JX4zEGZqTwNhMJi6wDJYOq/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1aRBHrlVy3nAwHBw_922RJqP_TNts-HHF/view?usp=drivesdk",
     "originalFilename": "Cupcakke - CPR but its 70s corno music.mp3",
-    "audioBytes": 7488839,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1328,8 +1287,6 @@
     "durationSeconds": 187.22,
     "releaseDate": "2025-10-11",
     "releaseDateSource": "https://www.youtube.com/watch?v=ngFdLogRMtg",
-    "audioBitrateKbps": 320,
-    "audioSha256": "280c9e801487e4a4d89d90676148c626a5b81d867c1ace1e853776a1fb0afb53",
     "archiveSources": [
       {
         "driveId": "10i5S83Tww9JX4zEGZqTwNhMJi6wDJYOq",
@@ -1346,8 +1303,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "p8XDTN84aKs",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1qXqk5dcgKeJjk_bwZe7qOivwEThicPjR.mp3",
-    "audioBytes": 10201394,
     "originalFilename": "naya - bubble town (peacepipe04 remix).mp3",
     "audioSource": "https://www.youtube.com/watch?v=p8XDTN84aKs",
     "releaseStatus": "unofficial",
@@ -1360,9 +1315,7 @@
     "durationSeconds": 255.033,
     "releaseDate": "2025-07-28",
     "releaseDateSource": "https://www.youtube.com/watch?v=p8XDTN84aKs",
-    "drive": "https://drive.google.com/file/d/1qXqk5dcgKeJjk_bwZe7qOivwEThicPjR/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "f4fa69b089a0bef3c4afa7d2a884a6ab45e711866d5d74cd28bf3cf40a527b69",
+    "drive": "https://drive.google.com/file/d/1gLA_146i2YUnewCXq7-oHl_YE6oXCKEg/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1qXqk5dcgKeJjk_bwZe7qOivwEThicPjR",
@@ -1379,10 +1332,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "T3e_CcZFl9w",
-    "audio": "assets/audio/15oyIgTutaewP4sC-Ipybq9-EX7BVbuE7.mp3",
-    "drive": "https://drive.google.com/file/d/15oyIgTutaewP4sC-Ipybq9-EX7BVbuE7/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1-FWIDoOEQRI3P4baxyEOoQIkVlNszbaC/view?usp=drivesdk",
     "originalFilename": "wipeout final pp04 remix.mp3",
-    "audioBytes": 4451321,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1393,8 +1344,6 @@
     "durationSeconds": 111.282,
     "releaseDate": "2025-07-15",
     "releaseDateSource": "https://www.youtube.com/watch?v=T3e_CcZFl9w",
-    "audioBitrateKbps": 320,
-    "audioSha256": "3568d8b73c85f6a391040882c1c678f0ed136147ee1a8879915eb82dec45f990",
     "archiveSources": [
       {
         "driveId": "15oyIgTutaewP4sC-Ipybq9-EX7BVbuE7",
@@ -1464,10 +1413,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "VHzt6B4mPl4",
-    "audio": "assets/audio/1skceFpjQ_E0n_Wx5t_NQVwZA5aUvkZhY.mp3",
-    "drive": "https://drive.google.com/file/d/1skceFpjQ_E0n_Wx5t_NQVwZA5aUvkZhY/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1RtAUvRSIrcAVPvIE62ejArYYdR9Ls_Kl/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - mad woman ting [ffll].mp3",
-    "audioBytes": 8981998,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1478,8 +1425,6 @@
     "durationSeconds": 224.549,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=VHzt6B4mPl4",
-    "audioBitrateKbps": 320,
-    "audioSha256": "c68e3e4bcc90aa0b407d73229c1be74ae7760ba3c5c21345a50499ef5e2b2626",
     "archiveSources": [
       {
         "driveId": "1skceFpjQ_E0n_Wx5t_NQVwZA5aUvkZhY",
@@ -1496,10 +1441,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "TXr-XnyhmzQ",
-    "audio": "assets/audio/1uVE_U4BtbIX4U3bPeKzZY4o0PXAs2xqN.mp3",
-    "drive": "https://drive.google.com/file/d/1uVE_U4BtbIX4U3bPeKzZY4o0PXAs2xqN/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1fowL8kR1HbOXeV2cA-qG7SI6USKsHKJV/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - a room of tools guided by marked knight [ffll].mp3",
-    "audioBytes": 8672709,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1510,8 +1453,6 @@
     "durationSeconds": 216.816,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=TXr-XnyhmzQ",
-    "audioBitrateKbps": 320,
-    "audioSha256": "e519551a8cf9e65fefd522c31f6024c1dfd8d244bdfcfb705a8813f4491e42f6",
     "archiveSources": [
       {
         "driveId": "1uVE_U4BtbIX4U3bPeKzZY4o0PXAs2xqN",
@@ -1528,10 +1469,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "ju_Drex7dG8",
-    "audio": "assets/audio/1XS8rW6VENFUvNPyfcLinHP2QRd0rVDEY.mp3",
-    "drive": "https://drive.google.com/file/d/1XS8rW6VENFUvNPyfcLinHP2QRd0rVDEY/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1nX4C3u9uyjEYVAH2hFfoMsJzrzxM09gz/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - descendant decade [ffll].mp3",
-    "audioBytes": 8078162,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1542,8 +1481,6 @@
     "durationSeconds": 201.953,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=ju_Drex7dG8",
-    "audioBitrateKbps": 320,
-    "audioSha256": "ea2a8ac6a9eaa17e799b7669d6ba221a71a43acd1f96435a246cc72ec595773f",
     "archiveSources": [
       {
         "driveId": "1XS8rW6VENFUvNPyfcLinHP2QRd0rVDEY",
@@ -1560,10 +1497,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "xPmZbntLoDQ",
-    "audio": "assets/audio/19THyla51bqK_EMltZZ1nQy2iRnfATPMu.mp3",
-    "drive": "https://drive.google.com/file/d/19THyla51bqK_EMltZZ1nQy2iRnfATPMu/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1e9xuyj-yn8GxGWveCoCiiYbixMcxoCVj/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - ûëçåøßœîæ [ffll].mp3",
-    "audioBytes": 4201590,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1574,8 +1509,6 @@
     "durationSeconds": 105.038,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=xPmZbntLoDQ",
-    "audioBitrateKbps": 320,
-    "audioSha256": "4bd7779c5773ff871359f8e63edb542aaaefcd84b7d266d60cf884f09fd95443",
     "archiveSources": [
       {
         "driveId": "19THyla51bqK_EMltZZ1nQy2iRnfATPMu",
@@ -1592,10 +1525,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "lOeJPbG_mtw",
-    "audio": "assets/audio/1uyfUwfXk7CC15fL47rzKwOQuzdx-Xv0k.mp3",
-    "drive": "https://drive.google.com/file/d/1uyfUwfXk7CC15fL47rzKwOQuzdx-Xv0k/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1Wg4S6KHiA8bgEC2LIRqpzPTrUsV7kkY_/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - ainsley kensington [ffll].mp3",
-    "audioBytes": 8207729,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -1606,8 +1537,6 @@
     "durationSeconds": 205.192,
     "releaseDate": "2025-04-24",
     "releaseDateSource": "https://www.youtube.com/watch?v=lOeJPbG_mtw",
-    "audioBitrateKbps": 320,
-    "audioSha256": "257d2ba77b34a492bcb92a9348d4364e406110c1e602080a4b990060ecfb24b2",
     "archiveSources": [
       {
         "driveId": "1uyfUwfXk7CC15fL47rzKwOQuzdx-Xv0k",
@@ -1758,8 +1687,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "AF9uT6lS8rI",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1bpJ_KMI7OKsKYpWf2XSUinUNjsGmqofg.mp3",
-    "audioBytes": 13127123,
     "originalFilename": "Audionerds - I HOUSE U.mp3",
     "audioSource": "https://www.youtube.com/watch?v=AF9uT6lS8rI",
     "releaseStatus": "unofficial",
@@ -1773,8 +1700,6 @@
     "releaseDate": "2025-04-04",
     "releaseDateSource": "https://www.youtube.com/watch?v=AF9uT6lS8rI",
     "drive": "https://drive.google.com/file/d/1bpJ_KMI7OKsKYpWf2XSUinUNjsGmqofg/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "678be6a7fffacfe9f1c7403b3d27335a2898fd23ca30949e2bf52ad8ae021410",
     "archiveSources": [
       {
         "driveId": "1bpJ_KMI7OKsKYpWf2XSUinUNjsGmqofg",
@@ -1970,8 +1895,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "MkgNTNv5Bhw",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1usWl6aPdz9qIbZOeNlBP__0Hz6WFv2jz.mp3",
-    "audioBytes": 4219368,
     "originalFilename": "Soulja Boy X Wide Putin.mp3",
     "audioSource": "https://www.youtube.com/watch?v=MkgNTNv5Bhw",
     "releaseStatus": "unofficial",
@@ -1985,8 +1908,6 @@
     "releaseDate": "2025-02-28",
     "releaseDateSource": "https://www.youtube.com/watch?v=MkgNTNv5Bhw",
     "drive": "https://drive.google.com/file/d/1usWl6aPdz9qIbZOeNlBP__0Hz6WFv2jz/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "843ad31fd2026e33a2c1cd9da947af6d6ca741660c229985652d638df161aa4b",
     "archiveSources": [
       {
         "driveId": "1usWl6aPdz9qIbZOeNlBP__0Hz6WFv2jz",
@@ -2003,8 +1924,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "KV1enCR_pSA",
-    "audio": "assets/audio/platform-KV1enCR_pSA.mp3",
-    "audioBytes": 4395381,
     "originalFilename": "peacepipe04 - SexyBack but it’s only Timbaland.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=KV1enCR_pSA",
@@ -2017,8 +1936,7 @@
     },
     "durationSeconds": 196.975,
     "releaseDate": "2025-02-18",
-    "releaseDateSource": "https://www.youtube.com/watch?v=KV1enCR_pSA",
-    "audioBitrateKbps": 178
+    "releaseDateSource": "https://www.youtube.com/watch?v=KV1enCR_pSA"
   },
   {
     "title": "Loompaskettee & Bandlez - Riddim Track (peacepipe04 carnival color rawstyle ReR)",
@@ -2027,10 +1945,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "JEctLae7BG0",
-    "audio": "assets/audio/1kvWaGTc-_Lb0bbdUyAL84ako7oSD5Z7D.mp3",
-    "drive": "https://drive.google.com/file/d/1kvWaGTc-_Lb0bbdUyAL84ako7oSD5Z7D/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1QiWb1Buk-e-QEe2wwilkhTX7iL_eqw0H/view?usp=drivesdk",
     "originalFilename": "Loompaskettee & Bandlez - Riddim Track (peacepipe04 carnival color rawstyle rer).mp3",
-    "audioBytes": 5156627,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2041,8 +1957,6 @@
     "durationSeconds": 128.914,
     "releaseDate": "2025-02-01",
     "releaseDateSource": "https://www.youtube.com/watch?v=JEctLae7BG0",
-    "audioBitrateKbps": 320,
-    "audioSha256": "35a2ebab09c834782a6627a2eadecc6c540e7831495a4c23fe7536979c013789",
     "archiveSources": [
       {
         "driveId": "1kvWaGTc-_Lb0bbdUyAL84ako7oSD5Z7D",
@@ -2059,8 +1973,6 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "O0sTEAC7zsA",
-    "audio": "assets/audio/platform-O0sTEAC7zsA.mp3",
-    "audioBytes": 1298733,
     "originalFilename": "peacepipe04 - sigma boy 🗿 but it’s cheap orchestra.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=O0sTEAC7zsA",
@@ -2073,8 +1985,7 @@
     },
     "durationSeconds": 53.499,
     "releaseDate": "2025-01-26",
-    "releaseDateSource": "https://www.youtube.com/watch?v=O0sTEAC7zsA",
-    "audioBitrateKbps": 194
+    "releaseDateSource": "https://www.youtube.com/watch?v=O0sTEAC7zsA"
   },
   {
     "title": "epic cheesy toast - art of war (peacepipe04 art of peace recolor)",
@@ -2083,10 +1994,8 @@
     "artist": "peacepipe04",
     "type": "Remix / edit",
     "youtube": "up0emSzVhuQ",
-    "audio": "assets/audio/1AO44wwveT8qkLuMthGv34Yl1VM0Psii5.mp3",
-    "drive": "https://drive.google.com/file/d/1AO44wwveT8qkLuMthGv34Yl1VM0Psii5/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1KbX8qSTcZw7rPo0NCH4K4_KBBSiTOgDM/view?usp=drivesdk",
     "originalFilename": "epic cheesy toast - art of war (peacepipe04 art of peace recolor).mp3",
-    "audioBytes": 6620529,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2097,8 +2006,6 @@
     "durationSeconds": 165.512,
     "releaseDate": "2025-01-12",
     "releaseDateSource": "https://www.youtube.com/watch?v=up0emSzVhuQ",
-    "audioBitrateKbps": 320,
-    "audioSha256": "7de0d948ad5046cfbd8e21294fc190ab0db5ded43e47483cf2bafef4ab75f16c",
     "archiveSources": [
       {
         "driveId": "1AO44wwveT8qkLuMthGv34Yl1VM0Psii5",
@@ -2115,8 +2022,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "7dySB-q3W1w",
-    "audio": "assets/audio/1A_eNHvinSMvKYUWH1WosPNZPlT9ypOWQ.mp3",
-    "audioBytes": 7825310,
     "originalFilename": "Мамбетский Мидтехно 08.mp3",
     "audioSource": "https://www.youtube.com/watch?v=7dySB-q3W1w",
     "releaseStatus": "unofficial",
@@ -2129,9 +2034,7 @@
     "durationSeconds": 195.631,
     "releaseDate": "2025-01-02",
     "releaseDateSource": "https://www.youtube.com/watch?v=7dySB-q3W1w",
-    "drive": "https://drive.google.com/file/d/1A_eNHvinSMvKYUWH1WosPNZPlT9ypOWQ/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "ce5501530d174afc82bfdbe291ca5a425f1ae3f8eb65f796b9485f216dc8dbc8",
+    "drive": "https://drive.google.com/file/d/1vt3XjZDKZeZUP0aMDGnUv8yXtvrWR2I_/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1A_eNHvinSMvKYUWH1WosPNZPlT9ypOWQ",
@@ -2182,10 +2085,8 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "COEG8DylnGk",
-    "audio": "assets/audio/1_k9OPWQCXHEKLnILJZVIF2G8Wi-CQs6d.mp3",
-    "drive": "https://drive.google.com/file/d/1_k9OPWQCXHEKLnILJZVIF2G8Wi-CQs6d/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1K3uGpxHRV3dpOjmgVc-s9Dggd9YPmVIy/view?usp=drivesdk",
     "originalFilename": "peacepipe04 - baccpacc.mp3",
-    "audioBytes": 8986192,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2196,8 +2097,6 @@
     "durationSeconds": 224.653,
     "releaseDate": "2024-12-16",
     "releaseDateSource": "https://www.youtube.com/watch?v=COEG8DylnGk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "8236ac84b6b2e55d10bd6cf03acba59d46236b44ff086b708776dd23e895ff9d",
     "archiveSources": [
       {
         "driveId": "1_k9OPWQCXHEKLnILJZVIF2G8Wi-CQs6d",
@@ -2214,8 +2113,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "HSOTOJjwgC8",
-    "audio": "assets/audio/1faWYK58pOnWbULvQEG_48ZMXUvi8WMpr.mp3",
-    "audioBytes": 9346682,
     "originalFilename": "Drum N Bass 03_final.mp3",
     "audioSource": "https://www.youtube.com/watch?v=HSOTOJjwgC8",
     "releaseStatus": "unofficial",
@@ -2229,8 +2126,6 @@
     "releaseDate": "2024-12-14",
     "releaseDateSource": "https://www.youtube.com/watch?v=HSOTOJjwgC8",
     "drive": "https://drive.google.com/file/d/1faWYK58pOnWbULvQEG_48ZMXUvi8WMpr/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "f63bc57f5c8b9eb9ced44af9f664642a1a8481c68ddf68636a16a3a3d1da9d91",
     "archiveSources": [
       {
         "driveId": "1faWYK58pOnWbULvQEG_48ZMXUvi8WMpr",
@@ -2280,8 +2175,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "GW5OeSKUGGE",
-    "audio": "assets/audio/platform-GW5OeSKUGGE.mp3",
-    "audioBytes": 3464397,
     "originalFilename": "peacepipe04 - i like trains 🚂 [ambient].mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=GW5OeSKUGGE",
@@ -2294,8 +2187,7 @@
     },
     "durationSeconds": 152.044,
     "releaseDate": "2024-11-30",
-    "releaseDateSource": "https://www.youtube.com/watch?v=GW5OeSKUGGE",
-    "audioBitrateKbps": 182
+    "releaseDateSource": "https://www.youtube.com/watch?v=GW5OeSKUGGE"
   },
   {
     "title": "lepidoptera 🦋",
@@ -2304,8 +2196,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "Gm4EFFE6PFM",
-    "audio": "assets/audio/platform-Gm4EFFE6PFM.mp3",
-    "audioBytes": 2830893,
     "originalFilename": "peacepipe04 - lepidoptera 🦋.mp3",
     "audioNote": "MP3 listening copy from the project’s YouTube upload.",
     "audioSource": "https://www.youtube.com/watch?v=Gm4EFFE6PFM",
@@ -2318,8 +2208,7 @@
     },
     "durationSeconds": 112.733,
     "releaseDate": "2024-11-27",
-    "releaseDateSource": "https://www.youtube.com/watch?v=Gm4EFFE6PFM",
-    "audioBitrateKbps": 200
+    "releaseDateSource": "https://www.youtube.com/watch?v=Gm4EFFE6PFM"
   },
   {
     "title": "sport 🏀🥊",
@@ -2328,8 +2217,6 @@
     "artist": "peacepipe04",
     "type": "Channel archive",
     "youtube": "sf4qEpelhqQ",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/18NJn4e8CF4Rc7rfKdp4Akgb6y22ch1Hi.mp3",
-    "audioBytes": 3484790,
     "originalFilename": "sports_1.mp3",
     "audioSource": "https://www.youtube.com/watch?v=sf4qEpelhqQ",
     "releaseStatus": "unofficial",
@@ -2342,9 +2229,7 @@
     "durationSeconds": 87.118,
     "releaseDate": "2024-11-17",
     "releaseDateSource": "https://www.youtube.com/watch?v=sf4qEpelhqQ",
-    "drive": "https://drive.google.com/file/d/18NJn4e8CF4Rc7rfKdp4Akgb6y22ch1Hi/view?usp=drivesdk",
-    "audioBitrateKbps": 320,
-    "audioSha256": "19a6ab5b9007dcea9456e5fb87370d87154564b04bdfac7974906e6c93086f13",
+    "drive": "https://drive.google.com/file/d/18-kI_Qp_3hEm247ElX0ySTk8-VVG7P7s/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "18NJn4e8CF4Rc7rfKdp4Akgb6y22ch1Hi",
@@ -2613,8 +2498,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/cowboy-original-mix",
     "soundcloudId": 157018699,
     "releaseDate": "2014-07-02",
-    "audio": "assets/audio/platform-sc-157018699.mp3",
-    "audioBytes": 5671287,
     "originalFilename": "Epic Cheesy Toast - Cowboy.mp3",
     "audioNote": "MP3 listening copy from the project’s SoundCloud upload.",
     "audioSource": "https://soundcloud.com/fetchquest/cowboy-original-mix",
@@ -2625,8 +2508,7 @@
       "reason": "Owner confirmed this artist’s catalog is not yet officially distributed.",
       "source": "Project owner"
     },
-    "durationSeconds": 354.403,
-    "audioBitrateKbps": 128
+    "durationSeconds": 354.403
   },
   {
     "id": "sc-151646095",
@@ -2637,8 +2519,6 @@
     "soundcloud": "https://soundcloud.com/fetchquest/cataclysm-preview-1",
     "soundcloudId": 151646095,
     "releaseDate": "2014-05-28",
-    "audio": "assets/audio/platform-sc-151646095.mp3",
-    "audioBytes": 786180,
     "originalFilename": "Epic Cheesy Toast - Cataclysm (Preview).mp3",
     "audioNote": "MP3 listening copy from the project’s SoundCloud upload.",
     "audioSource": "https://soundcloud.com/fetchquest/cataclysm-preview-1",
@@ -2649,8 +2529,7 @@
       "reason": "Owner confirmed this artist’s catalog is not yet officially distributed.",
       "source": "Project owner"
     },
-    "durationSeconds": 49.084,
-    "audioBitrateKbps": 128
+    "durationSeconds": 49.084
   },
   {
     "id": "sc-148327923",
@@ -2928,10 +2807,8 @@
     "artist": "peacepipe04",
     "type": "Studio archive · credit to confirm",
     "duration": "0:31",
-    "audio": "assets/audio/15P2bALLS297Ty5zmxQ-RscwPZcCvRK4r.mp3",
-    "drive": "https://drive.google.com/file/d/15P2bALLS297Ty5zmxQ-RscwPZcCvRK4r/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1q0ai6kNh157ViwamnG4YbzfENH6-YFlZ/view?usp=drivesdk",
     "originalFilename": "lord of power_2.mp3",
-    "audioBytes": 1222586,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2939,8 +2816,6 @@
       "reason": "Owner-confirmed unofficial archive, artist established by matching recording and Drive folder."
     },
     "durationSeconds": 30.563,
-    "audioBitrateKbps": 320,
-    "audioSha256": "9ab565cc3316496f6b30a04d075de675a4ba58af4bf178bcb5053d32db577240",
     "archiveSources": [
       {
         "driveId": "15P2bALLS297Ty5zmxQ-RscwPZcCvRK4r",
@@ -2956,10 +2831,8 @@
     "artist": "peacepipe04",
     "type": "Studio archive · credit to confirm",
     "duration": "1:46",
-    "audio": "assets/audio/1OoBD5bR9l5-x2llyNMZ7uTfFQjWVjFQW.mp3",
-    "drive": "https://drive.google.com/file/d/1OoBD5bR9l5-x2llyNMZ7uTfFQjWVjFQW/view?usp=drivesdk",
+    "drive": "https://drive.google.com/file/d/1e_bt_fTyP21-7OF07qFHxbLFC1avIQ3v/view?usp=drivesdk",
     "originalFilename": "butterfly fever dream.mp3",
-    "audioBytes": 4222488,
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2967,8 +2840,6 @@
       "reason": "Owner-confirmed unofficial archive, artist established by matching recording and Drive folder."
     },
     "durationSeconds": 105.561,
-    "audioBitrateKbps": 320,
-    "audioSha256": "908715d8881ec091e45462e39fe41df8007f4d361a1cf00b0ab907386ea17033",
     "archiveSources": [
       {
         "driveId": "1OoBD5bR9l5-x2llyNMZ7uTfFQjWVjFQW",
@@ -5854,12 +5725,8 @@
     },
     "durationSeconds": 67.239,
     "duration": "1:07",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1X2WDUUhKjUNCz1XC0oSqhwHDZ7BEu5vz.mp3",
     "originalFilename": "memes through desert.mp3",
-    "drive": "https://drive.google.com/file/d/1X2WDUUhKjUNCz1XC0oSqhwHDZ7BEu5vz/view?usp=drivesdk",
-    "audioBytes": 2689623,
-    "audioBitrateKbps": 320,
-    "audioSha256": "ad45c77181697b2c3e974e08ad7fca33c2f34f9bc47899470d8c143ea7ae1807",
+    "drive": "https://drive.google.com/file/d/1KvP1ZH8oVOu5Q8iQ69R606ZX5n-KQOU8/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1X2WDUUhKjUNCz1XC0oSqhwHDZ7BEu5vz",
@@ -5881,12 +5748,8 @@
     },
     "durationSeconds": 51.252,
     "duration": "0:51",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1TwqcNVJupGz7iPsDKC3MlmZMHLJwwswl.mp3",
     "originalFilename": "Playground_Moxxy.mp3",
-    "drive": "https://drive.google.com/file/d/1TwqcNVJupGz7iPsDKC3MlmZMHLJwwswl/view?usp=drivesdk",
-    "audioBytes": 717587,
-    "audioBitrateKbps": 112,
-    "audioSha256": "09f00aa8f0ef00da36802fdbca86fbd49d2c8248188ba870119cb28e20604f61",
+    "drive": "https://drive.google.com/file/d/1M9u7CZxhQvWFDNafK6OvOkKMaZ7caLsv/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1TwqcNVJupGz7iPsDKC3MlmZMHLJwwswl",
@@ -5908,12 +5771,8 @@
     },
     "durationSeconds": 59.899,
     "duration": "1:00",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1cQuq1-wj9Ebs-K73s22a3vfHRMNwkwA0.mp3",
     "originalFilename": "PH+SHREK.mp3",
     "drive": "https://drive.google.com/file/d/1cQuq1-wj9Ebs-K73s22a3vfHRMNwkwA0/view?usp=drivesdk",
-    "audioBytes": 2396020,
-    "audioBitrateKbps": 320,
-    "audioSha256": "24546fe0c679b90434b536597263de1e1f8ad99269a25ef077612245a8376449",
     "archiveSources": [
       {
         "driveId": "1cQuq1-wj9Ebs-K73s22a3vfHRMNwkwA0",
@@ -5935,12 +5794,8 @@
     },
     "durationSeconds": 169.691,
     "duration": "2:50",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1O58lIMKV9fdfh9fxDWi8LQA5EkGOE8n_.mp3",
     "originalFilename": "MASH-UP.mp3",
     "drive": "https://drive.google.com/file/d/1O58lIMKV9fdfh9fxDWi8LQA5EkGOE8n_/view?usp=drivesdk",
-    "audioBytes": 6787727,
-    "audioBitrateKbps": 320,
-    "audioSha256": "5cc074a80845d9ab8e4f4bce5b356e7d003b80672102b9c70006c251e28aabb3",
     "archiveSources": [
       {
         "driveId": "1O58lIMKV9fdfh9fxDWi8LQA5EkGOE8n_",
@@ -5962,12 +5817,8 @@
     },
     "durationSeconds": 293.93,
     "duration": "4:54",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1Ss5Xfa4UHKt4zzaxlJL3ONaW8k8zzWVs.mp3",
     "originalFilename": "MASH-UP 4 (69 + Breakbot).mp3",
     "drive": "https://drive.google.com/file/d/1Ss5Xfa4UHKt4zzaxlJL3ONaW8k8zzWVs/view?usp=drivesdk",
-    "audioBytes": 11757261,
-    "audioBitrateKbps": 320,
-    "audioSha256": "332ffe4fd25bcf4c183c7b5633b6f830ec04b94b2e71985128cc26f6e543b7f0",
     "archiveSources": [
       {
         "driveId": "1Ss5Xfa4UHKt4zzaxlJL3ONaW8k8zzWVs",
@@ -5989,12 +5840,8 @@
     },
     "durationSeconds": 22.256,
     "duration": "0:22",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/14PYDrRa6XYyhetZmWTyI-KHxpdn8DMp7.mp3",
     "originalFilename": "Madik_Intro_4_Final.mp3",
-    "drive": "https://drive.google.com/file/d/14PYDrRa6XYyhetZmWTyI-KHxpdn8DMp7/view?usp=drivesdk",
-    "audioBytes": 890323,
-    "audioBitrateKbps": 320,
-    "audioSha256": "12ca0c3761127734e963d46ac6bf2d4ab18bb7c88dfb08f69446c130c4431d9d",
+    "drive": "https://drive.google.com/file/d/198BvjVfUOy32xHdGfC_v0pL3iGJWyvTb/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "14PYDrRa6XYyhetZmWTyI-KHxpdn8DMp7",
@@ -6016,12 +5863,8 @@
     },
     "durationSeconds": 58.671,
     "duration": "0:59",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/19PfMI6f4DcwjMbkzYWL73TvL9YnH6DkD.mp3",
     "originalFilename": "Dream_Mastered.mp3",
-    "drive": "https://drive.google.com/file/d/19PfMI6f4DcwjMbkzYWL73TvL9YnH6DkD/view?usp=drivesdk",
-    "audioBytes": 2346910,
-    "audioBitrateKbps": 320,
-    "audioSha256": "dce2ce08c32e5cf6b2ea3e72165602011875479cf1f070451404ffc2fae7e2b6",
+    "drive": "https://drive.google.com/file/d/1vqLWLITMvrki51jsSdpk5YyOewvJz6MK/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "19PfMI6f4DcwjMbkzYWL73TvL9YnH6DkD",
@@ -6043,12 +5886,8 @@
     },
     "durationSeconds": 48.065,
     "duration": "0:48",
-    "audio": "https://raw.githubusercontent.com/raiymbekm/chickenballs/main/assets/audio/drive-archive/1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l.mp3",
     "originalFilename": "BYDILDO 4.mp3",
-    "drive": "https://drive.google.com/file/d/1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l/view?usp=drivesdk",
-    "audioBytes": 1922682,
-    "audioBitrateKbps": 320,
-    "audioSha256": "23876fccbdab7f171a4a87b6f9fe5c71c5e749d029b34dd53c4e782e941ffe04",
+    "drive": "https://drive.google.com/file/d/1JSollHyOhUcFZK4w5UsKiMcalxx-_Fhf/view?usp=drivesdk",
     "archiveSources": [
       {
         "driveId": "1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l",
