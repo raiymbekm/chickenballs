@@ -10,14 +10,18 @@
   "spotifyKind": "track",
   "spotifyAlbum": "0k9L3rYxEaxPLB82XKJq1E",
   "streamingLinks": {
-    "spotify": "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL"
+    "spotify": "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL",
+    "youtubeMusic": "https://music.youtube.com/watch?v=_c1djWOISHg",
+    "tidal": "https://tidal.com/track/588554456"
   },
   "releaseVerification": {
     "checkedAt": "2026-12-19",
-    "reason": "Exact title and artist verified on Spotify. Spotify confirms release date 16 December 2026 and Chicken Balls Records credits.",
+    "reason": "Exact title and artist verified on Spotify, YouTube Music and TIDAL. Spotify and TIDAL confirm release date 16 December 2026 and Chicken Balls Records credits.",
     "source": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
     "sources": [
-      "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E"
+      "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
+      "https://music.youtube.com/watch?v=_c1djWOISHg",
+      "https://tidal.com/album/588554455"
     ]
   },
   "releaseDate": "2026-12-16",
@@ -33,5 +37,6 @@
   "descriptionSource": "Release information",
   "sourceUrl": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
   "verifiedAt": "2026-12-19",
-  "featureColor": "purple"
+  "featureColor": "purple",
+  "youtube": "_c1djWOISHg"
 }
