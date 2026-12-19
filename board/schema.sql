@@ -44,6 +44,9 @@ create policy "members remove" on public.docs for delete to authenticated using 
 grant select, insert, update, delete on public.docs to authenticated;
 grant select on public.members to authenticated;
 grant execute on function public.is_member() to authenticated;
+-- The website's release updater (GitHub Actions) reads scheduled releases and ticks
+-- their checklist with the project's secret API key, which acts as service_role.
+grant select, update on public.docs to service_role;
 
 -- Live updates between the two of you.
 do $$ begin
