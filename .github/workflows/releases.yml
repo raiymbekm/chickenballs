@@ -32,6 +32,11 @@ jobs:
         id: check
         continue-on-error: true
         run: node scripts/update-latest.mjs
+      - name: Publish releases from the release board
+        continue-on-error: true
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/board-releases.mjs
       - name: Validate and version browser assets
         run: node scripts/version-assets.mjs
       - name: Save refreshed release
