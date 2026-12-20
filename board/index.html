@@ -871,7 +871,7 @@ async function loadTracks(){lastLoad=Date.now();const nc='?t='+Math.floor(Date.n
  const NB={};
  for(const x of T){if(x.s==='official'&&x.a!=='Fetch Quest'&&x.a!=='peacepipe04')continue;NB[x.id]={kind:x.s==='official'?'released':'unreleased',t:x.t,a:x.a,d:x.d,dur:x.dur,ep:x.ep||(x.s==='official'?'Single':''),img:x.img?x.img.replace(/^art\//,'../assets/artwork/'):null,links:x.links,au:x.au,drive:x.drive,yt:x.yt,shared:x.shared}}
  /* the public site's catalog wins on release status, so tracks it marks official move to Released here too */
- if(Array.isArray(C))for(const c of C){if(!c||typeof c.id!=='string')continue;const st=c.releaseStatus,mine=c.artist==='Fetch Quest'||c.artist==='peacepipe04',b=NB[c.id];
+ if(Array.isArray(C))for(const c of C){if(!c||typeof c.id!=='string'||c.boardId)continue;const st=c.releaseStatus,mine=c.artist==='Fetch Quest'||c.artist==='peacepipe04',b=NB[c.id];
   if(b){if(st==='official'&&mine&&b.kind!=='released'){b.kind='released';b.ep=b.ep||'Single'}if(st==='official'&&c.streamingLinks&&typeof c.streamingLinks==='object')b.links={...(b.links||{}),...c.streamingLinks};if(st==='official'&&(c.officialReleaseDate||c.releaseDate))b.d=c.officialReleaseDate||c.releaseDate}
   else if(mine||st!=='official'){NB[c.id]={kind:st==='official'?'released':'unreleased',t:c.title,a:c.artist||'Unassigned',d:c.officialReleaseDate||c.releaseDate||null,dur:c.duration||null,ep:st==='official'?'Single':'',img:null,links:c.streamingLinks||{},au:typeof c.audio==='string'?'../'+c.audio:null,drive:c.drive||null,yt:c.youtube||null}}}
  for(const s of SCHED_BASE)NB[s.id]=s;
