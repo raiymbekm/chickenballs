@@ -1137,5 +1137,11 @@ const artwork = {
   "drive-1rhBhluiFLp3gEOEc7gpdoCar-IdK4E0l": {
     "artwork": "assets/artwork/cover-not-on-file.svg",
     "missing": true
+  },
+  "spotify-0tcL3xTBLVBBvuswSx0OmJ": {
+    "title": "peacepipe04 - War Pipe",
+    "artwork": "assets/artwork/board-s2.jpg",
+    "artworkSource": "Release board",
+    "provider": "Official release artwork"
   }
 };

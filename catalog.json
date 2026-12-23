@@ -1,5 +1,37 @@
 [
   {
+    "title": "War Pipe",
+    "id": "spotify-0tcL3xTBLVBBvuswSx0OmJ",
+    "artist": "peacepipe04",
+    "type": "Release",
+    "releaseStatus": "official",
+    "label": "Chicken Balls Records",
+    "releaseDate": "2026-12-23",
+    "officialReleaseDate": "2026-12-23",
+    "releaseDateSource": "Release board",
+    "officialReleaseDateSource": "Release board",
+    "description": "War Pipe, the new single from peacepipe04, released on Chicken Balls Records.",
+    "descriptionSource": "Release information",
+    "boardId": "s2",
+    "streamingLinks": {
+      "spotify": "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
+      "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU"
+    },
+    "spotify": "0tcL3xTBLVBBvuswSx0OmJ",
+    "spotifyKind": "track",
+    "youtube": "1NxO4dKyoPU",
+    "genre": "Jump-up DnB with uptempo hardstyle and an EDM melody",
+    "artwork": "assets/artwork/board-s2.jpg",
+    "releaseVerification": {
+      "checkedAt": "2026-12-23",
+      "reason": "Exact title and artist found on spotify, youtubeMusic.",
+      "sources": [
+        "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
+        "https://music.youtube.com/watch?v=1NxO4dKyoPU"
+      ]
+    }
+  },
+  {
     "title": "Puppet Master",
     "id": "spotify-5HK2OL2RTGQmqXt9jahbWL",
     "duration": "3:07",
@@ -16,13 +48,12 @@
       "tidal": "https://tidal.com/track/588554456"
     },
     "releaseVerification": {
-      "checkedAt": "2026-12-19",
-      "reason": "Exact title and artist verified on Spotify, YouTube Music and TIDAL. Spotify and TIDAL confirm release date 16 December 2026 and Chicken Balls Records credits.",
-      "source": "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
+      "checkedAt": "2026-12-23",
+      "reason": "Exact title and artist found on spotify, youtubeMusic, tidal.",
       "sources": [
-        "https://open.spotify.com/album/0k9L3rYxEaxPLB82XKJq1E",
+        "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL",
         "https://music.youtube.com/watch?v=_c1djWOISHg",
-        "https://tidal.com/album/588554455"
+        "https://tidal.com/track/588554456"
       ]
     },
     "releaseDate": "2026-12-16",
