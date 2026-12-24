@@ -15,7 +15,8 @@
   "boardId": "s2",
   "streamingLinks": {
     "spotify": "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
-    "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU"
+    "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU",
+    "appleMusic": "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4"
   },
   "spotify": "0tcL3xTBLVBBvuswSx0OmJ",
   "spotifyKind": "track",
@@ -23,12 +24,15 @@
   "genre": "Jump-up DnB with uptempo hardstyle and an EDM melody",
   "artwork": "assets/artwork/board-s2.jpg",
   "releaseVerification": {
-    "checkedAt": "2026-12-23",
-    "reason": "Exact title and artist found on spotify, youtubeMusic.",
+    "checkedAt": "2026-12-24",
+    "reason": "Exact title and artist found on spotify, youtubeMusic, appleMusic.",
     "sources": [
       "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
-      "https://music.youtube.com/watch?v=1NxO4dKyoPU"
+      "https://music.youtube.com/watch?v=1NxO4dKyoPU",
+      "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4"
     ]
   },
-  "verifiedAt": "2026-12-23T06:21:01.785Z"
+  "verifiedAt": "2026-12-24T19:01:52.125Z",
+  "durationSeconds": 215.223,
+  "duration": "3:35"
 }

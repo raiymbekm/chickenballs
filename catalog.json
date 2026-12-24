@@ -15,7 +15,8 @@
     "boardId": "s2",
     "streamingLinks": {
       "spotify": "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
-      "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU"
+      "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU",
+      "appleMusic": "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4"
     },
     "spotify": "0tcL3xTBLVBBvuswSx0OmJ",
     "spotifyKind": "track",
@@ -23,13 +24,16 @@
     "genre": "Jump-up DnB with uptempo hardstyle and an EDM melody",
     "artwork": "assets/artwork/board-s2.jpg",
     "releaseVerification": {
-      "checkedAt": "2026-12-23",
-      "reason": "Exact title and artist found on spotify, youtubeMusic.",
+      "checkedAt": "2026-12-24",
+      "reason": "Exact title and artist found on spotify, youtubeMusic, appleMusic.",
       "sources": [
         "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
-        "https://music.youtube.com/watch?v=1NxO4dKyoPU"
+        "https://music.youtube.com/watch?v=1NxO4dKyoPU",
+        "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4"
       ]
-    }
+    },
+    "durationSeconds": 215.223,
+    "duration": "3:35"
   },
   {
     "title": "Puppet Master",
@@ -45,15 +49,17 @@
     "streamingLinks": {
       "spotify": "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL",
       "youtubeMusic": "https://music.youtube.com/watch?v=_c1djWOISHg",
-      "tidal": "https://tidal.com/track/588554456"
+      "tidal": "https://tidal.com/track/588554456",
+      "appleMusic": "https://music.apple.com/us/album/puppet-master/6851782897?i=6851782899&uo=4"
     },
     "releaseVerification": {
-      "checkedAt": "2026-12-23",
-      "reason": "Exact title and artist found on spotify, youtubeMusic, tidal.",
+      "checkedAt": "2026-12-24",
+      "reason": "Exact title and artist found on spotify, youtubeMusic, tidal, appleMusic.",
       "sources": [
         "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL",
         "https://music.youtube.com/watch?v=_c1djWOISHg",
-        "https://tidal.com/track/588554456"
+        "https://tidal.com/track/588554456",
+        "https://music.apple.com/us/album/puppet-master/6851782897?i=6851782899&uo=4"
       ]
     },
     "releaseDate": "2026-12-16",
