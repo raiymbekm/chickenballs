@@ -24,7 +24,7 @@ Vivid violet and cool green lead the identity. Golden yellow provides a warm, sa
 
 ## Logo
 
-The logo is the "cbr" wordmark, version 44 ("Even, medium"): every line is as thick as the gaps between lines. Use the supplied SVG. Square icons such as the favicon use the letter b from the wordmark on its own. Preserve its proportions and leave at least one logo tile of clear space around standalone uses. Purple, green, black and white versions are allowed. Do not skew, crop or redraw the standalone mark.
+The logo is the "cbr" wordmark, version 44 ("Even, medium"): every line is as thick as the gaps between lines. Use the supplied SVG. Square icons such as the favicon use the letter c from the wordmark on its own. Preserve its proportions and leave at least one logo tile of clear space around standalone uses. Purple, green, black and white versions are allowed. Do not skew, crop or redraw the standalone mark.
 
 ## Shape rules
 
