@@ -121,13 +121,14 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 #enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
+body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options){display:none!important}
 /* On phones the player here is bare: play/pause, the scrub bar and the button that closes it. */
 @media(max-width:700px){
 body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto 56px!important;grid-template-areas:'info info' 'spectrum spectrum' 'controls seek'!important;gap:12px}
 body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:30vw}
 body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
 body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px}
-body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,.seek-mute,.volume-range){display:none!important}
+body[data-page=song] #listening-room :is(.player-actions,.seek-mute,.volume-range){display:none!important}
 body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 }
 @media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) minmax(170px,24%)!important;grid-template-areas:'info spectrum' 'seek spectrum'!important}}
@@ -135,7 +136,7 @@ body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
    that into --side), and the player spans both columns. */
 @media(min-width:800px){
 :root{--col:clamp(360px,100vw - 80px - var(--side,540px),472px);--cover:min(var(--side,540px),100vw - 80px - var(--col));--wide:calc(var(--cover) + 48px + var(--col))}
-main{max-width:none;min-height:100vh;padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
+main{max-width:none;min-height:calc(100vh - 216px);padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
 .logo{grid-column:1/-1;width:184px;height:48px;margin:0 auto}.song-cover{width:100%;margin:0}
 h1{font-size:104px;text-align:left;text-box:trim-both cap alphabetic}.artist{text-align:left;font-size:20px;margin:16px 0 20px}
 body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto;border-color:var(--accent)!important}
