@@ -35,7 +35,7 @@
  window.readMusicSpectrum=spectrumLevels;
  // Phones show a small slime here instead of the bars, with the same pixel size as the one in the header.
  const phone=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');let slime=null,slimeKey='',slimeTime=0;
- import('./slime-visualizer.js?v=20c305f283cc').then(module=>{slime=module.createSlime(ctx,{strip:true});}).catch(()=>{});
+ import('./slime-visualizer.js?v=bdc8fec09d26').then(module=>{slime=module.createSlime(ctx,{strip:true});}).catch(()=>{});
  function drawSlime(){
   const now=performance.now(),elapsed=now-slimeTime;if(!slime||elapsed<32)return;
   const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2),key=[rect.width,rect.height,ratio].join();if(!rect.width||!rect.height)return;
