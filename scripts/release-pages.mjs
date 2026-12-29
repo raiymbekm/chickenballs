@@ -30,6 +30,7 @@ const SERVICES = [
 const esc = value => String(value).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const slug = title => title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const version = async file => '../' + file + '?v=' + crypto.createHash('sha256').update(await fs.readFile(at(file))).digest('hex').slice(0, 12);
+const ICON = await version('favicon.svg');
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const icons = {};
 for (const [key, , file] of [...SERVICES, ['instagram', '', 'instagram']])
@@ -98,7 +99,7 @@ ${MARK}
 <html lang="en"><head><meta charset="utf-8">${base}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="${theme}">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Chicken Balls Records"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg"><link rel="preload" href="../assets/fonts/LeagueGothic-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="https://use.typekit.net/pym3cdm.css">${styles}
+<link rel="icon" href="${ICON}"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="preload" href="../assets/fonts/LeagueGothic-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="https://use.typekit.net/pym3cdm.css">${styles}
 <style>
 ${BASE}
 ${css}
