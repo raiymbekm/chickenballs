@@ -24,5 +24,8 @@
  for(const type of ['play','pause','ended','timeupdate','seeked'])musicPanel.addEventListener(type,update,true);
  window.addEventListener('trackchange',update);window.addEventListener('pageshow',update);
  site.addEventListener('click',()=>audio()?.pause());
+ // On wide screens the cover is as tall as the column beside it.
+ const column=document.querySelector('main>div'),measure=()=>document.documentElement.style.setProperty('--side',Math.round(column.getBoundingClientRect().height)+'px');
+ new ResizeObserver(measure).observe(column);measure();
  update();
 })();

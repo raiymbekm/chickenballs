@@ -131,7 +131,15 @@ body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-
 body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 }
 @media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) minmax(170px,24%)!important;grid-template-areas:'info spectrum' 'seek spectrum'!important}}
-@media(min-width:800px){main{max-width:1040px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:64px;align-items:center}.logo{grid-column:1/-1}.song-cover{width:100%}h1{font-size:104px;text-align:left}.artist{text-align:left;font-size:20px}}`;
+/* Two columns. The cover is a square as tall as the column beside it (release-page.js measures
+   that into --side), and the player spans both columns. */
+@media(min-width:800px){
+:root{--col:clamp(360px,100vw - 80px - var(--side,540px),472px);--cover:min(var(--side,540px),100vw - 80px - var(--col));--wide:calc(var(--cover) + 48px + var(--col))}
+main{max-width:none;min-height:100vh;padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
+.logo{grid-column:1/-1;width:184px;height:48px;margin:0 auto}.song-cover{width:100%;margin:0}
+h1{font-size:104px;text-align:left;text-box:trim-both cap alphabetic}.artist{text-align:left;font-size:20px;margin:16px 0 20px}
+body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto;border-color:var(--accent)!important}
+}`;
 
 const LINKS_CSS = `main{max-width:480px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
 h1{font-size:min(13.1vw,65px);margin:22px 0 20px;white-space:nowrap}
