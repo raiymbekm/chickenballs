@@ -119,7 +119,7 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 .listen{display:flex;gap:10px}.listen .btn{flex:1}
 #enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
-#listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
+#listening-room.is-minimized{display:none!important}
 body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,#player-status){display:none!important}
 /* The player is the same on phones and desktop: the visualizer with the minimize button over its
    corner, and below it play/pause and the scrub bar. The song's name is already on the page. */

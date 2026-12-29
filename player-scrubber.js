@@ -1,9 +1,9 @@
 (() => {
  const panel=document.getElementById('listening-room');
  const controls=document.createElement('div');controls.className='player-seek';controls.hidden=true;
- controls.innerHTML='<span class="seek-time seek-elapsed">0:00</span><input class="seek-range" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek through current track" disabled><span class="seek-time seek-duration">0:00</span><button class="seek-mute" type="button" aria-label="Mute audio" title="Mute audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6h4l6 5V4L6 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><a class="seek-download" aria-label="Download current audio" title="Download audio" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>';
+ controls.innerHTML='<span class="seek-time seek-elapsed">0:00</span><input class="seek-range" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek through current track" disabled><span class="seek-time seek-duration">0:00</span><button class="seek-mute" type="button" aria-label="Mute audio" title="Mute audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6h4l6 5V4L6 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>';
  panel.append(controls);
- const range=controls.querySelector('.seek-range'),elapsed=controls.querySelector('.seek-elapsed'),duration=controls.querySelector('.seek-duration'),mute=controls.querySelector('.seek-mute'),download=controls.querySelector('.seek-download');
+ const range=controls.querySelector('.seek-range'),elapsed=controls.querySelector('.seek-elapsed'),duration=controls.querySelector('.seek-duration'),mute=controls.querySelector('.seek-mute');
  const volume=document.createElement('input');volume.className='volume-range';volume.type='range';volume.min='0';volume.max='1';volume.step='0.01';volume.value='1';volume.setAttribute('aria-label','Volume');volume.title='Volume';mute.after(volume);
  let audio=null,events=null,scrubbing=false,savedVolume=1,savedMuted=false,lastAudibleVolume=1;
  try{const preference=JSON.parse(localStorage.getItem('chicken-balls-volume'));if(preference&&Number.isFinite(preference.volume)){savedVolume=Math.max(0,Math.min(1,preference.volume));savedMuted=Boolean(preference.muted);lastAudibleVolume=savedVolume||1;}}catch{}
@@ -25,7 +25,6 @@
   events?.abort();events=new AbortController();scrubbing=false;audio=playerScreen.querySelector('audio');controls.hidden=!audio;panel.classList.toggle('has-archive-audio',Boolean(audio));
   if(!audio)return;
   /* Song pages have no volume controls, so a saved mute must not apply there. */const bare=Boolean(window.initialTrack);audio.volume=bare?1:savedVolume;audio.muted=bare?false:savedMuted;
-  download.href=currentTrack.audio;download.download=currentTrack.originalFilename||currentTrack.title+'.mp3';
   for(const event of ['loadedmetadata','durationchange','timeupdate','emptied'])audio.addEventListener(event,update,{signal:events.signal});
   audio.addEventListener('volumechange',rememberVolume,{signal:events.signal});
   update();

@@ -3,6 +3,8 @@
 (()=>{
  const id=window.initialTrack,play=document.getElementById('play'),enlarge=document.getElementById('enlarge'),site=document.getElementById('continue'),message=document.getElementById('message');
  const PLAY='M6 3v18l15-9z',PAUSE='M5 3h5v18H5zM14 3h5v18h-5z';
+ // The player here keeps its arrow; the website's own has a plain bar.
+ playerIcons.minimize='<path d="M5 8.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/>';minimizeButton.innerHTML=playerIcon('minimize');
  const audio=()=>playerScreen.querySelector('audio');
  // Without this, an iPhone on silent mutes audio that runs through the visualizer.
  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}

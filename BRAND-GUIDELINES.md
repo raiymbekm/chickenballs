@@ -20,7 +20,7 @@ Vivid violet and cool green lead the identity. Golden yellow provides a warm, sa
 
 - League Gothic (`assets/fonts/LeagueGothic-Regular.woff2`, SIL OFL): display headings, campaign titles and expressive artwork. Always set in all caps. It replaces the custom ChickenBallsFont.ttf.
 - Neue Haas Grotesk Display Pro (Adobe Fonts web project `pym3cdm`): body copy, track names and UI controls. 55 Roman is the main weight, 65 Medium is for buttons, labels and track names, and Bold is for display-size titles only. The hero label line is 45 Light in all caps. Adobe maps CSS 400 to 45 Light, 500 to 55 Roman, 600 to 65 Medium and 700 to 75 Bold. Falls back to Helvetica Neue, Helvetica, then Arial.
-- League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white on purple on every screen size, in both themes; phones only make it smaller. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
+- League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white on purple on every screen size; phones only make it smaller. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
 
 ## Logo
 
@@ -37,7 +37,7 @@ Everything has sharp corners: squares and rectangles only, including cards, the 
 
 Use recognizable service marks for streaming platforms and social links. Preserve their silhouettes, provide accessible labels and tooltips, and change link color on hover. Show a service only when a verified destination exists for that track, and at most the eight most popular ones.
 
-The previous custom pixel icons are preserved as editable SVGs in `assets/icons/pixel-backup/`. They are no longer used on the website: playback, shuffle and theme controls use plain icons with straight ends and sharp corners. Platform marks are stored in `assets/icons/platforms/`.
+The previous custom pixel icons are preserved as editable SVGs in `assets/icons/pixel-backup/`. They are no longer used on the website: playback and shuffle controls use plain icons with straight ends and sharp corners. Platform marks are stored in `assets/icons/platforms/`.
 
 ## Visualizers
 
