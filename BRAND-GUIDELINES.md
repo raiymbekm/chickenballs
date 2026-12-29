@@ -19,7 +19,7 @@ Vivid violet and cool green lead the identity. Golden yellow provides a warm, sa
 ## Typography
 
 - League Gothic (`assets/fonts/LeagueGothic-Regular.woff2`, SIL OFL): display headings, campaign titles and expressive artwork. Always set in all caps. It replaces the custom ChickenBallsFont.ttf.
-- Funnel Sans: body copy, track names, UI controls and the footer wordmark. Use regular 400, medium 500, semibold 600 and bold 700 where appropriate.
+- Helvetica Neue: body copy, track names and UI controls. It is a licensed system font, so it is not shipped with the site; devices without it fall back to Helvetica, then Arial.
 - League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white in both themes. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
 
 ## Logo
