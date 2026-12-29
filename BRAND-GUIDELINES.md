@@ -28,25 +28,22 @@ The logo is the "cbr" wordmark, version 44 ("Even, medium"): every line is as th
 
 ## Shape rules
 
-Use only sharp squares and rectangles, or rectangles with the same radius on every corner. Pills are allowed. Do not use leaf shapes or alternating corner radii.
+Everything has sharp corners: squares and rectangles only, including cards, the player, buttons, inputs and streaming links. No rounded corners, pills, circles or leaf shapes.
 
-- Large player and featured-release cards: shared 28 px radius.
-- Featured release play button: a compact pill beneath the text and streaming links.
-- Small controls: consistent rounded corners, or sharp rectangles.
 - Album artwork: square.
 - UI shape rules do not alter the silhouettes of service logos or illustrations.
 
 ## Icons and links
 
-Use recognizable service marks for streaming platforms and social links. Preserve their silhouettes, provide accessible labels and tooltips, and change link color on hover. Show a service only when a verified destination exists for that track.
+Use recognizable service marks for streaming platforms and social links. Preserve their silhouettes, provide accessible labels and tooltips, and change link color on hover. Show a service only when a verified destination exists for that track, and at most the eight most popular ones.
 
-The previous custom pixel icons are preserved as editable SVGs in `assets/icons/pixel-backup/`. Playback, shuffle and theme controls can continue using the custom icon language. Platform marks are stored in `assets/icons/platforms/`.
+The previous custom pixel icons are preserved as editable SVGs in `assets/icons/pixel-backup/`. They are no longer used on the website: playback, shuffle and theme controls use plain icons with straight ends and sharp corners. Platform marks are stored in `assets/icons/platforms/`.
 
 ## Visualizers
 
-A uses two floating blooms with the original sound response, morphing between clover and organic forms mostly on the right. They drift and change size independently. Bass expands their centres; high notes create small outer ripples.
+The desktop hero uses two floating blooms with the original sound response, morphing between clover and organic forms mostly on the right. They drift and change size independently. Bass expands their centres; high notes create small outer ripples.
 
-B uses travelling rows and expanding streaks with the original sound response. Keep tiles fully opaque and saturated with sharp edges against the background. Do not add feathering or gradients.
+Keep tiles fully opaque with sharp edges. Do not add feathering or gradients.
 
 Phones use their own visualizer, "Cold to hot": a pixel slime on white that is blue, purple and pink when quiet and heats up to red, yellow and pink (#ff8ac9) with the bass. It never uses green, because the title panel beside it is green.
 

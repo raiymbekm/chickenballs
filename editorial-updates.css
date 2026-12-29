@@ -1,34 +1,35 @@
-/* Shared header: navigation left, random play centred, minimized player right. */
-header{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:24px;position:relative}
-.header-left{display:flex;align-items:center;gap:28px;min-width:0}
-.header-left nav{margin:0;gap:24px;white-space:nowrap}
-.header-left .theme-toggle{margin:0;flex-shrink:0}
-header .header-random{position:relative;margin:0;order:0;width:84px;height:48px;padding:10px 14px;gap:8px;border-radius:999px}
-.header-random svg{width:22px;height:22px}
-.header-random .random-tooltip{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);font:500 12px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--black);color:var(--white);border:1px solid #ffffff40;border-radius:8px;padding:10px 14px;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:80;transition:opacity .15s}
-.header-random:hover .random-tooltip,.header-random:focus-visible .random-tooltip{opacity:1;visibility:visible}
-.header-player-dock{height:60px;width:100%;max-width:440px;justify-self:end}
+/* Shared header: logo, navigation and theme button at equal steps, minimized player right.
+   The negative margin takes the theme button's own padding out of the step. */
+header{gap:24px;position:relative;--step:clamp(24px,5vw,112px)}
+.header-left{display:flex;align-items:center;gap:var(--step);flex:none}
+.header-left nav{margin:0;gap:var(--step);white-space:nowrap}
+.header-left .theme-toggle{margin:0 0 0 -7px;flex-shrink:0}
+.header-left .brand-symbol{width:148px;height:auto;transform:translateY(-12.5%)}
+.header-player-dock{flex:0 1 360px;height:48px}
+/* League Gothic starts a little inside its box; this puts the letters themselves on the page edge,
+   in line with the logo, the text and the cards. */
+.hero.has-mosaic #hero-title{margin-left:-.036em}
+.section-heading h2,.archive-heading h3,.discography-page h1{margin-left:-.025em}
 .hero.has-mosaic>h1,.hero.has-mosaic .hero-bottom{transform:translateY(2px)}
-header.mini-needs-row{height:auto!important;min-height:98px!important;padding-top:18px!important;padding-bottom:18px!important;row-gap:16px}
-footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none;border-radius:0;transform:none;display:block}
+footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none;transform:none;display:block}
 .person-links .text-link,.platforms a{display:inline-flex;align-items:center;gap:10px}
 .person-links svg,.platforms svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
 .history .section-heading p{max-width:340px}
 .history-timeline p+p{margin-top:20px}
-.track-links .catalog-platform,.release-song-links .catalog-platform{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:6px;border:1px solid currentColor;border-radius:7px;color:inherit;transition:background .15s,color .15s,border-color .15s}
+.track-links .catalog-platform,.release-song-links .catalog-platform{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:6px;border:1px solid currentColor;color:inherit;transition:background .15s,color .15s,border-color .15s}
 .catalog-platform svg{width:100%;height:100%;fill:currentColor;display:block}
 .track-links .catalog-platform:hover,.release-song-links .catalog-platform:hover{color:var(--purple);background:#6322f210;border-color:var(--purple)}
 .dark-mode .track-links .catalog-platform:hover{color:var(--green);border-color:var(--green)}
-.release-open{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:8px 12px;font-size:11px;font-weight:600;min-height:34px}
+.release-open{background:transparent;color:inherit;border:1px solid currentColor;padding:8px 12px;font-size:11px;font-weight:600;min-height:34px}
 .release-open:hover{background:var(--purple);color:white;border-color:var(--purple)}
-.artwork-grid .release-card .art-play>span{width:auto;height:auto;padding:9px 12px;border-radius:8px;font:600 11px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
+.artwork-grid .release-card .art-play>span{width:auto;height:auto;padding:9px 12px;font:600 11px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
 .release-card.selected-track .art-play{outline:3px solid var(--purple);outline-offset:4px}
-.release-dialog{position:fixed;width:min(740px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:32px;border:2px solid var(--purple);border-radius:28px;background:var(--white);color:var(--black);box-shadow:0 24px 90px #0006}
+.release-dialog{position:fixed;width:min(740px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:32px;border:2px solid var(--purple);background:var(--white);color:var(--black);box-shadow:0 24px 90px #0006}
 .release-dialog::backdrop{background:#08060fcc;backdrop-filter:blur(6px)}
 .dark-mode .release-dialog{background:#15181e;color:var(--white)}
-.release-dialog-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;font:500 24px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1}
+.release-dialog-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid currentColor;background:transparent;color:inherit;font:500 24px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1}
 .release-dialog-heading{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;padding-right:12px}
-.release-dialog-heading img{width:150px;height:150px;object-fit:contain;background:#101010;border-radius:8px}
+.release-dialog-heading img{width:150px;height:150px;object-fit:contain;background:#101010;}
 .release-dialog h2{font:700 clamp(22px,3vw,32px)/1.1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;margin:10px 0}
 .release-dialog p{font-size:13px;line-height:1.5;margin:8px 0}
 .release-song-list{list-style:none;padding:0;margin:28px 0 20px;border-top:1px solid var(--line)}
@@ -36,17 +37,31 @@ footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none
 .release-song-list h3{font:600 16px/1.3 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;margin:0}
 .release-song-list p{margin:5px 0 0;color:#66665e}
 .dark-mode .release-song-list p{color:#b8bbc4}
-.release-song-play{width:40px;height:40px;padding:10px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:var(--green);color:var(--black)}
+.release-song-play{width:40px;height:40px;padding:10px;display:flex;align-items:center;justify-content:center;border:0;background:var(--green);color:var(--black)}
 .release-song-play svg{width:100%;height:100%;fill:currentColor}
 .release-song-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:200px}
 .release-song-list .selected-track{background:#6322f212}
 .release-copyright{opacity:.65}
-@media(max-width:1300px){.header-left{gap:18px}.header-left nav{gap:18px}header{gap:18px}}
-@media(max-width:1100px){header{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}.header-player-dock{height:0}.mini-needs-row .header-player-dock{grid-column:1 / -1;height:60px}.header-left{gap:14px}.header-left nav{gap:14px;font-size:12px}.header-left .brand-symbol{width:92px}}
-@media(max-width:700px){header{grid-template-columns:minmax(0,1fr) 72px;height:88px;min-height:88px;padding-top:14px;padding-bottom:14px;gap:12px}.header-left{gap:12px}.header-left nav{gap:12px;font-size:10px}.header-left .theme-toggle{width:32px;height:32px;padding:4px}.header-left .brand-symbol{width:66px;height:auto}header .header-random{width:72px;height:44px;padding:10px;gap:6px}.header-random svg{width:20px;height:20px}.header-random .random-tooltip{left:auto;right:0;transform:none}.header-player-dock{display:none}.mini-needs-row .header-player-dock{display:block;width:100%;max-width:440px;height:60px;grid-column:1 / -1}.hero-visualizer-selector{top:auto;bottom:16px;right:var(--page-gutter,5%)}.release-dialog{padding:24px 20px;border-radius:22px}.release-dialog-heading{grid-template-columns:90px minmax(0,1fr);gap:16px;padding-top:20px;padding-right:0}.release-dialog-heading img{width:90px;height:90px}.release-song-list li{grid-template-columns:36px minmax(0,1fr);gap:10px}.release-song-play{width:36px;height:36px}.release-song-links{grid-column:2;justify-content:flex-start;max-width:none}.release-song-list{margin-top:20px}.track-links .catalog-platform{width:32px;height:32px}.history .section-heading p{max-width:100%}}
-@media(prefers-reduced-motion:reduce){.random-tooltip{transition:none}}
-/* Brand geometry: sharp rectangles, or the same radius on all four corners. */
-.latest-cover .release-play{border-radius:10px}
+@media(max-width:1100px){.header-left .brand-symbol{width:112px}}
+@media(max-width:700px){.release-dialog{padding:24px 20px;}.release-dialog-heading{grid-template-columns:90px minmax(0,1fr);gap:16px;padding-top:20px;padding-right:0}.release-dialog-heading img{width:90px;height:90px}.release-song-list li{grid-template-columns:36px minmax(0,1fr);gap:10px}.release-song-play{width:36px;height:36px}.release-song-links{grid-column:2;justify-content:flex-start;max-width:none}.release-song-list{margin-top:20px}.track-links .catalog-platform{width:32px;height:32px}.history .section-heading p{max-width:100%}}
+/* Brand geometry: sharp corners everywhere. Browsers round some form controls by default. */
+button,input,select{border-radius:0}
+input[type=search]{-webkit-appearance:none;appearance:none}
+
+/* Release page button beside a track name. Narrow cards show only the arrow. */
+.track-title{display:flex;align-items:center;gap:8px 14px;margin-bottom:6px}
+.track .track-title h4{margin:0}
+.release-page-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;height:28px;padding:0 9px;background:var(--purple);color:var(--white);font-size:11px;font-weight:600;line-height:1;white-space:nowrap}
+.track .release-page-link{margin:-5px 0}
+.release-page-link svg,.release-play svg{width:14px;height:14px;fill:currentColor;flex:none}
+.release-page-link:is(:hover,:focus-visible){background:var(--green);color:var(--black)}
+.latest-copy .track-title{flex-wrap:wrap;gap:12px 20px;margin:0}
+.latest-copy .release-page-link{height:36px;padding:0 14px;font-size:12px}
+.latest-copy .release-page-link:is(:hover,:focus-visible){background:var(--black);color:var(--white)}
+.latest-copy .release-play{display:inline-flex;align-items:center;gap:8px}
+.art-play>span svg{width:18px;height:18px;fill:currentColor}
+.artwork-grid .track-links{gap:6px}
+@media(max-width:1200px){.track .release-page-link{width:32px;height:32px;padding:0}.track .release-page-link span{display:none}}
 
 /* Square release artwork and a compact label play control. */
 #latest-release.latest-release{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}
@@ -54,11 +69,11 @@ footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none
 #latest-release .latest-cover{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1;align-self:center;background:transparent}
 #latest-release .latest-cover img{width:100%;height:100%;aspect-ratio:1;max-height:none;object-fit:cover}
 #latest-release .latest-copy{padding:clamp(24px,3vw,44px)}
-#latest-release .latest-cover .release-play{top:16px;right:16px;left:auto;bottom:auto;padding:10px 16px;border:0;border-radius:999px;background:var(--green);color:#101010;font-size:12px;line-height:1.2;box-shadow:none}
+#latest-release .latest-cover .release-play{top:16px;right:16px;left:auto;bottom:auto;padding:10px 16px;border:0;background:var(--green);color:#101010;font-size:12px;line-height:1.2;box-shadow:none}
 #latest-release .latest-cover:hover .release-play{background:#f7f7f2}
 @media(max-width:700px){#latest-release.latest-release{grid-template-columns:1fr}#latest-release .latest-copy{padding:26px}#latest-release .latest-cover .release-play{top:14px;right:14px;left:auto;padding:9px 14px;font-size:11px}}
 
-#latest-release .latest-copy .release-play{position:static;align-self:flex-start;margin-top:4px;padding:11px 18px;border:0;border-radius:999px;background:var(--purple);color:#fff;font-size:12px;font-weight:600;line-height:1.2;box-shadow:none}
+#latest-release .latest-copy .release-play{position:static;align-self:flex-start;margin-top:4px;padding:11px 18px;border:0;background:var(--purple);color:#fff;font-size:12px;font-weight:600;line-height:1.2;box-shadow:none}
 #latest-release .latest-copy .release-play:hover{background:#4e14cb}
 #latest-release .latest-copy .release-play:focus-visible{outline:2px solid #101010;outline-offset:4px}
 
@@ -66,13 +81,11 @@ footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none
 #latest-release .latest-cover::after{content:'';position:absolute;inset:0 0 0 auto;width:4px;background:var(--purple);pointer-events:none}
 @media(max-width:700px){#latest-release .latest-cover::after{inset:auto 0 0;width:auto;height:4px}}
 
-
-
 #latest-release.latest-release,.dark-mode #latest-release.latest-release{border:4px solid var(--purple)}
 
 /* Brand-colored controls exchange purple and green on hover/focus. */
-:is(body .header-random[data-color="purple"],#latest-release .latest-copy .release-play,body.dark-mode .filters button.active):not(:disabled):is(:hover,:focus-visible){background:var(--green);border-color:var(--green);color:var(--black)}
-:is(body .header-random[data-color="green"],#listening-room .transport-play,#listening-room .queue-options button[aria-pressed="true"],#listening-room .player-actions button.active,.hero-visualizer-selector button[aria-pressed="true"],.release-song-play,.pill):not(:disabled):is(:hover,:focus-visible){background:var(--purple);border-color:var(--purple);color:var(--white)}
+:is(#latest-release .latest-copy .release-play,body.dark-mode .filters button.active):not(:disabled):is(:hover,:focus-visible){background:var(--green);border-color:var(--green);color:var(--black)}
+:is(#listening-room .transport-play,#listening-room .queue-options button[aria-pressed="true"],#listening-room .player-actions button.active,.release-song-play,.pill):not(:disabled):is(:hover,:focus-visible){background:var(--purple);border-color:var(--purple);color:var(--white)}
 :is(.artwork-grid .art-play,.featured-art):is(:hover,:focus-visible)>:is(span,.art-badge){background:var(--purple);color:var(--white)}
 body .theme-toggle:is(:hover,:focus-visible){color:var(--green)}
 body.dark-mode .theme-toggle:is(:hover,:focus-visible){color:var(--purple)}

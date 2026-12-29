@@ -4,9 +4,6 @@
  const id=window.initialTrack,play=document.getElementById('play'),enlarge=document.getElementById('enlarge'),site=document.getElementById('continue'),message=document.getElementById('message');
  const PLAY='M6 3v18l15-9z',PAUSE='M5 3h5v18H5zM14 3h5v18h-5z';
  const audio=()=>playerScreen.querySelector('audio');
- // Plain icons here instead of the website's pixel ones.
- Object.assign(playerIcons,{play:`<path d="${PLAY}"/>`,pause:`<path d="${PAUSE}"/>`,minimize:'<path d="M5 8.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5"/>'});
- setPlayLabel(false);minimizeButton.innerHTML=playerIcon('minimize');
  // Without this, an iPhone on silent mutes audio that runs through the visualizer.
  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}
  function update(){

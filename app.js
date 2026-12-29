@@ -7,7 +7,7 @@ function trackCard(t,i){
  const releaseLabel=t.releaseStatus==='official'?'Released':t.releaseStatus==='unofficial'?'Unreleased':'Release unverified';
  const dateLabel=date?new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Date unconfirmed';
  const lengthLabel=duration===null?'Length unconfirmed':duration<90?'Short / WIP':'Full length';
- return `<article class="track" data-track="${t.id}"><div class="track-name"><span class="track-number">${String(i+1).padStart(2,'0')}</span><button class="art-play" data-play="${t.id}" aria-label="Play ${escapeHTML(t.title)}"><img src="${cover.artwork}" alt="${cover.missing?'Cover not on file':`Artwork for ${escapeHTML(t.title)}`}" loading="lazy" width="80" height="80"><span aria-hidden="true">▶</span></button><div><h4>${escapeHTML(t.title)}</h4><p>${escapeHTML(t.credit||t.artist)}</p><div class="copy-badge">${t.audio?'ARCHIVE COPY':'PLATFORM EMBED'}</div></div></div><span class="track-type"><span class="track-release-status">${releaseLabel}</span><span class="track-date">${dateLabel}</span><span class="track-length">${lengthLabel} · ${t.duration||'—'}</span></span><div class="track-links"><span class="duration">${t.duration||''}</span><button class="track-play" data-play="${t.id}" aria-label="Listen to ${escapeHTML(t.title)}">PLAY</button>${trackPlatformLinks(t)}${t.audio?`<a class="catalog-platform" href="${t.audio}" download="${escapeHTML(t.originalFilename||t.title+'.mp3')}" title="Download audio" aria-label="Download ${escapeHTML(t.title)}">${window.platformIcon('download')}</a>`:''}</div></article>`;
+ return `<article class="track" data-track="${t.id}"><div class="track-name"><span class="track-number">${String(i+1).padStart(2,'0')}</span><button class="art-play" data-play="${t.id}" aria-label="Play ${escapeHTML(t.title)}"><img src="${cover.artwork}" alt="${cover.missing?'Cover not on file':`Artwork for ${escapeHTML(t.title)}`}" loading="lazy" width="80" height="80"><span aria-hidden="true">${window.platformIcon('play')}</span></button><div><div class="track-title"><h4>${escapeHTML(t.title)}</h4>${releasePageLink(t)}</div><p>${escapeHTML(t.credit||t.artist)}</p><div class="copy-badge">${t.audio?'ARCHIVE COPY':'PLATFORM EMBED'}</div></div></div><span class="track-type"><span class="track-release-status">${releaseLabel}</span><span class="track-date">${dateLabel}</span><span class="track-length">${lengthLabel} · ${t.duration||'—'}</span></span><div class="track-links"><span class="duration">${t.duration||''}</span><button class="track-play" data-play="${t.id}" aria-label="Listen to ${escapeHTML(t.title)}">PLAY</button>${trackPlatformLinks(t)}${t.audio?`<a class="catalog-platform" href="${t.audio}" download="${escapeHTML(t.originalFilename||t.title+'.mp3')}" title="Download audio" aria-label="Download ${escapeHTML(t.title)}">${window.platformIcon('download')}</a>`:''}</div></article>`;
 }
 function getFilteredTracks(){
  const source=isDiscography?catalog:catalog.filter(track=>track.releaseStatus==='official');
@@ -57,17 +57,14 @@ render();
 }
 window.mountCatalog=mountCatalog;mountCatalog();
 
-function platformAnchor(url,label,title){
- const key=({Spotify:'spotify',YouTube:'youtube',SoundCloud:'soundcloud','Apple Music':'appleMusic','YouTube Music':'youtubeMusic',Deezer:'deezer',TIDAL:'tidal','Amazon Music':'amazonMusic',Bandcamp:'bandcamp',Download:'download'})[label]||'download';
- return `<a class="catalog-platform" href="${escapeHTML(url)}" target="_blank" rel="noopener" aria-label="${escapeHTML(title)} on ${label}" title="${label}">${window.platformIcon(key)}<span class="sr-only">${label}</span></a>`;
+// Each label release has its own page, named after its title (written by scripts/release-pages.mjs).
+function releasePageLink(track){
+ if(track.label!=='Chicken Balls Records'||track.releaseStatus!=='official'||!(track.releaseDate<=new Date().toISOString().slice(0,10)))return '';
+ const page=track.title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ return `<a class="release-page-link" href="${page}/" aria-label="${escapeHTML(track.title)} release page" title="Open the release page"><span>RELEASE PAGE</span>${window.platformIcon('arrow')}</a>`;
 }
-// Keep the same verified destinations in cards and EP track lists.
 function trackPlatformLinks(track){
- const labels={spotify:'Spotify',appleMusic:'Apple Music',youtubeMusic:'YouTube Music',deezer:'Deezer',tidal:'TIDAL',amazonMusic:'Amazon Music',bandcamp:'Bandcamp'};
- const saved=track.releaseStatus==='official'?{...track.streamingLinks}:{};
- if(track.releaseStatus==='official'&&track.spotify&&!saved.spotify)saved.spotify='https://open.spotify.com/'+(track.spotifyKind==='album'?'album':'track')+'/'+track.spotify;
- const urls={...(track.youtube?{youtube:'https://www.youtube.com/watch?v='+track.youtube}:{}),...saved,...(track.soundcloud?{soundcloud:track.soundcloud}:{})};
- return Object.entries(urls).filter(([,url])=>/^https:\/\//.test(url||'')).map(([key,url])=>platformAnchor(url,{youtube:'YouTube',soundcloud:'SoundCloud',...labels}[key],track.title)).join('');
+ return window.trackServices(track).map(({key,label,url})=>`<a class="catalog-platform" href="${escapeHTML(url)}" target="_blank" rel="noopener" aria-label="${escapeHTML(track.title)} on ${label}" title="${label}">${window.platformIcon(key)}<span class="sr-only">${label}</span></a>`).join('');
 }
 function releaseCard(release){
  const first=catalog.find(t=>t.id===release.tracks[0]),cover=artwork[first.id];
