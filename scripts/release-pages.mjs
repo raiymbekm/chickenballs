@@ -81,6 +81,14 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 #enlarge{flex:none;width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffc42e;color:#101010}@media(hover:hover){#enlarge:hover{background:#f7f7f2}}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
+/* On phones the player here is bare: play/pause, the scrub bar and the button that closes it. */
+@media(max-width:700px){
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){grid-template-rows:64px auto 56px!important;grid-template-areas:'media info' 'spectrum spectrum' 'controls seek'!important;gap:12px}
+body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
+body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px;border-radius:50%}
+body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,.seek-mute,.volume-range){display:none!important}
+body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
+}
 @media(min-width:800px){main{max-width:1040px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:64px;align-items:center}.logo{grid-column:1/-1}.song-cover{width:100%}h1{font-size:104px;text-align:left}.artist{text-align:left;font-size:20px}}`;
 
 const LINKS_CSS = `main{max-width:480px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
