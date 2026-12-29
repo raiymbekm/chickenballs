@@ -14,31 +14,36 @@
 .hero-visualizer-selector button:disabled{opacity:.45;cursor:default}.hero-visualizer-selector button:focus-visible{outline:2px solid white;outline-offset:4px}
 body.dark-mode .hero.has-mosaic{background:#6322f2;color:#f7f7f2}
 body.dark-mode .hero.has-mosaic #hero-title{color:#f7f7f2}
-@media(max-width:700px){.hero.has-mosaic{min-height:0;justify-content:flex-start;padding-top:80px;padding-bottom:0}.hero.has-mosaic #hero-title{max-width:100%;margin:0 0 20px}.hero.has-mosaic .hero-bottom p{max-width:32ch;font-size:12px}.hero-mosaic{position:relative;right:auto;top:auto;bottom:auto;order:3;width:100%;height:auto;aspect-ratio:1.2;align-self:flex-start;margin-top:32px}.hero-visualizer-selector{top:22px}}
 
 .hero.has-mosaic[data-visualizer=A] .hero-mosaic{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0}
-@media(max-width:700px){.hero.has-mosaic[data-visualizer=A]{min-height:620px;justify-content:center;padding-bottom:48px}.hero.has-mosaic[data-visualizer=A] #hero-title{max-width:100%}}
-@media(max-width:700px){.hero.has-mosaic #hero-title{font-size:clamp(80px,27vw,190px);line-height:.86}}
 
 .hero.has-mosaic .hero-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:52%}
 .hero.has-mosaic .hero-bottom p{margin:0}
 .hero-visualizer-selector{opacity:0;pointer-events:none;transition:opacity .18s ease}
 .hero[data-pointer-over-visualizer="true"] .hero-visualizer-selector,.hero-visualizer-selector:hover,.hero-visualizer-selector:focus-within{opacity:1;pointer-events:auto}
-@media(max-width:700px){.hero.has-mosaic .hero-bottom{max-width:100%;gap:8px}.hero.has-mosaic[data-visualizer=A]{padding-top:48px;padding-bottom:48px}}
 @media(hover:none){.hero-visualizer-selector{opacity:1;pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){.hero-visualizer-selector{transition:none}}
 .hero.has-mosaic .hero-bottom p+p{max-width:none}
 
 /* Give the artist line breathing room and lower the complete text group slightly. */
 .hero.has-mosaic .hero-bottom{gap:18px}
+.hero-bottom p{text-transform:uppercase}
+.hero-artists-mobile{display:none}
 
-/* Both mobile options follow the text in one compact, full-width stage. */
+/* Mobile hero: title and label line on purple, visualizer in its own green panel.
+   The em values are League Gothic's side bearing and the space above/below its capitals,
+   so the gap to the visible letters is the same on every side. */
 @media(max-width:700px){
- .hero.has-mosaic,.hero.has-mosaic[data-visualizer=A]{min-height:0;justify-content:flex-start;padding-top:32px;padding-bottom:0}
- .hero.has-mosaic #hero-title,.hero.has-mosaic .hero-bottom{transform:none}
- .hero.has-mosaic .hero-mosaic,.hero.has-mosaic[data-visualizer=A] .hero-mosaic{position:relative;inset:auto;order:3;flex:none;align-self:flex-start;height:clamp(180px,55vw,240px);aspect-ratio:auto;margin-top:24px;margin-bottom:0}
- .hero.has-mosaic .hero-visualizer-selector{top:auto;bottom:12px;right:var(--page-gutter,4%);padding:6px 8px}
+ .hero.has-mosaic.has-mosaic{--gap:4vw;--title:27vw;min-height:0;display:block;padding:var(--gap);border-bottom:0;overflow:hidden}
+ .hero.has-mosaic.has-mosaic #hero-title{font-size:var(--title);line-height:.86;max-width:none;margin:-.06em 0 -.06em -.04em;transform:none}
+ .hero.has-mosaic.has-mosaic .hero-bottom{display:block;max-width:none;margin:0;transform:none}
+ .hero.has-mosaic.has-mosaic .hero-bottom p{margin:3.4vw 0 -.14em;max-width:none;white-space:nowrap;font-size:4.45vw;line-height:1;font-weight:500;letter-spacing:0;text-transform:none}
+ .hero.has-mosaic.has-mosaic .hero-artists-desktop,.hero-visualizer-selector{display:none}
+ .hero.has-mosaic.has-mosaic .hero-mosaic{position:absolute;inset:0 0 0 auto;width:calc(100vw - 2*var(--gap) - 2.409*var(--title));height:100%;margin:0;aspect-ratio:auto;background:#27d47b}
+ .hero-artists-mobile{display:block;margin:0;padding:24px 4% 0;font-size:16px;line-height:1.45;font-weight:500;text-wrap:pretty}
+ .hero-artists-mobile+.music{border-top:0}
 }
-
-
-@media(max-width:700px){.hero-bottom .desktop-artist-break{display:none}}
+@media(max-width:560px){
+ .hero.has-mosaic.has-mosaic{--gap:5vw}
+ .hero-artists-mobile{padding-left:5%;padding-right:5%}
+}
