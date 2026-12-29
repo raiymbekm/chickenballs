@@ -12,9 +12,9 @@
    IDEA the label's discography wall: covers on a time line, every change signed in its author's ink
    PICTURE catalogue timeline of every release cover, December drops in green
    COLOUR near-white #F7F7F2, near-black, violet #6322F2 leads; Adli = coral #F94A40, Raim = blue #2563EB
-   TYPE ChickenBalls display (site face) + Funnel Sans
+   TYPE League Gothic display, all caps (site face) + Funnel Sans
    LAYOUT violet band + timeline, sticky tab pills, one section at a time; floating pen + notepad; sheets for editing */
-@font-face{font-family:CB;src:url(../assets/fonts/ChickenBallsFont.ttf) format("truetype");size-adjust:130%;font-display:swap}
+@font-face{font-family:"League Gothic";src:url(../assets/fonts/LeagueGothic-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Funnel Sans";src:url(../assets/fonts/FunnelSans-variable.woff2) format("woff2");font-weight:300 800;font-display:swap}
 :root{color-scheme:light dark;--violet:#6322F2;--green:#27D47B;--yellow:#FFC42E;--red:#F94A40;--blue:#2563EB;--adli:#F94A40;--raim:#2563EB;--bg:#F7F7F2;--ink:#101010;--soft:#ecece5;--card:#fff;--line:#d5d5cf;--mute:#5b5b55;--vtx:#6322F2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101010;--ink:#F7F7F2;--soft:#1d1d1d;--card:#161616;--line:#2e2e2e;--mute:#a3a39b;--vtx:#a98bff}}
@@ -30,8 +30,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top{background:var(--violet);color:#F7F7F2;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:20px}
 .top .in{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:start}
 .top .in>div:first-of-type{order:1}.top .logo{order:2}
-.top .logo{width:84px;height:auto;display:block}
-h1{font:400 clamp(30px,5vw,52px)/.95 CB,"Barlow Condensed",Impact,sans-serif;margin:0}
+.top .logo{width:150px;height:auto;display:block}
+h1{font:400 clamp(44px,6.5vw,72px)/.95 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:0}
 .sub{margin:6px 0 0;font-size:15px;opacity:.88}
 .figs{display:flex;gap:22px;flex-wrap:wrap}
 .figs b{display:block;font:800 30px/1 "Funnel Sans",Arial,sans-serif;letter-spacing:-.02em}
@@ -153,7 +153,7 @@ input[type=search]{flex:1 1 200px}
 .logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .logos div{aspect-ratio:3/2;display:grid;place-items:center;padding:22%}
 .logos img{width:100%}
-.big{font:400 58px/1 CB,Impact,sans-serif;margin:6px 0}
+.big{font:400 72px/1 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:6px 0}
 .drv{font-size:13px;color:var(--mute)}
 .feed{display:grid;gap:0}
 .feed div{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -309,7 +309,7 @@ body.has-player main{padding-bottom:260px}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 .sync{font-size:13px;opacity:.85}
-@media(max-width:760px){.top .logo{width:60px}}
+@media(max-width:760px){.top .logo{width:88px}}
 @media(max-width:600px){.fab{width:48px;height:48px;font-size:19px}.row{grid-template-columns:44px minmax(0,1fr);}.row .acts{grid-column:1/-1;justify-content:flex-start}.cov,.ph{width:44px;height:44px}.hc{width:60px;height:60px}.f .r2{grid-template-columns:1fr}.tier{grid-template-columns:44px minmax(0,1fr)}.tier>b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -317,7 +317,7 @@ body.has-player main{padding-bottom:260px}
 <body>
 
 <header class="top pad"><div class="in">
-  <svg class="logo" viewBox="0 0 420 250" role="img" aria-label="Chicken Balls logo"><path d="M408.7 112.545H374.869C368.626 112.545 363.557 107.497 363.557 101.255V67.6123C363.557 61.3818 358.5 56.323 352.246 56.323H261.972C255.73 56.323 250.661 51.2754 250.661 45.0336V11.2894C250.661 5.05881 245.604 0 239.35 0H180.65C174.407 0 169.339 5.04755 169.339 11.2894V69.7192C169.339 75.9498 174.396 81.0086 180.65 81.0086H214.482C220.724 81.0086 225.793 86.0562 225.793 92.298V101.39C225.793 107.621 220.735 112.68 214.482 112.68H180.65C174.407 112.68 169.339 117.727 169.339 123.969V157.736C169.339 163.966 164.282 169.025 158.028 169.025H92.5883C86.3457 169.025 81.2772 163.978 81.2772 157.736V148.643C81.2772 142.413 86.3345 137.354 92.5883 137.354H126.454C132.696 137.354 137.765 132.307 137.765 126.065V67.6349C137.765 61.4043 132.708 56.3455 126.454 56.3455H67.7536C61.511 56.3455 56.4425 61.393 56.4425 67.6349V101.278C56.4425 107.508 51.3853 112.567 45.1314 112.567H11.3111C5.06854 112.567 0 117.615 0 123.856V182.286C0 188.517 5.05725 193.576 11.3111 193.576H45.1766C51.4191 193.576 56.4877 198.623 56.4877 204.865V238.744C56.4877 244.975 61.5449 250.034 67.7987 250.034H182.975C189.218 250.034 194.286 244.986 194.286 238.744V204.978C194.286 198.747 199.344 193.688 205.598 193.688H239.395C245.638 193.688 250.706 188.641 250.706 182.399V148.632C250.706 142.402 255.764 137.343 262.017 137.343H327.423C333.666 137.343 338.734 142.39 338.734 148.632V157.725C338.734 163.955 333.677 169.014 327.423 169.014H293.625C287.383 169.014 282.314 174.061 282.314 180.303V238.733C282.314 244.964 287.371 250.023 293.625 250.023H352.325C358.568 250.023 363.637 244.975 363.637 238.733V204.854C363.637 198.623 368.694 193.564 374.948 193.564H408.745C414.988 193.564 420.056 188.517 420.056 182.275V123.845C420.056 117.615 414.999 112.556 408.745 112.556L408.7 112.545Z" fill="#27D47B"/></svg>
+  <svg class="logo" viewBox="0 0 818.4 213.333" role="img" aria-label="Chicken Balls logo"><path d="M53.333 53.333L264 53.333L264 106.667L53.333 106.667ZM0 106.667L53.333 106.667L53.333 160L264 160L264 213.333L0 213.333ZM310.2 0L363.533 0L363.533 53.333L574.2 53.333L574.2 160L520.867 160L520.867 106.667L363.533 106.667L363.533 160L520.867 160L520.867 213.333L310.2 213.333ZM673.733 53.333L818.4 53.333L818.4 106.667L673.733 106.667ZM620.4 106.667L673.733 106.667L673.733 213.333L620.4 213.333Z" fill="#27D47B"/></svg>
   <div><h1>Chicken Balls Records</h1><p class="sub">Label board for Fetch Quest &amp; peacepipe04</p><button class="me" id="me" type="button"><span class="dot">?</span><span>Choose who you are</span></button><button class="bell" id="bell" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="badge" id="bellb" hidden></span></button></div>
 </div></header>
 <div class="tl pad"><div class="in">
@@ -373,7 +373,7 @@ body.has-player main{padding-bottom:260px}
   </section>
   <section id="s-brand" hidden>
     <div class="sh"><h2>Brand</h2></div>
-    <p class="lead">Chicken Balls Records guidelines, updated 20 Oct 2026.</p>
+    <p class="lead">Chicken Balls Records guidelines, updated 29 Dec 2026.</p>
     <div class="brand">
       <div><h3>Colours</h3><div class="sw" id="sw"></div></div>
       <div><h3>Logo</h3><div class="logos">
@@ -382,7 +382,7 @@ body.has-player main{padding-bottom:260px}
         <div style="background:#F7F7F2;outline:1px solid #d5d5cf"><img src="../assets/chicken-balls-logo-purple.svg" alt="Violet logo on white"></div>
         <div style="background:#27D47B"><img src="../assets/chicken-balls-logo-purple.svg" alt="Violet logo on green"></div>
       </div><p class="drv">Keep proportions and one logo tile of clear space. Never skew, crop or redraw.</p></div>
-      <div><h3>Type</h3><p class="big">Chicken Balls</p><p class="drv">ChickenBallsFont · display headings, campaign titles, artwork</p><p style="font-size:22px;margin:14px 0 2px">Funnel Sans 400 <b style="font-weight:600">600</b> <b>700</b></p><p class="drv">Body copy, track names, UI controls</p></div>
+      <div><h3>Type</h3><p class="big">Chicken Balls</p><p class="drv">League Gothic, always all caps · display headings, campaign titles, artwork</p><p style="font-size:22px;margin:14px 0 2px">Funnel Sans 400 <b style="font-weight:600">600</b> <b>700</b></p><p class="drv">Body copy, track names, UI controls</p></div>
       <div><h3>Rules</h3><ul>
         <li>Near-white text on violet and blue; near-black on green, yellow and red.</li>
         <li>On a violet background the logo is always solid green (#27D47B), never a violet outline on violet.</li>
