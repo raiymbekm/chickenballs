@@ -24,7 +24,7 @@ const PROFILES = {
 const SERVICES = [
   ['spotify', 'Spotify', 'spotify'], ['appleMusic', 'Apple Music', 'applemusic'], ['youtubeMusic', 'YouTube Music', 'youtubemusic'],
   ['youtube', 'YouTube', 'youtube'], ['amazonMusic', 'Amazon Music', 'amazonmusic'], ['soundcloud', 'SoundCloud', 'soundcloud'],
-  ['pandora', 'Pandora', 'pandora'], ['tidal', 'TIDAL', 'tidal'], ['deezer', 'Deezer', 'deezer']
+  ['pandora', 'Pandora', 'pandora'], ['tidal', 'TIDAL', 'tidal'], ['deezer', 'Deezer', 'deezer'], ['iheart', 'iHeart', 'iheartradio']
 ];
 
 const esc = value => String(value).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
