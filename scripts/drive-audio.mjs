@@ -163,10 +163,12 @@ export async function run(root, token) {
 
   // ---- New files in the Drive folders ----
   const known = new Set((await readJson('archive-files.json')).map(f => f.id));
-  const knownNames = new Set();
+  const knownNames = new Set(); // File names, and "artist|title" for tracks saved without one.
+  const nameKey = (artist, title) => `${artist}|${title}`.toLowerCase();
   for (const t of [...tracks, ...catalog]) {
     for (const [, id] of JSON.stringify(t).matchAll(/\/d\/([\w-]{10,})/g)) known.add(id);
     for (const name of [t.fn, t.originalFilename]) if (name) knownNames.add(name.toLowerCase());
+    knownNames.add(nameKey(t.a || t.artist, t.t || t.title));
   }
   const added = [];
   for (const folder of settings.driveFolders) {
@@ -174,9 +176,10 @@ export async function run(root, token) {
       for (const {id, name} of await retry(() => driveFolder(folder))) {
         if (!/\.mp3$/i.test(name) || known.has(id) || knownNames.has(name.toLowerCase())) continue;
         const {title, artist} = cleanTitle(name);
+        if (knownNames.has(nameKey(artist, title))) continue;
         const track = {id: `drive-${id}`, t: title, a: artist, s: 'unofficial', d: new Date().toISOString().slice(0, 10), dur: null, sec: null, img: null,
           drive: `https://drive.google.com/file/d/${id}/view?usp=drivesdk`, yt: null, fn: name, ep: null, links: {}, shared: true, au: null};
-        tracks.push(track); added.push(track); known.add(id); knownNames.add(name.toLowerCase());
+        tracks.push(track); added.push(track); known.add(id); knownNames.add(name.toLowerCase()).add(nameKey(artist, title));
       }
     } catch (error) { console.warn(`::warning::Could not check Drive folder ${folder}: ${error.message}`); }
   }
