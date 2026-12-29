@@ -119,43 +119,39 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 .services li:last-child:nth-child(odd){grid-column:1/-1}
 .listen{display:flex;gap:10px}.listen .btn{flex:1}
 #enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
-[aria-pressed=true] .sound-on,[aria-pressed=false] .sound-off{display:none}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
 body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,#player-status){display:none!important}
-/* The visualizer fills its place in the player, and the minimize button lies over its corner. */
+/* The player is the same on phones and desktop: the visualizer with the minimize button over its
+   corner, and below it play/pause and the scrub bar. The song's name is already on the page. */
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:16px!important;right:16px!important;height:auto!important;grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto 56px!important;grid-template-areas:'spectrum spectrum' 'controls seek'!important;gap:12px;padding:12px!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .now-playing{display:contents!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .now-playing>div:first-of-type,body[data-page=song] #listening-room :is(.seek-mute,.volume-range){display:none!important}
 body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-toolbar{position:absolute;top:12px;right:12px;padding:0;background:none;z-index:2}
 body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .minimize-player{width:32px;height:32px;padding:6px;border:0;background:#101010;color:#f7f7f2}
-/* On phones the player here is bare: the visualizer, play/pause, the scrub bar and the button that
-   closes it. The song's name is already on the page in big letters. */
-@media(max-width:700px){
-body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:16px!important;right:16px!important;grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto 56px!important;grid-template-areas:'spectrum spectrum' 'controls seek'!important;gap:12px}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .now-playing>div:first-of-type{display:none!important}
-body.has-floating-player[data-page=song]:has(#listening-room:not(.is-minimized)){padding-bottom:180px!important}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:15vw}
-body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-spectrum{display:block;grid-area:spectrum;padding:0;border:0;min-width:0;height:auto}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{display:block;width:100%;height:var(--viz,15vw);margin:0}
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized) .player-transport{grid-area:controls!important;flex-direction:row;align-self:center;padding:0!important}
 body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px}
-body[data-page=song] #listening-room :is(.seek-mute,.volume-range){display:none!important}
-body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
-}
-@media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) 40%!important;grid-template-areas:'info spectrum' 'seek spectrum'!important;padding:12px!important}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-spectrum{padding:0;border:0;height:100%;min-height:0}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{display:block;width:100%;height:100%;margin:0}}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-seek{grid-area:seek;display:grid;grid-template-columns:minmax(32px,auto) minmax(0,1fr) auto;gap:8px;align-items:center;align-self:center;padding:0}
+body[data-page=song] #listening-room .seek-range{width:100%}
+body.has-floating-player[data-page=song]:has(#listening-room:not(.is-minimized)){padding-bottom:180px!important}
 /* Two columns. The cover is a square as tall as the column beside it (release-page.js measures
    that into --side), and the player spans both columns. */
 @media(min-width:800px){
-:root{--col:clamp(360px,100vw - 80px - var(--side,540px),472px);--cover:min(var(--side,540px),100vw - 80px - var(--col));--wide:calc(var(--cover) + 48px + var(--col))}
-main{max-width:none;min-height:calc(100vh - 168px);padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
+:root{--viz:80px;--room:210px;--col:clamp(360px,100vw - 80px - var(--side,540px),472px);--cover:min(var(--side,540px),100vw - 80px - var(--col));--wide:calc(var(--cover) + 48px + var(--col))}
+main{max-width:none;min-height:calc(100vh - var(--room));padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
 .logo{grid-column:1/-1;width:184px;height:48px;margin:0 auto}.song-cover{width:100%;margin:0}
 h1{font-size:104px;text-align:left;text-box:trim-both cap alphabetic}.artist{text-align:left;font-size:20px;margin:16px 0 20px}
-body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;height:136px!important;margin:0 auto}
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:0!important;right:0!important;width:var(--wide)!important;max-width:none;margin:0 auto}
 /* The page reserves the player's space from the start, and shows no scrollbar, so nothing moves
    when the player opens. It still scrolls when the window is too short. */
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-body[data-page=song]{padding-bottom:168px!important}
+body.has-floating-player[data-page=song]:has(#listening-room){padding-bottom:var(--room)!important}
 }
 /* Short windows, such as a laptop's: smaller parts, so that the page and the player both fit. */
-@media(min-width:800px) and (max-height:830px){
+@media(min-width:800px) and (max-height:880px){
+:root{--viz:40px;--room:170px}
 main{padding-top:20px;padding-bottom:12px;row-gap:20px}.logo{width:138px;height:36px}
 h1{font-size:84px}.artist{margin:12px 0 14px;font-size:18px}.btn{min-height:46px}#enlarge{width:46px;height:46px}
 .services{gap:8px;margin:8px 0 14px}.services a{min-height:42px}

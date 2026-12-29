@@ -7,7 +7,7 @@
  const volume=document.createElement('input');volume.className='volume-range';volume.type='range';volume.min='0';volume.max='1';volume.step='0.01';volume.value='1';volume.setAttribute('aria-label','Volume');volume.title='Volume';mute.after(volume);
  let audio=null,events=null,scrubbing=false,savedVolume=1,savedMuted=false,lastAudibleVolume=1;
  try{const preference=JSON.parse(localStorage.getItem('chicken-balls-volume'));if(preference&&Number.isFinite(preference.volume)){savedVolume=Math.max(0,Math.min(1,preference.volume));savedMuted=Boolean(preference.muted);lastAudibleVolume=savedVolume||1;}}catch{}
- function rememberVolume(){if(!audio)return;savedVolume=audio.volume;savedMuted=audio.muted;if(savedVolume>0)lastAudibleVolume=savedVolume;try{localStorage.setItem('chicken-balls-volume',JSON.stringify({volume:savedVolume,muted:savedMuted}));}catch{}update();}
+ function rememberVolume(){if(!audio||window.initialTrack)return;savedVolume=audio.volume;savedMuted=audio.muted;if(savedVolume>0)lastAudibleVolume=savedVolume;try{localStorage.setItem('chicken-balls-volume',JSON.stringify({volume:savedVolume,muted:savedMuted}));}catch{}update();}
  const clock=seconds=>{const n=Math.max(0,Math.floor(seconds||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  function update(){
   if(!audio)return;
@@ -24,7 +24,7 @@
  function bind(){
   events?.abort();events=new AbortController();scrubbing=false;audio=playerScreen.querySelector('audio');controls.hidden=!audio;panel.classList.toggle('has-archive-audio',Boolean(audio));
   if(!audio)return;
-  /* Song pages have no volume controls on phones, so a saved mute must not apply there. */const bare=Boolean(window.initialTrack)&&matchMedia('(max-width:700px)').matches;audio.volume=bare?1:savedVolume;audio.muted=bare?false:savedMuted;
+  /* Song pages have no volume controls, so a saved mute must not apply there. */const bare=Boolean(window.initialTrack);audio.volume=bare?1:savedVolume;audio.muted=bare?false:savedMuted;
   download.href=currentTrack.audio;download.download=currentTrack.originalFilename||currentTrack.title+'.mp3';
   for(const event of ['loadedmetadata','durationchange','timeupdate','emptied'])audio.addEventListener(event,update,{signal:events.signal});
   audio.addEventListener('volumechange',rememberVolume,{signal:events.signal});
