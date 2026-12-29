@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#6322F2">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://use.typekit.net/pym3cdm.css">
 <title>CBR Release Tracker</title>
 <style>
 /* VOICE work: a shared studio board for two people, mostly edited on phones
    IDEA the label's discography wall: covers on a time line, every change signed in its author's ink
    PICTURE catalogue timeline of every release cover, December drops in green
    COLOUR near-white #F7F7F2, near-black, violet #6322F2 leads; Adli = coral #F94A40, Raim = blue #2563EB
-   TYPE League Gothic display, all caps (site face) + Helvetica Neue
+   TYPE League Gothic display, all caps (site face) + Neue Haas Grotesk Display
    LAYOUT violet band + timeline, sticky tab pills, one section at a time; floating pen + notepad; sheets for editing */
 @font-face{font-family:"League Gothic";src:url(../assets/fonts/LeagueGothic-Regular.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--violet:#6322F2;--green:#27D47B;--yellow:#FFC42E;--red:#F94A40;--blue:#2563EB;--adli:#F94A40;--raim:#2563EB;--bg:#F7F7F2;--ink:#101010;--soft:#ecece5;--card:#fff;--line:#d5d5cf;--mute:#5b5b55;--vtx:#6322F2}
@@ -22,7 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 .pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin:auto}
@@ -33,21 +34,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1{font:400 clamp(44px,6.5vw,72px)/.95 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:0}
 .sub{margin:6px 0 0;font-size:15px;opacity:.88}
 .figs{display:flex;gap:22px;flex-wrap:wrap}
-.figs b{display:block;font:800 30px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.figs b{display:block;font:800 30px/1 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 .figs span{font-size:13px;opacity:.85;white-space:nowrap}
 .me{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font-size:14px;color:#F7F7F2;min-height:36px}
-.dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;flex:none}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;flex:none}
 .tl{background:#101010;color:#F7F7F2;padding-block:16px 12px}
 .tlh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
 .hist{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent;padding-bottom:8px}
 .yr{flex:none;display:grid;grid-template-rows:auto auto;gap:8px;padding:0 14px;border-left:1px solid rgba(247,247,242,.18);scroll-snap-align:start}
 .yr:first-child{border-left:0;padding-left:0}
-.yr b{font:800 20px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em}
-.yr b small{font:600 12px "Helvetica Neue",Helvetica,Arial,sans-serif;opacity:.6;margin-left:6px;letter-spacing:0}
+.yr b{font:800 20px/1 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em}
+.yr b small{font:600 12px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;opacity:.6;margin-left:6px;letter-spacing:0}
 .covs{display:flex;gap:6px}
 .hc{flex:none;width:76px;height:76px;padding:0;border:0;background:#6322F2;cursor:pointer;display:block;position:relative;overflow:hidden}
 .hc img{width:100%;height:100%;object-fit:cover;display:block}
-.hc.soon{background:#27D47B;outline:3px solid #27D47B;outline-offset:-3px;color:#101010;font:700 12px/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;padding:6px}
+.hc.soon{background:#27D47B;outline:3px solid #27D47B;outline-offset:-3px;color:#101010;font:700 12px/1.15 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;padding:6px}
 .hc.soon img{position:absolute;inset:0}
 .hc:focus-visible{outline:3px solid #FFC42E;outline-offset:2px}
 .tlnav{display:flex;gap:6px}
@@ -62,7 +63,7 @@ nav a i{font-style:normal;font-weight:400;opacity:.65;margin-left:5px}
 main{padding-block:24px 140px}
 section[hidden]{display:none}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-h2{font:800 32px/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:800 32px/1.05 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;margin:0}
 .lead{color:var(--mute);margin:4px 0 16px;max-width:70ch;font-size:15px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 input[type=search],.f input,.f select,.f textarea,select.sel{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
@@ -77,7 +78,7 @@ input[type=search]{flex:1 1 200px}
 .row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 10px 10px 12px;border-bottom:1px solid var(--line);position:relative;border-left:4px solid transparent}
 .row[data-by=adli]{border-left-color:var(--adli)}.row[data-by=raim]{border-left-color:var(--raim)}
 .cov{width:48px;height:48px;display:block;object-fit:cover;background:var(--soft)}
-.ph{width:48px;height:48px;background:var(--soft);display:grid;place-items:center;font:700 18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mute)}
+.ph{width:48px;height:48px;background:var(--soft);display:grid;place-items:center;font:700 18px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--mute)}
 .tt{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--mute);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-top:3px}
 .al{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap;color:#101010}
@@ -108,9 +109,9 @@ input[type=search]{flex:1 1 200px}
 .card.next{background:var(--green);color:#101010}
 .card[data-by=adli]{border-color:var(--adli)}.card[data-by=raim]{border-color:var(--raim)}
 .when{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.when b{font:800 40px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.when b{font:800 40px/1 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 .when span{font-weight:600;white-space:nowrap}
-.card h3{font:700 21px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:12px 0 2px;overflow-wrap:anywhere}
+.card h3{font:700 21px/1.2 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;margin:12px 0 2px;overflow-wrap:anywhere}
 .card p{margin:4px 0}
 .card .cimg{width:84px;height:84px;object-fit:cover;float:right;margin:0 0 8px 12px}
 .opts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -127,8 +128,8 @@ input[type=search]{flex:1 1 200px}
 .cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .tiers{display:grid;gap:6px}
 .tier{display:grid;grid-template-columns:64px minmax(0,1fr);background:var(--card);border:1px solid var(--line);min-height:84px}
-.tier>b{display:grid;place-items:center;font:800 32px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#101010}
-.tier[data-t=S]>b{background:var(--red)}.tier[data-t=A]>b{background:var(--yellow)}.tier[data-t=B]>b{background:var(--green)}.tier[data-t=C]>b{background:var(--blue);color:#F7F7F2}.tier[data-t=D]>b{background:var(--violet);color:#F7F7F2}.tier[data-t=F]>b{background:#101010;color:#F7F7F2}.tier[data-t=U]>b{background:var(--soft);color:var(--ink);font-size:14px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;text-align:center;line-height:1.1}
+.tier>b{display:grid;place-items:center;font:800 32px/1 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;color:#101010}
+.tier[data-t=S]>b{background:var(--red)}.tier[data-t=A]>b{background:var(--yellow)}.tier[data-t=B]>b{background:var(--green)}.tier[data-t=C]>b{background:var(--blue);color:#F7F7F2}.tier[data-t=D]>b{background:var(--violet);color:#F7F7F2}.tier[data-t=F]>b{background:#101010;color:#F7F7F2}.tier[data-t=U]>b{background:var(--soft);color:var(--ink);font-size:14px;font-family:"neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;text-align:center;line-height:1.1}
 .drop{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;min-height:80px}
 .idea{display:flex;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px;max-width:100%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .idea[data-by=adli]{border-color:var(--adli)}.idea[data-by=raim]{border-color:var(--raim)}
@@ -173,13 +174,13 @@ body.erase #ink{cursor:cell}
 .np{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(214px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;max-height:min(560px,calc(100vh - 240px))}
 @media(max-width:600px){.np{left:8px!important;right:8px!important;top:auto!important;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-height:78svh}.chatp{height:78svh}}
 .nph{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--line);cursor:move;touch-action:none}
-.nph b{flex:1;font:800 19px "Helvetica Neue",Helvetica,Arial,sans-serif}
+.nph b{flex:1;font:800 19px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif}
 .npb{padding:10px 14px;display:grid;gap:8px;overflow:auto}
 .npb textarea{width:100%;min-height:140px;resize:vertical;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.45}
 .padsvg{width:100%;height:200px;background:var(--bg);border:1px solid var(--line);border-radius:10px;touch-action:none;display:block}
 .npr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .npr .btn,.npr .chip{min-height:40px;padding:6px 12px;font-size:14px}
-.badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font:700 12px/22px "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font:700 12px/22px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
 .fab{position:relative}
 .bell{position:relative;display:inline-grid;place-items:center;margin:10px 0 0 8px;width:40px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#F7F7F2;cursor:pointer;vertical-align:top}
 .bell .badge{box-shadow:0 0 0 2px var(--violet)}
@@ -206,7 +207,7 @@ body.erase #ink{cursor:cell}
 .lr{position:fixed;z-index:44;left:max(16px,env(safe-area-inset-left,0px));right:calc(max(16px,env(safe-area-inset-right,0px)) + 72px);bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:980px;background:#101010;color:#F7F7F2;border:3px solid #6322F2;border-radius:28px;box-shadow:0 12px 45px rgba(0,0,0,.33);padding:14px 52px 14px 14px;display:grid;grid-template-columns:96px minmax(0,1fr) auto 140px;grid-template-areas:"cov info tr viz" "cov seek seek viz";gap:8px 18px;align-items:center}
 .lr-cov{grid-area:cov;width:96px;height:96px;object-fit:cover;display:block;background:#1d1d1d}
 .lr-info{grid-area:info;min-width:0}
-.lr-info h3{margin:0;font:600 22px/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr-info h3{margin:0;font:600 22px/1.15 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lr-info p{margin:2px 0 0;font-size:14px;color:#c9c9c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lr-info .lr-st{font-size:12px;color:#a3a39b}
 .lr-tr{grid-area:tr;display:grid;gap:8px;justify-items:center}
@@ -246,7 +247,7 @@ body.has-player main{padding-bottom:260px}
 .fplay svg{width:18px;height:18px}
 .cc{margin:0 0 32px}
 .cch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.cch h3{font:800 24px/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0;flex:1 1 auto}
+.cch h3{font:800 24px/1.1 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0;flex:1 1 auto}
 .car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .car::-webkit-scrollbar{display:none}
 .slide{flex:0 0 min(100%,600px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
@@ -256,7 +257,7 @@ body.has-player main{padding-bottom:260px}
 .ctag{left:12px;background:#101010;color:#F7F7F2}
 .ctop{right:12px;background:#27D47B;color:#101010}
 .sb{padding:14px 16px 16px;display:grid;gap:12px}
-.sb h4{margin:0;font:700 20px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.sb h4{margin:0;font:700 20px/1.2 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif}
 .sb small{color:var(--mute);font-size:14px}
 .votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .vb{min-height:52px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
@@ -289,7 +290,7 @@ body.has-player main{padding-bottom:260px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:min(640px,100%);max-height:92svh;overflow:auto;border-radius:22px 22px 0 0;padding:18px max(18px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px))}
 @media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:22px}}
-.sheet h3{font:800 26px/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0 44px 12px 0}
+.sheet h3{font:800 26px/1.15 "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin:0 44px 12px 0}
 .f{display:grid;gap:12px}
 .f label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .f textarea{min-height:90px;resize:vertical}
@@ -304,7 +305,7 @@ body.has-player main{padding-bottom:260px}
 .undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:98;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:999px;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.25);max-width:92vw}
 .undo button{border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;min-height:38px;padding:0 14px;cursor:pointer}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.pick button{border:0;border-radius:18px;padding:26px 10px;color:#fff;font:800 32px "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
+.pick button{border:0;border-radius:18px;padding:26px 10px;color:#fff;font:800 32px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
 .toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 .sync{font-size:13px;opacity:.85}
@@ -360,7 +361,7 @@ body.has-player main{padding-bottom:260px}
       <div class="car" id="car" data-car="art" tabindex="0" aria-label="Cover concepts, swipe or use arrow keys"></div>
       <div class="carnav" data-nav="art"><button class="ib" data-ccstep="-1" type="button" aria-label="Previous concept">←</button><div class="dots"></div><span class="ccpos"></span><button class="ib" data-ccstep="1" type="button" aria-label="Next concept">→</button></div>
     </div>
-    <h3 style="font:800 24px/1.1 'Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 10px">All covers</h3>
+    <h3 style="font:800 24px/1.1 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;margin:0 0 10px">All covers</h3>
     <div class="bar" id="artbar"></div>
     <div class="gal" id="gal"></div>
   </section>
@@ -381,7 +382,7 @@ body.has-player main{padding-bottom:260px}
         <div style="background:#F7F7F2;outline:1px solid #d5d5cf"><img src="../assets/chicken-balls-logo-purple.svg" alt="Violet logo on white"></div>
         <div style="background:#27D47B"><img src="../assets/chicken-balls-logo-purple.svg" alt="Violet logo on green"></div>
       </div><p class="drv">Keep proportions and one logo tile of clear space. Never skew, crop or redraw.</p></div>
-      <div><h3>Type</h3><p class="big">Chicken Balls</p><p class="drv">League Gothic, always all caps · display headings, campaign titles, artwork</p><p style="font-size:22px;margin:14px 0 2px">Helvetica Neue 400 <b style="font-weight:600">600</b> <b>700</b></p><p class="drv">Body copy, track names, UI controls</p></div>
+      <div><h3>Type</h3><p class="big">Chicken Balls</p><p class="drv">League Gothic, always all caps · display headings, campaign titles, artwork</p><p style="font-size:22px;margin:14px 0 2px">Neue Haas Grotesk Display <b>Bold</b></p><p class="drv">Body copy, track names, UI controls</p></div>
       <div><h3>Rules</h3><ul>
         <li>Near-white text on violet and blue; near-black on green, yellow and red.</li>
         <li>On a violet background the logo is always solid green (#27D47B), never a violet outline on violet.</li>
