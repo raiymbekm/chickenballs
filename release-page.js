@@ -25,6 +25,8 @@
  });
  enlarge.addEventListener('click',()=>{setPlayerMinimized(false);minimizeButton.focus({preventScroll:true});});
  minimizeButton.addEventListener('click',()=>enlarge.focus({preventScroll:true}));
+ // The page is for one song: stop at its end instead of moving on to another.
+ window.handleTrackEnded=()=>{syncTransport();update();};
  for(const type of ['play','pause','ended','timeupdate','seeked'])musicPanel.addEventListener(type,update,true);
  window.addEventListener('trackchange',update);window.addEventListener('pageshow',update);
  site.addEventListener('click',()=>audio()?.pause());
