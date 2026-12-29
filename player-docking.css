@@ -17,15 +17,15 @@ body.has-floating-player:has(#listening-room.is-minimized){padding-bottom:0!impo
 #listening-room:not(.has-archive-audio) .player-artwork-open{position:absolute;top:48px;right:18px;width:44px;height:44px}
 #listening-room .player-artwork-open:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 @media(max-width:700px){
- /* One row with equal gaps; everything shares the logo's optical centre line. */
- header{display:flex;justify-content:space-between;align-items:center;height:76px;min-height:76px;padding-top:12px;padding-bottom:12px;gap:8px}
+ /* Logo and player on the first row, the menu box across the second. */
+ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;height:auto;min-height:0;padding-top:14px;padding-bottom:14px;gap:12px}
  
- .header-left,.header-left nav{display:contents}
- .header-left nav a{font-size:11px;line-height:1;white-space:nowrap;margin:-16px 0;padding:16px 0}
- .header-left .brand-symbol{width:66px}
- .header-left .theme-toggle{margin:0;width:20px;height:44px;padding:0;display:flex;align-items:center}
- .header-left .theme-toggle svg{width:20px;height:20px;flex:none}
- .header-player-dock{display:block;flex:0 0 118px;width:118px;height:44px;max-width:none}
+ header nav{order:3;flex:1 0 100%;height:44px}
+ header nav>*{flex:1 1 auto;padding:0 10px;font-size:12px;line-height:1}
+ .header-left .brand-symbol{width:92px}
+ header nav .theme-toggle,header nav .theme-toggle[aria-pressed=true]{flex:0 0 52px;padding:0}
+ header nav .theme-toggle svg{width:22px;height:22px}
+ .header-player-dock{display:block;flex:0 1 min(200px,50vw);width:auto;height:44px;max-width:none}
  #listening-room.is-floating.is-minimized{height:44px!important;padding:0 4px 0 12px!important;gap:5px;align-items:center;box-shadow:none}
  #listening-room.is-minimized .player-toolbar{align-items:center}
  #listening-room.is-minimized .minimized-title{font-size:11px}
@@ -47,5 +47,4 @@ body.has-floating-player:has(#listening-room.is-minimized){padding-bottom:0!impo
 .artwork-caption{font:500 18px/1.3 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;margin:14px 0 0}
 .artwork-credit{font:500 13px/1.4 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;margin:5px 0 0;color:#b9b9bc}
 @media(max-width:700px){.artwork-dialog{padding:12px;}.artwork-viewport{width:min(58dvh,calc(100vw - 56px));height:min(58dvh,calc(100vw - 56px))}.artwork-caption{font-size:16px}}
-@media(max-width:385px){.header-left nav a{font-size:10px}.header-player-dock{flex-basis:108px;width:108px}}
-@media(max-width:350px){.header-left .brand-symbol{width:50px}.header-left nav a{font-size:9.5px}.header-player-dock{flex-basis:100px;width:100px}}
+
