@@ -9,14 +9,16 @@
   // The new preference key deliberately resets legacy A/B selections to the new default.
   let preferred;try{preferred=localStorage.getItem('chicken-balls-visualizer-v2');}catch{}
   const requested=new URLSearchParams(location.search).get('visualizer');
-  let drawA=null,selected=['A','B'].includes(requested)?requested:['A','B'].includes(preferred)?preferred:'A';
+  // Phones only have visualizer A; the saved A/B choice applies to wider screens.
+  const phone=matchMedia('(max-width:700px)');
+  let drawA=null,chosen=['A','B'].includes(requested)?requested:['A','B'].includes(preferred)?preferred:'A',selected=phone.matches?'A':chosen;
   hero.dataset.visualizer=selected;
   const selector=document.createElement('div');selector.className='hero-visualizer-selector';selector.setAttribute('role','group');selector.setAttribute('aria-label','Choose visualizer');
   const label=document.createElement('span');label.textContent='VISUALIZER';selector.append(label);
   const buttons=['A','B'].map(name=>{const button=document.createElement('button');button.type='button';button.textContent=name;button.setAttribute('aria-label','Visualizer '+name);button.setAttribute('aria-pressed',String(name===selected));button.title=name==='A'?'Loading two liquid blooms':'Reactive streaks';if(name==='A')button.disabled=true;selector.append(button);return button;});hero.append(selector);
-  function choose(name){if(!['A','B'].includes(name)||(name==='A'&&!drawA))return;selected=name;hero.dataset.visualizer=name;pointerTrail.length=0;bands.fill(0);beat=0;previousBass=0;previousHigh=0;bassFloor=0;trebleHit=0;buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===name)));try{localStorage.setItem('chicken-balls-visualizer-v2',name);}catch{}fit();}
+  function choose(name){if(phone.matches||!['A','B'].includes(name)||(name==='A'&&!drawA))return;chosen=name;selected=name;hero.dataset.visualizer=name;pointerTrail.length=0;bands.fill(0);beat=0;previousBass=0;previousHigh=0;bassFloor=0;trebleHit=0;buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===name)));try{localStorage.setItem('chicken-balls-visualizer-v2',name);}catch{}fit();}
   buttons.forEach(button=>button.addEventListener('click',()=>choose(button.textContent)));
-  import('./visualizer-b.js?v=fcb6ad3752b2').then(module=>{if(destroyed)return;drawA=module.drawLiquidGrid;buttons[0].disabled=false;buttons[0].title='Two liquid blooms';fit();}).catch(()=>{buttons[0].title='Liquid visualizer unavailable';choose('B');});
+  import('./visualizer-b.js?v=9ca6a56b237c').then(module=>{if(destroyed)return;drawA=module.drawLiquidGrid;buttons[0].disabled=false;buttons[0].title='Two liquid blooms';fit();}).catch(()=>{buttons[0].title='Liquid visualizer unavailable';choose('B');});
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController(),bands=new Float32Array(28);
   let width=0,height=0,frame=0,last=0,clock=0,visible=true,destroyed=false,bass=0,mids=0,treble=0,beat=0,previousBass=0,lastBeat=0,sequence=0,bassFloor=0,previousHigh=0,trebleHit=0,lastHigh=0,focusLeft=0,layoutKey='';
   const pointerTrail=[];
@@ -32,7 +34,7 @@
   function fit(render=true){
    const {heroBox,gutter,textRight,key}=geometry();layoutKey=key;
    focusLeft=Math.min(heroBox.width-80,textRight-heroBox.left+gutter);
-   if(matchMedia('(max-width:700px)').matches&&selected==='B'){canvas.style.left='auto';canvas.style.right='auto';canvas.style.width=heroBox.width+'px';canvas.style.marginLeft=-gutter+'px';}
+   if(phone.matches){canvas.style.left=canvas.style.right=canvas.style.width=canvas.style.marginLeft='';}
    else if(selected==='A'){canvas.style.left='0px';canvas.style.right='0px';canvas.style.width='100%';canvas.style.marginLeft='0px';}
    else{canvas.style.left=focusLeft+'px';canvas.style.right='0px';canvas.style.width='calc(100% - '+focusLeft+'px)';canvas.style.marginLeft='0px';}
    const box=canvas.getBoundingClientRect();width=box.width;height=box.height;
@@ -64,7 +66,7 @@
    ctx.clearRect(0,0,width,height);ctx.save();
 
    while(pointerTrail.length&&now-pointerTrail[0].time>1400)pointerTrail.shift();
-   if(selected==='A'){if(drawA)drawA(ctx,{width,height,clock,bass,mids,treble,beat,bands,pointer,trail:pointerTrail,reduced,now,elapsed,sequence,trebleHit,focusLeft,compact:matchMedia('(max-width:700px)').matches});}else{
+   if(selected==='A'){if(drawA)drawA(ctx,{width,height,clock,bass,mids,treble,beat,bands,pointer,trail:pointerTrail,reduced,now,elapsed,sequence,trebleHit,focusLeft,compact:phone.matches});}else{
    canvas.dataset.effect='reactive-streaks';delete canvas.dataset.blobs;
    const lineColor=document.body.classList.contains('dark-mode')?'#000000':'#ffffff';
    ctx.fillStyle=lineColor;ctx.fillRect(0,0,width,height);canvas.dataset.lineColor=lineColor;
@@ -106,6 +108,7 @@
    }start();
   },{passive:true,signal:events.signal});
   hero.addEventListener('pointerleave',()=>{delete hero.dataset.pointerOverVisualizer;},{signal:events.signal});
+  phone.addEventListener('change',()=>{selected=phone.matches?'A':chosen;hero.dataset.visualizer=selected;buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===selected)));fit();},{signal:events.signal});
   window.addEventListener('resize',()=>fit(),{passive:true,signal:events.signal});
   window.visualViewport?.addEventListener('resize',()=>fit(),{passive:true,signal:events.signal});
   document.fonts?.ready.then(()=>{if(!destroyed)fit();});
