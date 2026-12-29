@@ -1,5 +1,5 @@
 {
-  "uzi-boomstick": {"background": "#1fd46f", "accent": "#242cd5"},
-  "puppet-master": {"background": "#6b3bef", "accent": "#f27a2e"},
-  "war-pipe": {"background": "#013bfe", "accent": "#f0c022"}
+  "uzi-boomstick": {"background": "#242cd5", "accent": "#1fd46f"},
+  "puppet-master": {"background": "#f27a2e", "accent": "#6b3bef"},
+  "war-pipe": {"background": "#f0c022", "accent": "#013bfe"}
 }
