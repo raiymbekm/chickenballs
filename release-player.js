@@ -43,12 +43,12 @@
  function drawSlime(){
   const now=performance.now(),elapsed=now-slimeTime;if(!slime||elapsed<32)return;
   const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2),key=[rect.width,rect.height,ratio].join();if(!rect.width||!rect.height)return;
-  if(key!==slimeKey||canvas.dataset.effect!=='slime'){canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);slime.fit(rect.width,rect.height,innerWidth*(innerWidth<=560?.25:.27),ratio);}
+  if(key!==slimeKey||canvas.dataset.effect!=='slime'){canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);slime.fit(rect.width,rect.height,phone.matches?innerWidth*(innerWidth<=560?.25:.27):100,ratio);}
   else if(still.matches)return;
   slimeKey=key;slimeTime=now;slime.draw(Math.min(elapsed,80)/1000,still.matches?null:spectrumLevels(),!!audio&&!audio.paused);
  }
  function draw(){
-  if(!panel.classList.contains('is-minimized')&&phone.matches)drawSlime();
+  if(!panel.classList.contains('is-minimized')&&(phone.matches||window.initialTrack))drawSlime();
   else if(!panel.classList.contains('is-minimized')){
    if(canvas.dataset.effect){delete canvas.dataset.effect;ctx.setTransform(1,0,0,1,0,0);}
    const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2),w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);

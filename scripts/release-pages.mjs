@@ -119,16 +119,18 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 .services li:last-child:nth-child(odd){grid-column:1/-1}
 .listen{display:flex;gap:10px}.listen .btn{flex:1}
 #enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
+[aria-pressed=true] .sound-on,[aria-pressed=false] .sound-off{display:none}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
 body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,#player-status){display:none!important}
+/* The visualizer fills its place in the player, and the minimize button lies over its corner. */
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-toolbar{position:absolute;top:12px;right:12px;padding:0;background:none;z-index:2}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .minimize-player{width:32px;height:32px;padding:6px;border:0;background:#101010;color:#f7f7f2}
 /* On phones the player here is bare: the visualizer, play/pause, the scrub bar and the button that
    closes it. The song's name is already on the page in big letters. */
 @media(max-width:700px){
-body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:16px!important;right:16px!important;grid-template-columns:56px minmax(0,1fr) 40px!important;grid-template-rows:auto 56px!important;grid-template-areas:'spectrum spectrum spectrum' 'controls seek close'!important;gap:12px}
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:16px!important;right:16px!important;grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto 56px!important;grid-template-areas:'spectrum spectrum' 'controls seek'!important;gap:12px}
 body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .now-playing>div:first-of-type{display:none!important}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-toolbar{position:static;grid-area:close;align-self:center}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .minimize-player{width:40px;height:40px;padding:9px}
 body.has-floating-player[data-page=song]:has(#listening-room:not(.is-minimized)){padding-bottom:180px!important}
 body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:15vw}
 body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
@@ -136,7 +138,9 @@ body[data-page=song] #listening-room:not(.is-minimized) .player-transport .trans
 body[data-page=song] #listening-room :is(.seek-mute,.volume-range){display:none!important}
 body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 }
-@media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) minmax(170px,24%)!important;grid-template-areas:'info spectrum' 'seek spectrum'!important}}
+@media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) 40%!important;grid-template-areas:'info spectrum' 'seek spectrum'!important;padding:12px!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-spectrum{padding:0;border:0;height:100%;min-height:0}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{display:block;width:100%;height:100%;margin:0}}
 /* Two columns. The cover is a square as tall as the column beside it (release-page.js measures
    that into --side), and the player spans both columns. */
 @media(min-width:800px){
@@ -213,7 +217,7 @@ ${room}${queue}
 <main><a class="logo" href="../" aria-label="Chicken Balls Records website"></a>
 <img class="song-cover" src="../${esc(image)}" width="640" height="640" alt="${esc(title)} cover art">
 <div><h1>${esc(title)}</h1><p class="artist">${esc(artist)}</p>
-${track.audio ? `<div class="listen"><button type="button" class="btn" id="play">${svg('M6 3v18l15-9z')}<span>Play here</span></button><button type="button" id="enlarge" aria-label="Enlarge player" title="Enlarge player">${svg('M4 4h7v3H7v4H4zm9 0h7v7h-3V7h-4zM4 13h3v4h4v3H4zm13 0h3v7h-7v-3h4z')}</button></div><p id="message" role="status"></p>` : ''}
+${track.audio ? `<div class="listen"><button type="button" class="btn" id="play">${svg('M6 3v18l15-9z')}<span>Play here</span></button><button type="button" id="enlarge" aria-label="Enlarge player" title="Enlarge player">${svg('M21 11V3h-8l3.3 3.3-10 10L3 13v8h8l-3.3-3.3 10-10z')}</button></div><p id="message" role="status"></p>` : ''}
 <ul class="services" aria-label="Listen on">
 ${list.map(([key, label]) => `<li><a href="${esc(links[key])}">${icons[key]}${label}</a></li>`).join('\n')}
 </ul><a class="btn y" id="continue" href="../">Visit our website</a></div></main>${deck}
