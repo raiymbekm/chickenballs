@@ -31,6 +31,10 @@
     "spotifyKind": "track",
     "youtube": "1NxO4dKyoPU",
     "genre": "Jump-up DnB with uptempo hardstyle and an EDM melody",
+    "audio": "assets/audio/scheduled/war-pipe.mp3",
+    "audioBytes": 8608970,
+    "audioBitrateKbps": 320,
+    "audioSha256": "54a3fb42e4a3050d314e4c6a88d5992edf02aa8fa6469d34c00b8e2a14e52243",
     "artwork": "assets/artwork/board-s2.jpg",
     "releaseVerification": {
       "checkedAt": "2026-12-24",
@@ -43,10 +47,6 @@
     },
     "durationSeconds": 215.223,
     "duration": "3:35",
-    "audio": "assets/audio/scheduled/war-pipe.mp3",
-    "audioBytes": 8608970,
-    "audioBitrateKbps": 320,
-    "audioSha256": "54a3fb42e4a3050d314e4c6a88d5992edf02aa8fa6469d34c00b8e2a14e52243",
     "originalFilename": "war-pipe.mp3"
   },
   {
