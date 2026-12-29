@@ -79,7 +79,7 @@ async function palette(name, image) {
 
 // The website button gets the first brand color that isn't close to either page color.
 const hue = hex => { const [r, g, b] = channels(hex), max = Math.max(r, g, b), d = max - Math.min(r, g, b) || 1; return 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4); };
-const popColor = (...page) => ['#ffc42e', '#ff8ac9', '#27d47b', '#f94a40'].find(color => page.every(other => { const d = Math.abs(hue(color) - hue(other)); return Math.min(d, 360 - d) > 40; })) || '#101010';
+const popColor = (...page) => ['#ffc42e', '#27d47b', '#ff8ac9', '#f94a40'].find(color => page.every(other => { const d = Math.abs(hue(color) - hue(other)); return Math.min(d, 360 - d) > 40; })) || '#101010';
 
 const BASE = `@font-face{font-family:'League Gothic';src:url('../assets/fonts/LeagueGothic-Regular.woff2') format('woff2');font-display:swap}
 *{box-sizing:border-box}
