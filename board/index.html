@@ -800,9 +800,11 @@ function maybeTag(sh,defText,tab,ref){const c=sh.querySelector('#x-tag');if(!c||
 const LISTS={};
 const PIC={play:'<path d="M7 4h4v3h4v3h4v4h-4v3h-4v3H7z"/>',pause:'<path d="M5 4h5v16H5zm9 0h5v16h-5z"/>',prev:'<path d="M4 5h3v14H4zm15 0v14h-4v-3h-4v-3H8v-2h3V8h4V5z"/>',next:'<path d="M17 5h3v14h-3zM5 5h4v3h4v3h3v2h-3v3H9v3H5z"/>',shuffle:'<path d="M3 6h5l8 12h4m-4-4 4 4-4 4M3 18h5L16 6h4m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/>',autoplay:'<path d="M3 3h18v4h-3V6H6v3H3zm18 9v9H3v-4h3v1h12v-6zM9 8h3v2h3v4h-3v2H9z"/>',repeat:'<path d="M5 7h14l-4-4m4 4-4 4M19 17H5l4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2"/>',repeat1:'<path d="M5 7h14l-4-4m4 4-4 4M19 17H5l4 4m-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 10h2v5h-2z"/>',minimize:'<path d="M4 15h16v3H4z"/>',expand:'<path d="M4 4h7v3H7v4H4zm9 0h7v7h-3V7h-4zM4 13h3v4h4v3H4zm13 0h3v7h-7v-3h4z"/>',mute:'<path d="M3 9h4V6h4V3h3v18h-3v-3H7v-3H3zM17 7h3v3h2v4h-2v3h-3v-3h2v-4h-2z"/>',muted:'<path d="M3 9h4V6h4V3h3v18h-3v-3H7v-3H3zm14 0h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z"/>',download:'<path d="M10 2h4v9h4v3h-3v3H9v-3H6v-3h4zM3 18h4v2h10v-2h4v5H3z"/>'};
 const pic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${PIC[n]}</svg>`;
-const audOk=u=>typeof u==='string'&&(/^\.\.\/assets\/audio\/[\w\-.\/]+\.mp3$/.test(u)||/^https:\/\/raw\.githubusercontent\.com\/raiymbekm\/chickenballs\/[\w\-.\/]+\.mp3$/.test(u)||(SB_PUBLIC&&u.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(u)))?u:null;
+/* Copies of the Drive tracks on Cloudflare R2, made by scripts/drive-audio.mjs. */
+const R2_AUDIO=/^https:\/\/(pub-[\da-f]+\.r2\.dev|audio\.chickenballsrecords\.com)\/[\w-]+\.mp3$/;
+const audOk=u=>typeof u==='string'&&(/^\.\.\/assets\/audio\/[\w\-.\/]+\.mp3$/.test(u)||/^https:\/\/raw\.githubusercontent\.com\/raiymbekm\/chickenballs\/[\w\-.\/]+\.mp3$/.test(u)||R2_AUDIO.test(u)||(SB_PUBLIC&&u.startsWith(SB_PUBLIC)&&/^[\w.\-\/:]+\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(u)))?u:null;
 const P={id:null,q:null,queue:[],shuffle:false,autoplay:true,repeat:'off',min:false,ctx:null,an:null};
-const AL=new Audio(),AR=new Audio();AL.preload=AR.preload='metadata';let A=AL;
+const AL=new Audio(),AR=new Audio();AL.preload=AR.preload='metadata';AL.crossOrigin='anonymous';let A=AL;
 try{const v=JSON.parse(localStorage.getItem('chicken-balls-volume')||'null');if(v&&Number.isFinite(v.volume)){AL.volume=AR.volume=v.volume;AL.muted=AR.muted=!!v.muted}}catch(e){}
 const driveId=u=>(String(u||'').match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{10,})/)||[])[1]; function playBtn(x,q){if(!audOk(x.au)){const d=driveId(x.drive);return d?`<button class="ib pl" type="button" data-drive="${esc(d)}" data-dt="${esc(x.t)}" aria-label="Play ${esc(x.t)} from Google Drive" title="Play from Google Drive">${pic('play')}</button>`:''}const on=P.id===x.id&&!A.paused;return `<button class="ib pl ${on?'on':''}" type="button" data-play="${esc(x.id)}" data-q="${q}" aria-label="${on?'Pause':'Play'} ${esc(x.t)}" title="${on?'Pause':'Play'}">${pic(on?'pause':'play')}</button>`}
 const clock=t=>{const n=Math.max(0,Math.floor(t||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
@@ -818,7 +820,7 @@ function drawViz(){const c=$('#lr-viz'),g=c.getContext('2d'),W=c.width,H=c.heigh
   for(let i=0;i<n;i++){const v=data&&A===AL&&!A.paused?data[Math.min(data.length-1,Math.floor(i*data.length/n*.8))]/255:0;const h=Math.round(v*(H-14));g.fillStyle='#27D47B';if(h>2)g.fillRect(i*bw+bw*.25,H-6-h,bw*.5,h);g.fillRect(i*bw+bw*.2,H-4,bw*.35,3)}})()}
 function load(id,q,autoplayNow){const it=item(id),src=it&&audOk(it.au);if(!src){toast('No audio for this track yet');return}
  A.pause();P.id=id;if(q){P.q=q;P.queue=playQueue(q);if(!P.queue.includes(id))P.queue.unshift(id)}
- A=src.startsWith('../')?AL:AR;if(A.getAttribute('src')!==src){A.src=src}A.currentTime=0;
+ A=src.startsWith('../')||R2_AUDIO.test(src)?AL:AR;if(A.getAttribute('src')!==src){A.src=src}A.currentTime=0;
  lr.hidden=false;document.body.classList.add('has-player');
  const im=imgOk(it.img);const cv=$('#lr-cov');if(im){cv.src=im;cv.hidden=false}else{cv.removeAttribute('src')}
  $('#lr-t').textContent=it.t||'Untitled';$('#lr-a').textContent=(it.a||'')+(it.kind==='scheduled'?' · scheduled '+fmt(it.d):it.kind==='unreleased'?' · unreleased':'');
@@ -873,10 +875,10 @@ async function loadTracks(){lastLoad=Date.now();const nc='?t='+Math.floor(Date.n
  /* the public site's catalog wins on release status, so tracks it marks official move to Released here too */
  if(Array.isArray(C))for(const c of C){if(!c||typeof c.id!=='string'||c.boardId)continue;const st=c.releaseStatus,mine=c.artist==='Fetch Quest'||c.artist==='peacepipe04',b=NB[c.id];
   if(b){if(st==='official'&&mine&&b.kind!=='released'){b.kind='released';b.ep=b.ep||'Single'}if(st==='official'&&c.streamingLinks&&typeof c.streamingLinks==='object')b.links={...(b.links||{}),...c.streamingLinks};if(st==='official'&&(c.officialReleaseDate||c.releaseDate))b.d=c.officialReleaseDate||c.releaseDate}
-  else if(mine||st!=='official'){NB[c.id]={kind:st==='official'?'released':'unreleased',t:c.title,a:c.artist||'Unassigned',d:c.officialReleaseDate||c.releaseDate||null,dur:c.duration||null,ep:st==='official'?'Single':'',img:null,links:c.streamingLinks||{},au:typeof c.audio==='string'?'../'+c.audio:null,drive:c.drive||null,yt:c.youtube||null}}}
+  else if(mine||st!=='official'){NB[c.id]={kind:st==='official'?'released':'unreleased',t:c.title,a:c.artist||'Unassigned',d:c.officialReleaseDate||c.releaseDate||null,dur:c.duration||null,ep:st==='official'?'Single':'',img:null,links:c.streamingLinks||{},au:typeof c.audio==='string'?(/^https:/.test(c.audio)?c.audio:'../'+c.audio):null,drive:c.drive||null,yt:c.youtube||null}}}
  for(const s of SCHED_BASE)NB[s.id]=s;
  BASE=NB;SYNC=S;loaded=true;paintSync();route();renderAll()}
-function paintSync(){const el=$('#drvsync');if(!el)return;el.textContent=SYNC&&SYNC.lastSync?`Drive folder last checked ${ago(Date.parse(SYNC.lastSync))}${SYNC.added&&SYNC.added.length?' · '+SYNC.added.length+' added that time':''} · checks every 3 hours`:''}
+function paintSync(){const el=$('#drvsync');if(!el)return;el.textContent=SYNC&&SYNC.lastSync?`Last new tracks from Drive ${ago(Date.parse(SYNC.lastSync))}${SYNC.added&&SYNC.added.length?' · '+SYNC.added.length+' added that time':''} · checks every 6 hours`:''}
 loadTracks().catch(()=>toast('The track list did not load. Reload the page.'));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded&&Date.now()-lastLoad>120000)loadTracks().catch(()=>{})});
 setInterval(()=>{if(document.visibilityState==='visible'&&loaded)loadTracks().catch(()=>{})},10*6e4);
