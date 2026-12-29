@@ -19,14 +19,13 @@ const PROFILES = {
   tidal: 'https://tidal.com/artist/88471852', deezer: 'https://www.deezer.com/artist/425588631',
   instagram: 'https://www.instagram.com/peacepipe04'
 };
-// Key in streamingLinks, name, logo in assets/icons/platforms (services without a logo get a music note).
+// Key in streamingLinks, name, logo in assets/icons/platforms; most popular first. A song page shows
+// the first eight it has links for, and leaves out the smaller services in catalog.json.
 const SERVICES = [
   ['spotify', 'Spotify', 'spotify'], ['appleMusic', 'Apple Music', 'applemusic'], ['youtubeMusic', 'YouTube Music', 'youtubemusic'],
   ['youtube', 'YouTube', 'youtube'], ['amazonMusic', 'Amazon Music', 'amazonmusic'], ['soundcloud', 'SoundCloud', 'soundcloud'],
-  ['tidal', 'TIDAL', 'tidal'], ['deezer', 'Deezer', 'deezer'], ['bandcamp', 'Bandcamp', 'bandcamp'], ['qobuz', 'Qobuz', null],
-  ['pandora', 'Pandora', 'pandora'], ['iheart', 'iHeart', 'iheartradio'], ['anghami', 'Anghami', null], ['boomplay', 'Boomplay', null], ['kkbox', 'KKBOX', null]
+  ['pandora', 'Pandora', 'pandora'], ['tidal', 'TIDAL', 'tidal'], ['deezer', 'Deezer', 'deezer']
 ];
-const NOTE = 'M9 3l12-2v15.5a3.5 3.5 0 1 1-2-3.2V6.2L11 7.5v11a3.5 3.5 0 1 1-2-3.2z';
 
 const esc = value => String(value).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const slug = title => title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -34,7 +33,7 @@ const version = async file => '../' + file + '?v=' + crypto.createHash('sha256')
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const icons = {};
 for (const [key, , file] of [...SERVICES, ['instagram', '', 'instagram']])
-  icons[key] = svg(file ? (await read(`assets/icons/platforms/${file}.svg`)).match(/<path d="([^"]+)"/)[1] : NOTE);
+  icons[key] = svg((await read(`assets/icons/platforms/${file}.svg`)).match(/<path d="([^"]+)"/)[1]);
 
 const artworkText = await read('artwork.js');
 const artwork = JSON.parse(artworkText.slice(artworkText.indexOf('{')).trim().replace(/;$/, ''));
@@ -78,6 +77,10 @@ async function palette(name, image) {
   return colors[name];
 }
 
+// The website button gets the first brand color that isn't close to either page color.
+const hue = hex => { const [r, g, b] = channels(hex), max = Math.max(r, g, b), d = max - Math.min(r, g, b) || 1; return 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4); };
+const popColor = (...page) => ['#ffc42e', '#ff8ac9', '#27d47b', '#f94a40'].find(color => page.every(other => { const d = Math.abs(hue(color) - hue(other)); return Math.min(d, 360 - d) > 40; })) || '#101010';
+
 const BASE = `@font-face{font-family:'League Gothic';src:url('../assets/fonts/LeagueGothic-Regular.woff2') format('woff2');font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#6322f2;color:#f7f7f2;font:500 16px/1.4 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -105,7 +108,7 @@ const logo = '<a class="logo" href="../" aria-label="Chicken Balls Records websi
 const SONG_CSS = `body[data-page=song] *{border-radius:0!important}
 body{background:var(--back);color:var(--ink)}
 .logo{margin:auto;height:24px;background:currentColor;-webkit-mask:url('../assets/chicken-balls-logo.svg') center/contain no-repeat;mask:url('../assets/chicken-balls-logo.svg') center/contain no-repeat}
-.btn,.btn.y,#enlarge{background:var(--accent);color:var(--on-accent)}
+.btn,#enlarge{background:var(--accent);color:var(--on-accent)}.btn.y{background:var(--pop);color:var(--on-pop)}
 #listening-room.is-floating{--green:var(--player);border-color:var(--player)!important}
 #listening-room.is-floating .transport-play{background:var(--player)!important;color:var(--on-player)!important;border-color:var(--player)!important}
 body[data-page=song] #listening-room#listening-room.has-archive-audio :is(.player-screen,.player-artwork-open){display:none!important}
@@ -170,10 +173,11 @@ const cards = [];
 for (const track of releases) {
   const name = slug(track.title), image = await cover(track, name), {title, artist} = track, {background, accent} = await palette(name, image);
   const player = contrast(accent, '#101010') > contrast(background, '#101010') ? accent : background;
-  const vars = `:root{--back:${background};--ink:${ink(background)};--accent:${accent};--on-accent:${ink(accent)};--player:${player};--on-player:${ink(player)}}\n`;
+  const pop = popColor(background, accent);
+  const vars = `:root{--pop:${pop};--on-pop:${ink(pop)};--back:${background};--ink:${ink(background)};--accent:${accent};--on-accent:${ink(accent)};--player:${player};--on-player:${ink(player)}}\n`;
   const links = {...track.streamingLinks};
   if (track.youtube && !links.youtube) links.youtube = 'https://www.youtube.com/watch?v=' + track.youtube;
-  const list = SERVICES.filter(([key]) => /^https:\/\//.test(links[key] || ''));
+  const list = SERVICES.filter(([key]) => /^https:\/\//.test(links[key] || '')).slice(0, 8);
   const names = list.slice(0, 3).map(([, label]) => label).join(', ');
   const text = `Listen to ${title} by ${artist} here or on ${names} and more.`;
   const deck = track.audio ? `
