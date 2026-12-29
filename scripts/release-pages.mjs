@@ -193,11 +193,14 @@ const scripts = PLAYER.map(name => {
 }).join('') + `<script src="${(await version('release-page.js')).slice(3)}"></script>`;
 // The player reads its queue from the catalog page's list and search box; here they stay hidden.
 const queue = '<div hidden><div class="archive-heading"></div><input id="search"><div class="list-header"></div><div id="tracks"></div><p id="results-status"></p><span id="total-count"></span><span id="year"></span></div>';
+const latestId = JSON.parse(await read('latest-release.json')).id;
 const cards = [];
+let panel = '';
 for (const track of releases) {
   const name = slug(track.title), image = await cover(track, name), {title, artist} = track, {background, accent} = await palette(name, image);
   const player = contrast(accent, '#101010') > contrast(background, '#101010') ? accent : background;
   const pop = popColor(background, accent);
+  if (track.id === latestId) panel = ` style="--panel:${background};--panel-ink:${ink(background)};--panel-accent:${accent};--panel-on-accent:${ink(accent)}"`;
   const vars = `:root{--pop:${pop};--on-pop:${ink(pop)};--back:${background};--ink:${ink(background)};--accent:${accent};--on-accent:${ink(accent)};--player:${player};--on-player:${ink(player)}}\n`;
   const links = {...track.streamingLinks};
   if (track.youtube && !links.youtube) links.youtube = 'https://www.youtube.com/watch?v=' + track.youtube;
@@ -220,6 +223,12 @@ ${list.map(([key, label]) => `<li><a href="${esc(links[key])}">${icons[key]}${la
 `);
   cards.push(`<li><a href="../${name}/"><img src="../${esc(image)}" width="96" height="96" alt=""><div><h2>${esc(title)}</h2><p>${esc(artist)}</p></div><span class="go">${svg('M6 3v18l15-9z')}</span></a></li>`);
 }
+
+// The website's "Our latest release" panel gets the same colors as the release's own page. Without
+// a page of its own, a release gets the default colors in editorial-updates.css.
+const homeNow = await read('index.html');
+const homeNext = homeNow.replace(/(<div id="latest-release" class="latest-release")(?: style="[^"]*")?/, (_, start) => start + panel);
+if (homeNext !== homeNow) await fs.writeFile(at('index.html'), homeNext);
 
 await write('links', head({title: 'Chicken Balls Records: links', description: 'Listen to every Chicken Balls Records release.', url: SITE + 'links/', image: 'links/covers/share.jpg', type: 'website', css: LINKS_CSS}) + `
 <body><main>${logo}
