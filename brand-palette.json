@@ -21,16 +21,15 @@
   },
   "shapes": {
     "allowed": [
-      "sharp squares and rectangles",
-      "rectangles with identical rounded corners",
-      "pills"
+      "sharp squares and rectangles"
     ],
     "avoid": [
-      "leaf shapes",
-      "alternating corner radii"
+      "rounded corners",
+      "pills and circles",
+      "leaf shapes"
     ],
-    "cardRadiusPx": 28,
-    "releaseButtonRadiusPx": 10
+    "cardRadiusPx": 0,
+    "releaseButtonRadiusPx": 0
   },
   "icons": {
     "platforms": "recognizable service marks",
