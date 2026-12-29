@@ -149,7 +149,7 @@ export async function run(root, token) {
   const readJson = async name => JSON.parse(await fs.readFile(file(name), 'utf8'));
   const settings = await readJson('scripts/audio-store-settings.json');
   if (!token || !settings.accountId) {
-    console.log('CLOUDFLARE_R2_TOKEN or accountId is not set; Drive tracks keep the Google Drive player.');
+    console.log(`::warning::${token ? 'accountId' : 'The CLOUDFLARE_R2_TOKEN secret'} is not set; Drive tracks keep the Google Drive player.`);
     return null;
   }
   const catalog = await readJson('catalog.json'), tracks = await readJson('board/tracks.json');
@@ -230,4 +230,7 @@ export async function run(root, token) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href)
-  await run(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), process.env.CLOUDFLARE_R2_TOKEN);
+  await run(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), process.env.CLOUDFLARE_R2_TOKEN?.trim()).catch(error => {
+    console.log(`::error::Drive tracks were not copied: ${error.message}`);
+    process.exit(1);
+  });
