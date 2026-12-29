@@ -13,10 +13,14 @@
   site.textContent=started?'Continue on our website':'Visit our website';
   site.href=started?'./?play='+encodeURIComponent(currentTrack.id)+(time?'&t='+time:''):'./';
  }
+ // Wide screens have room for the player below the page, so it opens with the music. On phones it
+ // would cover the page, so there it opens only with the enlarge button.
+ const openPlayer=()=>{if(matchMedia('(min-width:800px)').matches)setPlayerMinimized(false);};
  play.addEventListener('click',()=>{
   message.textContent='';
-  if(currentTrack.id!==id){playTrack(id);return;}
+  if(currentTrack.id!==id){playTrack(id);openPlayer();return;}
   const sound=audio();if(!sound.paused){sound.pause();return;}
+  openPlayer();
   sound.play().catch(error=>{if(error.name!=='AbortError')message.textContent='The song could not start. Try again, or pick a service.';});
  });
  enlarge.addEventListener('click',()=>{setPlayerMinimized(false);minimizeButton.focus({preventScroll:true});});
