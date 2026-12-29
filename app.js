@@ -61,7 +61,7 @@ window.mountCatalog=mountCatalog;mountCatalog();
 function releasePageLink(track){
  if(track.label!=='Chicken Balls Records'||track.releaseStatus!=='official'||!(track.releaseDate<=new Date().toISOString().slice(0,10)))return '';
  const page=track.title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- return `<a class="release-page-link" href="${page}/" aria-label="${escapeHTML(track.title)} release page" title="Open the release page"><span>RELEASE PAGE</span>${window.platformIcon('arrow')}</a>`;
+ return `<a class="release-page-link" href="${page}/" target="_blank" rel="noopener" aria-label="${escapeHTML(track.title)} release page, opens in a new tab" title="Open the release page in a new tab"><span>RELEASE PAGE</span>${window.platformIcon('arrow')}</a>`;
 }
 function trackPlatformLinks(track){
  return window.trackServices(track).map(({key,label,url})=>`<a class="catalog-platform" href="${escapeHTML(url)}" target="_blank" rel="noopener" aria-label="${escapeHTML(track.title)} on ${label}" title="${label}">${window.platformIcon(key)}<span class="sr-only">${label}</span></a>`).join('');

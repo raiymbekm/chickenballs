@@ -61,9 +61,12 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .track .release-page-link{margin:-5px 0}
 .release-page-link svg,.release-play svg{width:14px;height:14px;fill:currentColor;flex:none}
 .release-page-link:is(:hover,:focus-visible){background:var(--green);color:var(--black)}
-.latest-copy .track-title{flex-wrap:wrap;gap:12px 20px;margin:0}
-.latest-copy .release-page-link{height:36px;padding:0 14px;font-size:12px}
-.latest-copy .release-page-link:is(:hover,:focus-visible){background:var(--black);color:var(--white)}
+/* In the featured release it is a plain text link after the play button. */
+.latest-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:4px}
+@media(max-width:700px){.latest-actions{column-gap:12px}}
+#latest-release .latest-actions .release-play{margin:0!important;align-self:center!important}
+.latest-copy .release-page-link{height:36px;padding:0;line-height:1.2;background:none;color:inherit;font-size:12px}
+.latest-copy .release-page-link:is(:hover,:focus-visible){background:none;color:var(--purple)}
 .latest-copy .release-play{display:inline-flex;align-items:center;gap:8px}
 .art-play>span svg{width:18px;height:18px;fill:currentColor}
 .artwork-grid .track-links{gap:6px}
