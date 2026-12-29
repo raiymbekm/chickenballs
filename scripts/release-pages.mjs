@@ -49,8 +49,8 @@ async function cover(track, name) {
   } catch { return original; }
 }
 
-// Page colors from the cover: its strongest color, and the strongest one that clearly differs
-// from it. They are kept in colors.json, where they can also be changed by hand.
+// Page colors from the cover: its strongest color goes on the buttons, and the strongest one that
+// clearly differs from it becomes the background. They are kept in colors.json, where they can also be changed by hand.
 const COLORS = 'assets/artwork/covers/colors.json';
 const colors = JSON.parse(await read(COLORS));
 const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -71,9 +71,9 @@ async function palette(name, image) {
   }
   const middle = list => '#' + [0, 1, 2].map(c => list.map(p => p[c]).sort((a, b) => a - b)[list.length >> 1].toString(16).padStart(2, '0')).join('');
   const order = hues.map((list, hue) => ({list, hue})).filter(h => h.list.length > 60).sort((a, b) => b.list.length - a.list.length);
-  const background = order[0] ? middle(order[0].list) : '#6322f2';
-  const other = order.find(h => { const d = Math.abs(h.hue - order[0].hue); return Math.min(d, 12 - d) > 1 && contrast(middle(h.list), background) > 1.8; });
-  colors[name] = {background, accent: other ? middle(other.list) : ink(background)};
+  const main = order[0] ? middle(order[0].list) : '#6322f2';
+  const other = order.find(h => { const d = Math.abs(h.hue - order[0].hue); return Math.min(d, 12 - d) > 1 && contrast(middle(h.list), main) > 1.8; });
+  colors[name] = other ? {background: middle(other.list), accent: main} : {background: main, accent: ink(main)};
   await fs.writeFile(at(COLORS), '{\n' + Object.entries(colors).map(([key, value]) => `  ${JSON.stringify(key)}: {"background": "${value.background}", "accent": "${value.accent}"}`).join(',\n') + '\n}\n');
   return colors[name];
 }
@@ -110,7 +110,7 @@ body{background:var(--back);color:var(--ink)}
 #listening-room.is-floating .transport-play{background:var(--player)!important;color:var(--on-player)!important;border-color:var(--player)!important}
 body[data-page=song] #listening-room#listening-room.has-archive-audio :is(.player-screen,.player-artwork-open){display:none!important}
 main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
-.song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px}
+.song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px;border:3px solid var(--ink)}
 h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{text-align:center;margin:8px 0 20px}
 .services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#101010;color:#f7f7f2}}
 .listen{display:flex;gap:10px}.listen .btn{flex:1}
