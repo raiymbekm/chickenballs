@@ -66,6 +66,7 @@ const catalog = [
       "tidal": "https://tidal.com/track/588554456",
       "appleMusic": "https://music.apple.com/us/album/puppet-master/6851782897?i=6851782899&uo=4",
       "soundcloud": "https://soundcloud.com/peacepipe04/puppet-master",
+      "pandora": "https://www.pandora.com/artist/peacepipe04/puppet-master/ALn4wtXr2nZX7j6",
       "qobuz": "https://www.qobuz.com/us-en/album/puppet-master-peacepipe04/s8cghbfdm7i4y",
       "anghami": "https://play.anghami.com/song/1319887553",
       "kkbox": "https://www.kkbox.com/tw/tc/album/XZCci4TiigL065OzPz"
@@ -1428,6 +1429,7 @@ const catalog = [
       "appleMusic": "https://music.apple.com/us/album/uzi-boomstick/6824657598?i=6824657729&uo=4",
       "deezer": "https://www.deezer.com/track/4384710011",
       "soundcloud": "https://soundcloud.com/peacepipe04/uzi-boomstick",
+      "pandora": "https://www.pandora.com/artist/peacepipe04/uzi-boomstick/ALlr9cZVJwZ5X94",
       "qobuz": "https://www.qobuz.com/us-en/album/uzi-boomstick-peacepipe04/t0bg4t2bilgzb",
       "kkbox": "https://www.kkbox.com/tw/tc/album/_Y5zOdK8PSh_XPrIzu"
     },

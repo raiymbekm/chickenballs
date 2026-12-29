@@ -116,6 +116,7 @@ main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-ins
 .song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px;border:3px solid var(--ink)}
 h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{text-align:center;margin:8px 0 20px}
 .services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#101010;color:#f7f7f2}}
+.services li:last-child:nth-child(odd){grid-column:1/-1}
 .listen{display:flex;gap:10px}.listen .btn{flex:1}
 #enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
