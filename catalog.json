@@ -2587,8 +2587,7 @@
     "soundcloudId": 157018699,
     "releaseDate": "2014-07-02",
     "originalFilename": "Epic Cheesy Toast - Cowboy.mp3",
-    "audioNote": "MP3 listening copy from the project’s SoundCloud upload.",
-    "audioSource": "https://soundcloud.com/fetchquest/cowboy-original-mix",
+    "audioSource": "https://drive.google.com/file/d/1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l/view?usp=drivesdk",
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2596,7 +2595,17 @@
       "reason": "Owner confirmed this artist’s catalog is not yet officially distributed.",
       "source": "Project owner"
     },
-    "durationSeconds": 354.403
+    "durationSeconds": 354.403,
+    "audio": "https://pub-9333e0be5d3b44e2a420a4362cfdb9d1.r2.dev/1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l-14177245.mp3",
+    "drive": "https://drive.google.com/file/d/1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l/view?usp=drivesdk",
+    "archiveSources": [
+      {
+        "driveId": "1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l",
+        "filename": "ECT_-_Cowboy.mp3",
+        "folder": "Epic Cheesy Toast",
+        "url": "https://drive.google.com/file/d/1NpzEefGTYK-fgVmH8PnVsB8FYW7GBY2l/view?usp=drivesdk"
+      }
+    ]
   },
   {
     "id": "sc-151646095",
@@ -2608,8 +2617,8 @@
     "soundcloudId": 151646095,
     "releaseDate": "2014-05-28",
     "originalFilename": "Epic Cheesy Toast - Cataclysm (Preview).mp3",
-    "audioNote": "MP3 listening copy from the project’s SoundCloud upload.",
-    "audioSource": "https://soundcloud.com/fetchquest/cataclysm-preview-1",
+    "audioNote": "Cut from the original Cataclysm (3) file to match the SoundCloud preview.",
+    "audioSource": "https://drive.google.com/file/d/1M9hG1_S7q226xWJhm4o17dUvGKpvBYAB/view?usp=drivesdk",
     "releaseStatus": "unofficial",
     "streamingLinks": {},
     "releaseVerification": {
@@ -2617,7 +2626,10 @@
       "reason": "Owner confirmed this artist’s catalog is not yet officially distributed.",
       "source": "Project owner"
     },
-    "durationSeconds": 49.084
+    "durationSeconds": 49.084,
+    "audio": "assets/audio/cataclysm-preview.mp3",
+    "audioBytes": 1965497,
+    "audioSha256": "334bbadc970581e8186a0beb429293207ef46d70893881728f43e079cdfcbac9"
   },
   {
     "id": "sc-148327923",
