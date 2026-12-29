@@ -42,7 +42,7 @@ minimizeButton.addEventListener('click',event=>{event.stopPropagation();setPlaye
 musicPanel.addEventListener('click',event=>{if(minimized&&!event.composedPath().some(node=>node.matches?.('button,a,input')))setPlayerMinimized(false);});
 window.addEventListener('resize',dockMiniPlayer);
 window.addEventListener('pagenavigate',dockMiniPlayer);
-document.fonts.ready.then(dockMiniPlayer);
+document.fonts.ready.then(dockMiniPlayer);document.addEventListener('DOMContentLoaded',dockMiniPlayer);window.addEventListener('load',dockMiniPlayer);
 window.dockMiniPlayer=dockMiniPlayer;
 requestAnimationFrame(dockMiniPlayer);
 

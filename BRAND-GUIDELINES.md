@@ -1,6 +1,6 @@
 # Chicken Balls Records
 
-Updated 20 October 2026.
+Updated 29 December 2026.
 
 ## Color palette
 
@@ -18,13 +18,13 @@ Vivid violet and cool green lead the identity. Golden yellow provides a warm, sa
 
 ## Typography
 
-- ChickenBallsFont.ttf: custom display headings, campaign titles and expressive artwork. Keep its proportions intact.
+- League Gothic (`assets/fonts/LeagueGothic-Regular.woff2`, SIL OFL): display headings, campaign titles and expressive artwork. Always set in all caps. It replaces the custom ChickenBallsFont.ttf.
 - Funnel Sans: body copy, track names, UI controls and the footer wordmark. Use regular 400, medium 500, semibold 600 and bold 700 where appropriate.
-- ChickenBallsFont.ttf: the website hero title, "Chicken Balls Records". It stays near-white in both themes. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
+- League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white in both themes. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
 
 ## Logo
 
-Use the supplied SVG silhouette. Preserve its proportions and leave at least one logo tile of clear space around standalone uses. Purple, green, black and white versions are allowed. Do not skew, crop or redraw the standalone mark.
+The logo is the "cbr" wordmark, version 44 ("Even, medium"): every line is as thick as the gaps between lines. Use the supplied SVG. Square icons such as the favicon use the letter b from the wordmark on its own. Preserve its proportions and leave at least one logo tile of clear space around standalone uses. Purple, green, black and white versions are allowed. Do not skew, crop or redraw the standalone mark.
 
 ## Shape rules
 
