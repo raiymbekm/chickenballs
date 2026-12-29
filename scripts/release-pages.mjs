@@ -58,15 +58,15 @@ svg{width:24px;height:24px;fill:currentColor;display:block;flex:none}
 h1,h2{font-family:'League Gothic',Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.9}
 .logo{display:block;width:92px}.logo img{display:block;width:100%;height:auto}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;padding:0 24px;border-radius:100px;font-weight:600;font-size:17px;background:#27d47b;color:#101010}
-.btn.y{background:#ffc42e}.btn:hover{background:#f7f7f2}
+.btn.y{background:#ffc42e}@media(hover:hover){.btn:hover{background:#f7f7f2}}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
 .services a{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:100px;font-weight:600;font-size:15px;line-height:1.1}`;
-const head = ({title, description, url, image, type, css}) => `<!doctype html>
+const head = ({title, description, url, image, type, css, base = '', styles = ''}) => `<!doctype html>
 ${MARK}
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#6322f2">
+<html lang="en"><head><meta charset="utf-8">${base}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#6322f2">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Chicken Balls Records"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg"><link rel="preload" href="../assets/fonts/LeagueGothic-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="https://use.typekit.net/pym3cdm.css">
+<link rel="icon" href="../favicon.svg"><link rel="preload" href="../assets/fonts/LeagueGothic-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="https://use.typekit.net/pym3cdm.css">${styles}
 <style>
 ${BASE}
 ${css}
@@ -74,39 +74,26 @@ ${css}
 const logo = '<a class="logo" href="../" aria-label="Chicken Balls Records website"><img src="../assets/chicken-balls-logo-green.svg" width="92" height="24" alt=""></a>';
 
 const SONG_CSS = `main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
-.cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px}
+.song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px}
 h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{text-align:center;margin:8px 0 20px}
-.services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}.services a:hover{background:#27d47b}
-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#f7f7f2;color:#f7f7f2;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column}
-#visualizer{flex:1;min-height:0;width:100%;display:block;touch-action:none}
-#close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#101010}
-.deck{flex:none;background:#101010;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}.deck>div{max-width:560px;margin:auto}
-.deck h2{font-size:44px}.deck p{margin:4px 0 0}
-.time{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
-#seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 -6px;padding:0;background:none;cursor:pointer;touch-action:none;--progress:0%}
-#seek::-webkit-slider-runnable-track{height:8px;background:linear-gradient(to right,#27d47b var(--progress),#4c5058 var(--progress))}
-#seek::-moz-range-track{height:8px;background:#4c5058}#seek::-moz-range-progress{height:8px;background:#27d47b}
-#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-10px;border:0;border-radius:0;background:#27d47b}
-#seek::-moz-range-thumb{width:16px;height:28px;border:0;border-radius:0;background:#27d47b}
-.controls{display:flex;align-items:center;justify-content:center;gap:28px;margin:8px auto 20px}
-.controls button{width:52px;height:52px;border-radius:50%;background:none;font-weight:600;display:grid;place-items:center}
-.controls #toggle{width:68px;height:68px;background:#27d47b;color:#101010}.controls #toggle svg{width:28px;height:28px}
-.controls button:hover{color:#27d47b}.controls #toggle:hover{background:#f7f7f2;color:#101010}
-#message:empty{display:none}
-@media(min-width:800px){main{max-width:1040px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:64px;align-items:center}.logo{grid-column:1/-1}.cover{width:100%}h1{font-size:104px;text-align:left}.artist{text-align:left;font-size:20px}}
-@media(max-height:560px){.deck{padding-top:10px}.deck h2,.deck p{display:none}.controls{margin:0 auto 8px}}`;
+.services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#27d47b}}
+.listen{display:flex;gap:10px}.listen .btn{flex:1}
+#enlarge{flex:none;width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffc42e;color:#101010}@media(hover:hover){#enlarge:hover{background:#f7f7f2}}
+#message{margin:10px 0 0;text-align:center}#message:empty{display:none}
+#listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
+@media(min-width:800px){main{max-width:1040px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:64px;align-items:center}.logo{grid-column:1/-1}.song-cover{width:100%}h1{font-size:104px;text-align:left}.artist{text-align:left;font-size:20px}}`;
 
 const LINKS_CSS = `main{max-width:480px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
 h1{font-size:min(13.1vw,65px);margin:22px 0 20px;white-space:nowrap}
 h2{font-size:34px}.follow{margin:32px 0 12px}
 .songs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .songs a{display:grid;grid-template-columns:96px minmax(0,1fr) 48px;gap:14px;align-items:center;padding:14px;border-radius:28px;background:#f7f7f2;color:#101010}
-.songs a:hover{background:#ffc42e}.songs img{display:block;width:96px;height:96px;object-fit:cover}.songs p{margin:6px 0 0}
+@media(hover:hover){.songs a:hover{background:#ffc42e}}.songs img{display:block;width:96px;height:96px;object-fit:cover}.songs p{margin:6px 0 0}
 .go{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#27d47b}.go svg{width:20px;height:20px}
-main>.btn{margin-top:12px}.services a{border:1px solid}.services a:hover{background:#f7f7f2;color:#101010}`;
+main>.btn{margin-top:12px}.services a{border:1px solid}@media(hover:hover){.services a:hover{background:#f7f7f2;color:#101010}}`;
 
 async function write(folder, html) {
+  if (html.includes('<base ')) html = html.replace(/(href|src)="\.\.\/(?=[^"])/g, '$1="').replace(/(<base href=)""?/, '$1"').replace(/(?<!<base )href="\.\.\/"/g, 'href="./"').replaceAll("url('../", "url('");
   const file = `${folder}/index.html`;
   const current = await read(file).catch(() => null);
   if (current === html) return;
@@ -120,7 +107,19 @@ const today = new Date().toISOString().slice(0, 10);
 const catalog = JSON.parse(await read('catalog.json'));
 const releases = catalog.filter(t => t.label === 'Chicken Balls Records' && t.releaseStatus === 'official' && t.releaseDate <= today)
   .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
-const script = await version('release-page.js'), slime = await version('slime-visualizer.js');
+// The song pages carry the website's own player: its markup, styles and scripts come straight
+// from index.html, so a change to the player there reaches these pages too.
+const home = await read('index.html');
+const room = home.match(/<section class="listening-room"[\s\S]*?<\/section>/)[0];
+const styles = [...home.matchAll(/<link rel="stylesheet" href="(?!https:)[^"]+">/g)].map(m => m[0]).join('');
+const PLAYER = ['catalog', 'artwork', 'catalog-tools', 'platform-icons', 'release-groups', 'app', 'player', 'floating-player', 'latest-release', 'release-player', 'player-scrubber', 'streaming-links', 'artwork-viewer'];
+const scripts = PLAYER.map(name => {
+  const tag = home.match(new RegExp(`<script src="${name}\\.js[^>]*></script>`));
+  if (!tag) throw Error(`index.html no longer loads ${name}.js`);
+  return tag[0];
+}).join('') + `<script src="${(await version('release-page.js')).slice(3)}"></script>`;
+// The player reads its queue from the catalog page's list and search box; here they stay hidden.
+const queue = '<div hidden><div class="archive-heading"></div><input id="search"><div class="list-header"></div><div id="tracks"></div><p id="results-status"></p><span id="total-count"></span><span id="year"></span></div>';
 const cards = [];
 for (const track of releases) {
   const name = slug(track.title), image = await cover(track, name), {title, artist} = track;
@@ -130,22 +129,17 @@ for (const track of releases) {
   const names = list.slice(0, 3).map(([, label]) => label).join(', ');
   const text = `Listen to ${title} by ${artist} here or on ${names} and more.`;
   const player = track.audio ? `
-<dialog id="player" aria-label="${esc(title)} player"><canvas id="visualizer" aria-hidden="true"></canvas>
-<button type="button" id="close" aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.600 3.500 12 9.900l6.400-6.400 2.100 2.100-6.400 6.400 6.400 6.400-2.100 2.100-6.400-6.400-6.400 6.400-2.100-2.100L9.900 12 3.500 5.600z"/></svg></button>
-<div class="deck"><div><h2>${esc(title)}</h2><p>${esc(artist)}</p><p id="message" role="status"></p>
-<input id="seek" type="range" min="0" max="${track.durationSeconds || 1}" step="0.1" value="0" aria-label="Position in the song"><div class="time"><span id="elapsed">0:00</span><span id="duration">${esc(track.duration || '')}</span></div>
-<div class="controls"><button type="button" id="back" aria-label="Back 10 seconds">-10</button><button type="button" id="toggle" aria-label="Play">${svg('M6 3v18l15-9z')}</button><button type="button" id="forward" aria-label="Forward 10 seconds">+10</button></div>
-<a class="btn y" id="continue" href="../?play=${encodeURIComponent(track.id)}">Continue on our website</a></div></div></dialog>
-<script type="module" src="${script}"></script>` : '';
-  await write(name, head({title: `${title} by ${artist} | Chicken Balls Records`, description: text, url: `${SITE}${name}/`, image, type: 'music.song', css: SONG_CSS}) + `
-<body data-id="${esc(track.id)}" data-title="${esc(title)}" data-artist="${esc(artist)}" data-src="../${esc(track.audio || '')}" data-cover="../${esc(image)}" data-slime="${slime.replace('../', './')}">
+${room}${queue}
+<script>window.initialTrack=${JSON.stringify(track.id).replace(/</g, '\\u003c')}</script>${scripts}` : '';
+  await write(name, head({title: `${title} by ${artist} | Chicken Balls Records`, description: text, url: `${SITE}${name}/`, image, type: 'music.song', css: SONG_CSS, base: '<base href="../">', styles: track.audio ? styles : ''}) + `
+<body data-page="song">
 <main>${logo}
-<img class="cover" src="../${esc(image)}" width="640" height="640" alt="${esc(title)} cover art">
+<img class="song-cover" src="../${esc(image)}" width="640" height="640" alt="${esc(title)} cover art">
 <div><h1>${esc(title)}</h1><p class="artist">${esc(artist)}</p>
-${track.audio ? `<button type="button" class="btn" id="play">${svg('M6 3v18l15-9z')}<span>Play here</span></button>` : ''}
+${track.audio ? `<div class="listen"><button type="button" class="btn" id="play">${svg('M6 3v18l15-9z')}<span>Play here</span></button><button type="button" id="enlarge" aria-label="Enlarge player" title="Enlarge player">${svg('M4 4h7v3H7v4H4zm9 0h7v7h-3V7h-4zM4 13h3v4h4v3H4zm13 0h3v7h-7v-3h4z')}</button></div><p id="message" role="status"></p>` : ''}
 <ul class="services" aria-label="Listen on">
 ${list.map(([key, label]) => `<li><a href="${esc(links[key])}">${icons[key]}${label}</a></li>`).join('\n')}
-</ul><a class="btn y" href="../">Visit our website</a></div></main>${player}
+</ul><a class="btn y" id="continue" href="../">Visit our website</a></div></main>${player}
 </body></html>
 `);
   cards.push(`<li><a href="../${name}/"><img src="../${esc(image)}" width="96" height="96" alt=""><div><h2>${esc(title)}</h2><p>${esc(artist)}</p></div><span class="go">${svg('M6 3v18l15-9z')}</span></a></li>`);
