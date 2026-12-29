@@ -33,16 +33,16 @@ function createListener(){
  return s;
 }
 
-// `cellSize` fills a whole canvas instead of the header panel: pass the pixel size, and the
-// slime grows with the canvas so it keeps the same proportions.
-export function createSlime(ctx,{cellSize=0}={}){
+// `strip` is the small version in the phone player: pixels of the same size as in the header,
+// just fewer rows, filling a wide strip in which the slime lies down.
+export function createSlime(ctx,{strip=false}={}){
  const music=createListener(),nodes=[],lumps=[],spray=[],pointer={on:false,x:0,y:0,time:-9};
- let COLS=PANEL,k=1,width=0,height=0,ratio=1,cell=1,ch=1,cols=0,rows=0,offset=0,x0=0,grid=[],trail=[],tint=[],stamps=0;
+ let COLS=PANEL,width=0,height=0,ratio=1,cell=1,ch=1,cols=0,rows=0,offset=0,x0=0,grid=[],trail=[],tint=[],stamps=0;
  let t=3,flow=0,center=0,px=5,py=16,vx=0,vy=0,kicks=0,drops=0,shed=1;
  const set=(x,y,color)=>{if(x>=0&&x<cols&&y>=0&&y<rows)grid[y*cols+x]=color;};
 
  function fit(w,h,panel,dpr){
-  width=w;height=h;ratio=dpr;if(cellSize){COLS=Math.max(PANEL,Math.round(w/cellSize));panel=w;}cell=panel/COLS;cols=Math.ceil(w/cell);rows=Math.max(1,Math.round(h/cell));ch=h/rows;offset=w-cols*cell;x0=cols-COLS;if(cellSize)k=Math.min(COLS,rows*.75)/PANEL*.8;
+  width=w;height=h;ratio=dpr;if(strip){COLS=Math.round(w/(panel/PANEL));panel=w;}cell=panel/COLS;cols=Math.ceil(w/cell);rows=Math.max(1,Math.round(h/cell));ch=h/rows;offset=w-cols*cell;x0=cols-COLS;
   if(grid.length!==cols*rows){grid=Array(cols*rows).fill(null);trail=new Float32Array(cols*rows);tint=new Uint8Array(cols*rows);}
  }
 
@@ -63,35 +63,37 @@ export function createSlime(ctx,{cellSize=0}={}){
   t+=dt*(1+music.mids*.7);flow+=dt*(.5+music.mids*.9+music.bass*.8+music.drop*3);
   center+=((playing?1:0)-center)*(1-Math.exp(-dt*2.2));
   const roam=1-center*.85;
-  let goalX=COLS/2+(4.6*Math.sin(t*.47)+1.6*Math.sin(t*1.07+1))*roam*COLS/PANEL,goalY=rows*(.5+(.3*Math.sin(t*.31+.6)+.1*Math.sin(t*.83))*roam);
+  let goalX=COLS/2+(4.6*Math.sin(t*.47)+1.6*Math.sin(t*1.07+1))*roam*(strip?COLS*.06:1),goalY=rows*(.5+(.3*Math.sin(t*.31+.6)+.1*Math.sin(t*.83))*roam);
   if(pointer.on){goalX+=(clamp(pointer.x-x0,-1,COLS+1)-goalX)*.6;goalY+=(pointer.y-goalY)*.6;}
-  if(music.kicks!==kicks){kicks=music.kicks;lumps.push(-1.3);const a=hash(kicks,3)*6.28;vx+=Math.cos(a)*12*k;vy+=Math.sin(a)*20*(k>1?k*.6:1);}
+  if(music.kicks!==kicks){kicks=music.kicks;lumps.push(-1.3);const a=hash(kicks,3)*6.28;vx+=Math.cos(a)*12;vy+=Math.sin(a)*(strip?5:20);}
   const burst=music.drops!==drops;drops=music.drops;
   const pull=9+center*5;vx+=((goalX-px)*pull-vx*4.6)*dt;vy+=((goalY-py)*pull-vy*4.6)*dt;px+=vx*dt;py+=vy*dt;
   for(let i=lumps.length;i--;){lumps[i]+=dt*5.2;if(lumps[i]>1.4)lumps.splice(i,1);}
 
   // The body: a bending spine, thick in the middle, with lumps travelling along it.
-  const length=rows*(.8+.13*Math.sin(t*.61)+.05*Math.sin(t*1.7))*(1+music.bass*.12),bend=1.5*Math.sin(t*.39+.9)+.3*Math.sin(t*1.1),turn=(.75*Math.sin(t*.33)+.35*Math.sin(t*.71+2))*(1-center*.45);
-  const fat=k*(5.1+.9*Math.sin(t*.77)+.35*Math.sin(t*2.1))*(1+music.bass*.42)*(1-center*.12);
+  const length=(strip?rows*3.2:rows)*(.8+.13*Math.sin(t*.61)+.05*Math.sin(t*1.7))*(1+music.bass*.12),bend=1.5*Math.sin(t*.39+.9)+.3*Math.sin(t*1.1),turn=(.75*Math.sin(t*.33)+.35*Math.sin(t*.71+2))*(1-center*.45)*(strip?.35:1);
+  const fat=(strip?rows/12:1)*(5.1+.9*Math.sin(t*.77)+.35*Math.sin(t*2.1))*(1+music.bass*.42)*(1-center*.12);
   let x=0,y=0,sumX=0,sumY=0;nodes.length=0;
   for(let i=0;i<=NODES;i++){
-   const s=i/NODES*2-1,a=Math.PI/2+turn+bend*s+.32*Math.sin(s*2.3-t*1.3);x+=Math.cos(a)*length/NODES;y+=Math.sin(a)*length/NODES;sumX+=x;sumY+=y;
+   const s=i/NODES*2-1,a=(strip?0:Math.PI/2)+turn+bend*(strip?.5:1)*s+.32*Math.sin(s*2.3-t*1.3);x+=Math.cos(a)*length/NODES;y+=Math.sin(a)*length/NODES;sumX+=x;sumY+=y;
    let lump=0;for(const l of lumps)lump+=.5*Math.exp(-(((s-l)/.24)**2));
-   nodes.push({x,y,s,a,r:fat*Math.sqrt(1-s*s*.985)*(1+.2*Math.sin(s*5-t*1.9)+lump)});
+   nodes.push({x,y,s,a,r:fat*Math.pow(1-s**4*.97,.5)*(.92+.24*Math.sin(s*4.2-t*1.1)+.1*Math.sin(s*9+t*1.7)+lump)});
   }
   const ox=px-sumX/(NODES+1),oy=py-sumY/(NODES+1),any=()=>nodes[Math.floor(Math.random()*nodes.length)];
-  const spit=(n,power)=>{const a=n.a+(Math.random()<.5?-1:1)*Math.PI/2+(Math.random()-.5),r=n.r+.3;spray.push({x:x0+ox+n.x+Math.cos(a)*r,y:oy+n.y+Math.sin(a)*r,vx:Math.cos(a)*power*k,vy:Math.sin(a)*power*k,life:.5+Math.random()*.7,c:Math.floor(Math.random()*9),burst:false});};
+  const spit=(n,power)=>{const a=n.a+(Math.random()<.5?-1:1)*Math.PI/2+(Math.random()-.5),r=n.r+.3;spray.push({x:x0+ox+n.x+Math.cos(a)*r,y:oy+n.y+Math.sin(a)*r,vx:Math.cos(a)*power,vy:Math.sin(a)*power,life:.5+Math.random()*.7,c:Math.floor(Math.random()*9),burst:false});};
   if(music.hat>.75)for(let i=0;i<3;i++)spit(any(),9+Math.random()*10);
   shed-=dt;if(shed<0){shed=.8+Math.random()*1.4;spit(any(),4);}
-  if(burst)for(let i=0;i<150;i++){const a=Math.PI*(.6+Math.random()*.8);spray.push({x:x0+(cellSize?COLS:Math.random()*4),y:Math.random()*rows,vx:Math.cos(a)*(14+Math.random()*115),vy:Math.sin(a)*30,life:.8+Math.random()*1.2,c:Math.floor(Math.random()*9),burst:true});}
+  if(burst)for(let i=0;i<150;i++){const a=Math.PI*(.6+Math.random()*.8);spray.push({x:x0+(strip?COLS:Math.random()*4),y:Math.random()*rows,vx:Math.cos(a)*(14+Math.random()*115),vy:Math.sin(a)*30,life:.8+Math.random()*1.2,c:Math.floor(Math.random()*9),burst:true});}
 
-  const flood=music.drop>0?Math.pow(music.drop,1.4)*rows*.75*clamp((1-music.drop)*9+.15):0,spikes=(music.treble*1.1+music.hat*1.3)*Math.sqrt(k);
+  const flood=music.drop>0?Math.pow(music.drop,1.4)*rows*.75*clamp((1-music.drop)*9+.15):0,grain=.55,spikes=(music.treble*1.1+music.hat*1.3)*(strip?.6:1);
   for(let gy=0;gy<rows;gy++)for(let gx=0;gx<COLS;gx++){
-   let best=99,q=0,at=0;for(const n of nodes){const d=Math.hypot(gx+.5-ox-n.x,gy+.5-oy-n.y);if(d-n.r<best){best=d-n.r;q=d/n.r;at=n.s;}}
-   const bristle=spikes>.15*Math.sqrt(k)&&hash(gx+Math.floor(t*11)*7,gy)>.55?spikes:0;
+   let best=99,q=0;for(const n of nodes){const d=Math.hypot(gx+.5-ox-n.x,gy+.5-oy-n.y);if(d-n.r<best){best=d-n.r;q=d/n.r;}}
+   const bristle=spikes>.15&&hash(gx+Math.floor(t*11)*7,gy)>.55?spikes:0;
    if(best-bristle-flood>=0){set(x0+gx,gy,WHITE);continue;}
-   const band=mod(Math.floor(q*2.1+at*1.5+.4*Math.sin(gy*.45/k+t)-flow),3);
-   set(x0+gx,gy,(music.heat*1.35>q*.75+hash(gx,gy)*.25?HOT:COLD)[band]);
+   // Marbled diagonal waves that drift through the body. Never rings around a centre: nested
+   // ovals on a tall body looked anatomical.
+   const u=gx-ox,v=gy-oy,band=mod(Math.floor((u*.62+v*.3)*grain+.75*Math.sin(v*.42*grain+t*.8)+.55*Math.sin(u*.5*grain-v*.23*grain-t*.55)-flow*.8),3);
+   set(x0+gx,gy,(music.heat*1.35>.25+.3*Math.sin(u*.45+t)*Math.sin(v*.3-t*.7)+q*.2+hash(gx,gy)*.25?HOT:COLD)[band]);
   }
   for(let i=spray.length;i--;){
    const d=spray[i],slow=Math.exp(-dt*2.6);d.life-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=slow;d.vy*=slow;

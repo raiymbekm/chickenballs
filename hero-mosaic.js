@@ -19,7 +19,7 @@
   function choose(name){if(phone.matches||!['A','B'].includes(name)||(name==='A'&&!drawA))return;chosen=name;selected=name;hero.dataset.visualizer=name;pointerTrail.length=0;bands.fill(0);beat=0;previousBass=0;previousHigh=0;bassFloor=0;trebleHit=0;buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===name)));try{localStorage.setItem('chicken-balls-visualizer-v2',name);}catch{}fit();}
   buttons.forEach(button=>button.addEventListener('click',()=>choose(button.textContent)));
   import('./visualizer-b.js?v=966828072775').then(module=>{if(destroyed)return;drawA=module.drawLiquidGrid;buttons[0].disabled=false;buttons[0].title='Two liquid blooms';fit();}).catch(()=>{buttons[0].title='Liquid visualizer unavailable';choose('B');});
-  import('./slime-visualizer.js?v=b6b8c4f1c571').then(module=>{if(destroyed)return;slime=module.createSlime(ctx);fit();}).catch(()=>{});
+  import('./slime-visualizer.js?v=20c305f283cc').then(module=>{if(destroyed)return;slime=module.createSlime(ctx);fit();}).catch(()=>{});
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController(),bands=new Float32Array(28);
   let width=0,height=0,frame=0,last=0,clock=0,visible=true,destroyed=false,bass=0,mids=0,treble=0,beat=0,previousBass=0,lastBeat=0,sequence=0,bassFloor=0,previousHigh=0,trebleHit=0,lastHigh=0,focusLeft=0,layoutKey='';
   const pointerTrail=[];
