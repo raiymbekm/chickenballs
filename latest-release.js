@@ -16,7 +16,16 @@ window.latestRelease = {
   "streamingLinks": {
     "spotify": "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
     "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU",
-    "appleMusic": "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4"
+    "appleMusic": "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4",
+    "tidal": "https://tidal.com/album/588552947",
+    "amazonMusic": "https://music.amazon.com/albums/B0HWJ3NQH5",
+    "soundcloud": "https://soundcloud.com/peacepipe04/war-pipe",
+    "qobuz": "https://www.qobuz.com/us-en/album/war-pipe-peacepipe04/xn4ozlqxn140u",
+    "pandora": "https://www.pandora.com/artist/peacepipe04/war-pipe/ALm7JPXgxPK5dqX",
+    "iheart": "https://www.iheart.com/artist/52864102/albums/456093671/",
+    "anghami": "https://play.anghami.com/album/1107086979",
+    "boomplay": "https://www.boomplay.com/albums/147385052",
+    "kkbox": "https://www.kkbox.com/tw/tc/album/8o427TOw3_AF6cC0-L"
   },
   "spotify": "0tcL3xTBLVBBvuswSx0OmJ",
   "spotifyKind": "track",
@@ -38,5 +47,6 @@ window.latestRelease = {
   },
   "verifiedAt": "2026-12-24T19:01:52.125Z",
   "durationSeconds": 215.223,
-  "duration": "3:35"
+  "duration": "3:35",
+  "originalFilename": "war-pipe.mp3"
 };

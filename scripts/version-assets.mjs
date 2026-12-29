@@ -1,3 +1,4 @@
+import './release-pages.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
