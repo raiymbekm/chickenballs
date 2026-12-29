@@ -1,16 +1,17 @@
-/* Shared header: logo, one box with the menu and theme buttons, minimized player; equal gaps. */
-header{gap:24px;position:relative}
+/* Shared header: logo left, minimized player in the exact middle, one box with the menu and
+   theme buttons right. Up to 1100px the player gets its own centered row. */
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;position:relative}
 .header-left{display:contents}
-header nav{display:flex;align-items:stretch;gap:0;margin:0;height:48px;border:3px solid var(--purple);white-space:nowrap}
+header nav{order:3;justify-self:end;display:flex;align-items:stretch;gap:0;margin:0;height:48px;border:3px solid var(--purple);white-space:nowrap}
 .dark-mode header nav{border-color:var(--white)}
-header nav>*{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,2vw,32px)}
+header nav>*{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.4vw,28px)}
 header nav>*+*{border-left:1px solid var(--line)}
 header nav .theme-toggle,header nav .theme-toggle[aria-pressed=true]{width:auto;height:auto;margin:0;padding:0 clamp(10px,1.4vw,22px);border:0;border-left:1px solid var(--line);flex:none}
 header nav .theme-toggle svg{width:26px;height:26px;flex:none}
 header nav>a:is(:hover,:focus-visible){background:var(--purple);color:var(--white)}
 .dark-mode header nav>a:is(:hover,:focus-visible){background:var(--green);color:var(--black)}
 .header-left .brand-symbol{width:148px;height:auto;transform:translateY(-12.5%)}
-.header-player-dock{flex:0 1 360px;height:48px}
+.header-player-dock{order:2;width:clamp(220px,64vw - 440px,460px);height:48px}
 /* League Gothic starts a little inside its box; this puts the letters themselves on the page edge,
    in line with the logo, the text and the cards. */
 .hero.has-mosaic #hero-title{margin-left:-.036em}
@@ -48,7 +49,21 @@ footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none
 .release-song-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:200px}
 .release-song-list .selected-track{background:#6322f212}
 .release-copyright{opacity:.65}
-@media(max-width:1100px){.header-left .brand-symbol{width:112px}}
+@media(max-width:1100px){
+ header{grid-template-columns:auto minmax(0,1fr);height:auto;min-height:0;padding-top:18px;padding-bottom:18px;gap:16px 24px}
+ .header-left .brand-symbol{width:112px;transform:none}
+ header nav{order:2}
+ .header-player-dock{order:3;grid-column:1/-1;justify-self:center;width:min(100%,460px)}
+}
+@media(max-width:700px){
+ header{padding-top:14px;padding-bottom:14px;gap:12px 14px}
+ .header-left .brand-symbol{width:clamp(60px,20vw,92px)}
+ header nav{height:44px}
+ header nav>*{padding:0 clamp(8px,2.7vw,14px);font-size:clamp(9.5px,2.95vw,13px);line-height:1}
+ header nav .theme-toggle,header nav .theme-toggle[aria-pressed=true]{padding:0 clamp(8px,2.4vw,14px)}
+ header nav .theme-toggle svg{width:22px;height:22px}
+ .header-player-dock{width:100%}
+}
 @media(max-width:700px){.release-dialog{padding:24px 20px;}.release-dialog-heading{grid-template-columns:90px minmax(0,1fr);gap:16px;padding-top:20px;padding-right:0}.release-dialog-heading img{width:90px;height:90px}.release-song-list li{grid-template-columns:36px minmax(0,1fr);gap:10px}.release-song-play{width:36px;height:36px}.release-song-links{grid-column:2;justify-content:flex-start;max-width:none}.release-song-list{margin-top:20px}.track-links .catalog-platform{width:32px;height:32px}.history .section-heading p{max-width:100%}}
 /* Brand geometry: sharp corners everywhere. Browsers round some form controls by default. */
 button,input,select{border-radius:0}

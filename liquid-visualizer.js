@@ -5,8 +5,9 @@ export function drawLiquidGrid(ctx,{width,height,bass,mids,treble,beat,reduced,n
  let state=states.get(ctx.canvas);if(!state){state={time:0};states.set(ctx.canvas,state);}
  const playing=bass+mids+treble>.035;
  if(!reduced)state.time+=elapsed*.001*(playing?.65+bass*1.4+mids*.9:.32);
- const t=reduced?0:state.time,scale=Math.min(width,height);
- const cols=Math.max(20,Math.min(90,Math.round(width/19))),rows=Math.max(16,Math.round(height/(width/cols)));
+ const t=reduced?0:state.time,scale=Math.min(width*.44,height);
+ // Narrow screens keep at least 38 columns, so the shapes stay readable with smaller pixels.
+ const cols=Math.max(38,Math.min(90,Math.round(width/19))),rows=Math.max(16,Math.round(height/(width/cols)));
  const cw=width/cols,ch=height/rows;
  const palette=['#27d47b','#ffc42e','#f94a40','#2563eb','#27d47b','#f94a40'];
  // Both organisms keep the original scale and audio response, but their

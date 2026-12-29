@@ -4,11 +4,8 @@
   dispose();const hero=document.querySelector('.hero');if(!hero)return;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;
   canvas.className='hero-mosaic';canvas.setAttribute('aria-hidden','true');hero.prepend(canvas);hero.classList.add('has-mosaic');
-  // Phones have their own visualizer, the slime.
-  const phone=matchMedia('(max-width:700px)');
-  let slime=null,drawLiquid=null;
-  import('./liquid-visualizer.js?v=966828072775').then(module=>{if(destroyed)return;drawLiquid=module.drawLiquidGrid;fit();}).catch(()=>{});
-  import('./slime-visualizer.js?v=d3c2d26edbcd').then(module=>{if(destroyed)return;slime=module.createSlime(ctx);fit();}).catch(()=>{});
+  let drawLiquid=null;
+  import('./liquid-visualizer.js?v=ed8307a643d0').then(module=>{if(destroyed)return;drawLiquid=module.drawLiquidGrid;fit();}).catch(()=>{});
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController(),bands=new Float32Array(28);
   let width=0,height=0,frame=0,last=0,clock=0,visible=true,destroyed=false,bass=0,mids=0,treble=0,beat=0,previousBass=0,lastBeat=0,sequence=0,bassFloor=0,previousHigh=0,trebleHit=0,lastHigh=0,focusLeft=0,layoutKey='';
   const pointerTrail=[];
@@ -21,22 +18,16 @@
    const gutter=titleBox.left-heroBox.left;
    return {heroBox,gutter,textRight,key:[heroBox.width,heroBox.height,heroBox.left,titleBox.left,textRight,devicePixelRatio].join(':')};
   }
-  // Visible width of the title: 2.409em, League Gothic's width for RECORDS (see hero-mosaic.css).
-  function titleInk(){return parseFloat(getComputedStyle(hero.querySelector('#hero-title')).fontSize)*2.409;}
   function fit(render=true){
    const {heroBox,gutter,textRight,key}=geometry();layoutKey=key;
    focusLeft=Math.min(heroBox.width-80,textRight-heroBox.left+gutter);
    const box=canvas.getBoundingClientRect();width=box.width;height=box.height;
    const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
-   if(phone.matches)slime?.fit(width,height,width-parseFloat(getComputedStyle(hero).paddingLeft)*2-titleInk(),ratio);
    if(render){draw(performance.now(),0);start();}
   }
-  // The transport button knows about every source, including YouTube, which has no readable spectrum.
-  function isPlaying(){return !!document.querySelector('#listening-room .transport-play[aria-label^="Pause"]');}
   function draw(now,elapsed){
    if(geometry().key!==layoutKey)fit(false);
    if(!width||!height)return;
-   if(phone.matches){slime?.draw(elapsed/1000,motion.matches?null:window.readMusicSpectrum?.(),isPlaying());return;}
    const reduced=motion.matches,spectrum=reduced?null:window.readMusicSpectrum?.();let low=0,mid=0,high=0,energy=0,rawLow=0,lowPeak=0,rawHigh=0;
    for(let i=0;i<28;i++){const raw=spectrum?.[i]||0,value=clamp(Math.pow(raw,.8)*1.3);bands[i]+=(value-bands[i])*(value>bands[i]?.72:.2);energy+=bands[i]*bands[i];if(i<6){low+=bands[i];rawLow+=raw;lowPeak=Math.max(lowPeak,raw);}else if(i<21)mid+=bands[i];else{high+=bands[i];rawHigh+=raw;}}
    bass=low/6;mids=mid/15;treble=high/7;energy=Math.sqrt(energy/28);
@@ -60,10 +51,9 @@
   function stop(){cancelAnimationFrame(frame);frame=0;}
   const observer=new ResizeObserver(()=>fit());observer.observe(canvas);observer.observe(hero);observer.observe(hero.querySelector('#hero-title'));
   const intersection=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else stop();});intersection.observe(hero);
-  hero.addEventListener('pointermove',e=>{
+  function follow(e){
    const r=canvas.getBoundingClientRect(),inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom,now=performance.now();
-   if(motion.matches||e.pointerType==='touch')return;
-   if(phone.matches){slime?.move(e.clientX,e.clientY,r);return;}
+   if(motion.matches)return;
    pointer={x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height),strength:1,time:inside?now:0};
    if(inside){
     const previous=pointerTrail[pointerTrail.length-1],distance=previous?Math.hypot((pointer.x-previous.x)*r.width,(pointer.y-previous.y)*r.height):0;
@@ -71,10 +61,10 @@
     else if(distance>5){const steps=Math.min(12,Math.ceil(distance/10));for(let i=1;i<=steps;i++)pointerTrail.push({x:previous.x+(pointer.x-previous.x)*i/steps,y:previous.y+(pointer.y-previous.y)*i/steps,time:now});}
     if(pointerTrail.length>90)pointerTrail.splice(0,pointerTrail.length-90);
    }start();
-  },{passive:true,signal:events.signal});
+  }
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')follow(e);},{passive:true,signal:events.signal});
   // Touch events keep arriving while the page scrolls, so the trail follows the finger either way.
-  for(const type of ['touchstart','touchmove'])hero.addEventListener(type,e=>{if(!phone.matches||motion.matches)return;const r=canvas.getBoundingClientRect();for(const touch of e.touches)slime?.move(touch.clientX,touch.clientY,r);},{passive:true,signal:events.signal});
-  phone.addEventListener('change',()=>fit(),{signal:events.signal});
+  for(const type of ['touchstart','touchmove'])hero.addEventListener(type,e=>follow(e.touches[0]),{passive:true,signal:events.signal});
   window.addEventListener('resize',()=>fit(),{passive:true,signal:events.signal});
   window.visualViewport?.addEventListener('resize',()=>fit(),{passive:true,signal:events.signal});
   document.fonts?.ready.then(()=>{if(!destroyed)fit();});

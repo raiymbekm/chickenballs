@@ -26,23 +26,12 @@ body.dark-mode .hero.has-mosaic #hero-title{color:#f7f7f2}
 /* Give the artist line breathing room and lower the complete text group slightly. */
 .hero.has-mosaic .hero-bottom{gap:18px}
 .hero-bottom p{text-transform:uppercase}
-.hero-artists-mobile{display:none}
-
-/* Mobile hero: title and label line on green, slime visualizer in a white panel.
-   The canvas covers the whole hero so the trail and the drop can cross the title.
-   The em values are League Gothic's side bearing and the space above/below its capitals,
-   so the gap to the visible letters is the same on every side. */
+@media(max-width:1100px){.hero-bottom br{display:none}.hero.has-mosaic .hero-bottom p{text-wrap:pretty}}
+/* Phones: the desktop hero scaled down, with a smaller title that leaves room for the visualizer. */
 @media(max-width:700px){
- .hero.has-mosaic.has-mosaic,body.dark-mode .hero.has-mosaic.has-mosaic{--gap:4vw;--title:27vw;--panel:calc(100vw - 2*var(--gap) - 2.409*var(--title));background:linear-gradient(#f7f7f2,#f7f7f2) right/var(--panel) 100% no-repeat #27d47b;color:#101010;min-height:0;display:block;padding:var(--gap);border-bottom:0;overflow:hidden}
- .hero.has-mosaic.has-mosaic #hero-title,body.dark-mode .hero.has-mosaic.has-mosaic #hero-title{color:#101010;font-size:var(--title);line-height:.86;max-width:none;margin:-.06em 0 -.06em -.04em;transform:none}
- .hero.has-mosaic.has-mosaic .hero-bottom{display:block;max-width:none;margin:0;transform:none}
- .hero.has-mosaic.has-mosaic .hero-bottom p{margin:3.4vw 0 -.14em;max-width:none;white-space:nowrap;font-size:3.35vw;line-height:1;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
- .hero.has-mosaic.has-mosaic .hero-artists-desktop{display:none}
- .hero.has-mosaic.has-mosaic .hero-mosaic{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto}
- .hero-artists-mobile{display:block;margin:0;padding:24px 4% 0;font-size:16px;line-height:1.45;font-weight:500;text-wrap:pretty}
- .hero-artists-mobile+.music{border-top:0}
-}
-@media(max-width:560px){
- .hero.has-mosaic.has-mosaic,body.dark-mode .hero.has-mosaic.has-mosaic{--gap:5vw}
- .hero-artists-mobile{padding-left:5%;padding-right:5%}
+ .hero.has-mosaic{min-height:0;padding-top:9vw;padding-bottom:9vw}
+ .hero.has-mosaic #hero-title{font-size:19vw;margin-bottom:20px}
+ .hero.has-mosaic .hero-bottom{gap:12px;max-width:50%}
+ .hero.has-mosaic .hero-bottom p{font-size:clamp(10.5px,2.9vw,15px)}
+ .hero-bottom p span{white-space:normal!important}
 }
