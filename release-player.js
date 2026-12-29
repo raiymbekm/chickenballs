@@ -32,22 +32,19 @@
  }
  // Share the existing analyser; never connect a second audio source.
  window.readMusicSpectrum=spectrumLevels;
- // Phones show a small slime here instead of the bars, with the same pixel size as the one in the header.
- const phone=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');const barColor=getComputedStyle(panel).getPropertyValue('--player').trim()||'#27d47b';let slime=null,slimeKey='',slimeTime=0;
- import('./slime-visualizer.js?v=d3c2d26edbcd').then(async module=>{
-  // Song pages have their own visualizer, which fills the whole panel.
-  if(window.initialTrack){const song=await import('./song-visualizer.js?v=8d24fab40fa0');slime=song.createSongVisualizer(ctx,module.createListener());}
-  else slime=module.createSlime(ctx,{strip:true});
- }).catch(()=>{});
- function drawSlime(){
-  const now=performance.now(),elapsed=now-slimeTime;if(!slime||elapsed<32)return;
+ const barColor=getComputedStyle(panel).getPropertyValue('--player').trim()||'#27d47b';
+ // Song pages have their own visualizer instead of the bars; it fills the whole panel.
+ const phone=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');let song=null,songKey='',songTime=0;
+ if(window.initialTrack)Promise.all([import('./music-listener.js?v=b0d86137c0fe'),import('./song-visualizer.js?v=8d24fab40fa0')]).then(([listener,visualizer])=>{song=visualizer.createSongVisualizer(ctx,listener.createListener());}).catch(()=>{});
+ function drawSong(){
+  const now=performance.now(),elapsed=now-songTime;if(!song||elapsed<32)return;
   const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2),key=[rect.width,rect.height,ratio].join();if(!rect.width||!rect.height)return;
-  if(key!==slimeKey||canvas.dataset.effect!=='slime'){canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);slime.fit(rect.width,rect.height,phone.matches?innerWidth*(innerWidth<=560?.25:.27):100,ratio);}
+  if(key!==songKey||canvas.dataset.effect!=='slime'){canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);song.fit(rect.width,rect.height,phone.matches?innerWidth*(innerWidth<=560?.25:.27):100,ratio);}
   else if(still.matches)return;
-  slimeKey=key;slimeTime=now;slime.draw(Math.min(elapsed,80)/1000,still.matches?null:spectrumLevels(),!!audio&&!audio.paused);
+  songKey=key;songTime=now;song.draw(Math.min(elapsed,80)/1000,still.matches?null:spectrumLevels(),!!audio&&!audio.paused);
  }
  function draw(){
-  if(!panel.classList.contains('is-minimized')&&(phone.matches||window.initialTrack))drawSlime();
+  if(!panel.classList.contains('is-minimized')&&window.initialTrack)drawSong();
   else if(!panel.classList.contains('is-minimized')){
    if(canvas.dataset.effect){delete canvas.dataset.effect;ctx.setTransform(1,0,0,1,0,0);}
    const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2),w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);
