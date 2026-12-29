@@ -49,6 +49,35 @@ async function cover(track, name) {
   } catch { return original; }
 }
 
+// Page colors from the cover: its strongest color, and the strongest one that clearly differs
+// from it. They are kept in colors.json, where they can also be changed by hand.
+const COLORS = 'assets/artwork/covers/colors.json';
+const colors = JSON.parse(await read(COLORS));
+const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+const light = hex => { const [r, g, b] = channels(hex).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05);
+const ink = hex => contrast(hex, '#101010') >= contrast(hex, '#f7f7f2') ? '#101010' : '#f7f7f2';
+async function palette(name, image) {
+  if (colors[name]) return colors[name];
+  let raw;
+  try { raw = execFileSync('convert', [at(image) + '[0]', '-resize', '120x120!', '-depth', '8', '-colorspace', 'sRGB', '-alpha', 'off', 'rgb:-'], {stdio: ['ignore', 'pipe', 'ignore']}); }
+  catch { return {background: '#6322f2', accent: '#27d47b'}; }
+  const hues = Array.from({length: 12}, () => []);
+  for (let i = 0; i + 2 < raw.length; i += 3) {
+    const [r, g, b] = [raw[i], raw[i + 1], raw[i + 2]], max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    if (max < 128 || d < max * .5) continue;
+    const h = max === r ? (g - b) / d + 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hues[Math.floor(h * 2) % 12].push([r, g, b]);
+  }
+  const middle = list => '#' + [0, 1, 2].map(c => list.map(p => p[c]).sort((a, b) => a - b)[list.length >> 1].toString(16).padStart(2, '0')).join('');
+  const order = hues.map((list, hue) => ({list, hue})).filter(h => h.list.length > 60).sort((a, b) => b.list.length - a.list.length);
+  const background = order[0] ? middle(order[0].list) : '#6322f2';
+  const other = order.find(h => { const d = Math.abs(h.hue - order[0].hue); return Math.min(d, 12 - d) > 1 && contrast(middle(h.list), background) > 1.8; });
+  colors[name] = {background, accent: other ? middle(other.list) : ink(background)};
+  await fs.writeFile(at(COLORS), '{\n' + Object.entries(colors).map(([key, value]) => `  ${JSON.stringify(key)}: {"background": "${value.background}", "accent": "${value.accent}"}`).join(',\n') + '\n}\n');
+  return colors[name];
+}
+
 const BASE = `@font-face{font-family:'League Gothic';src:url('../assets/fonts/LeagueGothic-Regular.woff2') format('woff2');font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#6322f2;color:#f7f7f2;font:500 16px/1.4 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -61,9 +90,9 @@ h1,h2{font-family:'League Gothic',Impact,sans-serif;font-weight:400;text-transfo
 .btn.y{background:#ffc42e}@media(hover:hover){.btn:hover{background:#f7f7f2}}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
 .services a{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:100px;font-weight:600;font-size:15px;line-height:1.1}`;
-const head = ({title, description, url, image, type, css, base = '', styles = ''}) => `<!doctype html>
+const head = ({title, description, url, image, type, css, base = '', styles = '', theme = '#6322f2'}) => `<!doctype html>
 ${MARK}
-<html lang="en"><head><meta charset="utf-8">${base}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#6322f2">
+<html lang="en"><head><meta charset="utf-8">${base}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="${theme}">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Chicken Balls Records"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg"><link rel="preload" href="../assets/fonts/LeagueGothic-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="https://use.typekit.net/pym3cdm.css">${styles}
@@ -73,22 +102,31 @@ ${css}
 </style></head>`;
 const logo = '<a class="logo" href="../" aria-label="Chicken Balls Records website"><img src="../assets/chicken-balls-logo-green.svg" width="92" height="24" alt=""></a>';
 
-const SONG_CSS = `main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
+const SONG_CSS = `body[data-page=song] *{border-radius:0!important}
+body{background:var(--back);color:var(--ink)}
+.logo{margin:auto;height:24px;background:currentColor;-webkit-mask:url('../assets/chicken-balls-logo.svg') center/contain no-repeat;mask:url('../assets/chicken-balls-logo.svg') center/contain no-repeat}
+.btn,.btn.y,#enlarge{background:var(--accent);color:var(--on-accent)}
+#listening-room.is-floating{--green:var(--player);border-color:var(--player)!important}
+#listening-room.is-floating .transport-play{background:var(--player)!important;color:var(--on-player)!important;border-color:var(--player)!important}
+body[data-page=song] #listening-room#listening-room.has-archive-audio :is(.player-screen,.player-artwork-open){display:none!important}
+main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
 .song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px}
 h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{text-align:center;margin:8px 0 20px}
-.services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#27d47b}}
+.services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#101010;color:#f7f7f2}}
 .listen{display:flex;gap:10px}.listen .btn{flex:1}
-#enlarge{flex:none;width:56px;height:56px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffc42e;color:#101010}@media(hover:hover){#enlarge:hover{background:#f7f7f2}}
+#enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
 /* On phones the player here is bare: play/pause, the scrub bar and the button that closes it. */
 @media(max-width:700px){
-body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){grid-template-rows:64px auto 56px!important;grid-template-areas:'media info' 'spectrum spectrum' 'controls seek'!important;gap:12px}
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto 56px!important;grid-template-areas:'info info' 'spectrum spectrum' 'controls seek'!important;gap:12px}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:30vw}
 body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
-body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px;border-radius:50%}
+body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px}
 body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,.seek-mute,.volume-range){display:none!important}
 body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 }
+@media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) minmax(170px,24%)!important;grid-template-areas:'info spectrum' 'seek spectrum'!important}}
 @media(min-width:800px){main{max-width:1040px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:64px;align-items:center}.logo{grid-column:1/-1}.song-cover{width:100%}h1{font-size:104px;text-align:left}.artist{text-align:left;font-size:20px}}`;
 
 const LINKS_CSS = `main{max-width:480px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
@@ -130,24 +168,26 @@ const scripts = PLAYER.map(name => {
 const queue = '<div hidden><div class="archive-heading"></div><input id="search"><div class="list-header"></div><div id="tracks"></div><p id="results-status"></p><span id="total-count"></span><span id="year"></span></div>';
 const cards = [];
 for (const track of releases) {
-  const name = slug(track.title), image = await cover(track, name), {title, artist} = track;
+  const name = slug(track.title), image = await cover(track, name), {title, artist} = track, {background, accent} = await palette(name, image);
+  const player = contrast(accent, '#101010') > contrast(background, '#101010') ? accent : background;
+  const vars = `:root{--back:${background};--ink:${ink(background)};--accent:${accent};--on-accent:${ink(accent)};--player:${player};--on-player:${ink(player)}}\n`;
   const links = {...track.streamingLinks};
   if (track.youtube && !links.youtube) links.youtube = 'https://www.youtube.com/watch?v=' + track.youtube;
   const list = SERVICES.filter(([key]) => /^https:\/\//.test(links[key] || ''));
   const names = list.slice(0, 3).map(([, label]) => label).join(', ');
   const text = `Listen to ${title} by ${artist} here or on ${names} and more.`;
-  const player = track.audio ? `
+  const deck = track.audio ? `
 ${room}${queue}
 <script>window.initialTrack=${JSON.stringify(track.id).replace(/</g, '\\u003c')}</script>${scripts}` : '';
-  await write(name, head({title: `${title} by ${artist} | Chicken Balls Records`, description: text, url: `${SITE}${name}/`, image, type: 'music.song', css: SONG_CSS, base: '<base href="../">', styles: track.audio ? styles : ''}) + `
+  await write(name, head({title: `${title} by ${artist} | Chicken Balls Records`, description: text, url: `${SITE}${name}/`, image, type: 'music.song', css: vars + SONG_CSS, theme: background, base: '<base href="../">', styles: track.audio ? styles : ''}) + `
 <body data-page="song">
-<main>${logo}
+<main><a class="logo" href="../" aria-label="Chicken Balls Records website"></a>
 <img class="song-cover" src="../${esc(image)}" width="640" height="640" alt="${esc(title)} cover art">
 <div><h1>${esc(title)}</h1><p class="artist">${esc(artist)}</p>
 ${track.audio ? `<div class="listen"><button type="button" class="btn" id="play">${svg('M6 3v18l15-9z')}<span>Play here</span></button><button type="button" id="enlarge" aria-label="Enlarge player" title="Enlarge player">${svg('M4 4h7v3H7v4H4zm9 0h7v7h-3V7h-4zM4 13h3v4h4v3H4zm13 0h3v7h-7v-3h4z')}</button></div><p id="message" role="status"></p>` : ''}
 <ul class="services" aria-label="Listen on">
 ${list.map(([key, label]) => `<li><a href="${esc(links[key])}">${icons[key]}${label}</a></li>`).join('\n')}
-</ul><a class="btn y" id="continue" href="../">Visit our website</a></div></main>${player}
+</ul><a class="btn y" id="continue" href="../">Visit our website</a></div></main>${deck}
 </body></html>
 `);
   cards.push(`<li><a href="../${name}/"><img src="../${esc(image)}" width="96" height="96" alt=""><div><h2>${esc(title)}</h2><p>${esc(artist)}</p></div><span class="go">${svg('M6 3v18l15-9z')}</span></a></li>`);
