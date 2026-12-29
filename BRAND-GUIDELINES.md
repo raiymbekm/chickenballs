@@ -19,7 +19,7 @@ Vivid violet and cool green lead the identity. Golden yellow provides a warm, sa
 ## Typography
 
 - League Gothic (`assets/fonts/LeagueGothic-Regular.woff2`, SIL OFL): display headings, campaign titles and expressive artwork. Always set in all caps. It replaces the custom ChickenBallsFont.ttf.
-- Neue Haas Grotesk Display Pro (Adobe Fonts web project `pym3cdm`): body copy, track names and UI controls. 65 Medium is the main weight, with Bold for emphasis. Adobe maps CSS 400 to 45 Light, 500 to 55 Roman, 600 to 65 Medium and 700 to 75 Bold. Falls back to Helvetica Neue, Helvetica, then Arial.
+- Neue Haas Grotesk Display Pro (Adobe Fonts web project `pym3cdm`): body copy, track names and UI controls. 55 Roman is the main weight, 65 Medium is for buttons, labels and track names, and Bold is for display-size titles only. The hero label line is 45 Light in all caps. Adobe maps CSS 400 to 45 Light, 500 to 55 Roman, 600 to 65 Medium and 700 to 75 Bold. Falls back to Helvetica Neue, Helvetica, then Arial.
 - League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white in both themes. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
 
 ## Logo
