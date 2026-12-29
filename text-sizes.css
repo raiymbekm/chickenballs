@@ -1,7 +1,7 @@
 /* Text sizes for the website, all in one place and loaded last. Nothing readable goes below 14px on
    desktop. Song pages have sizes of their own (scripts/release-pages.mjs). */
 /* Menu, buttons, tabs and links */
-body:not([data-page=song]) header nav>a,body:not([data-page=song]) .catalog-views button,body:not([data-page=song]) .load-more,body:not([data-page=song]) .text-link,body:not([data-page=song]) .person-links .text-link,body:not([data-page=song]) .platforms a{font-size:16px}
+body:not([data-page=song]) header nav>a,body:not([data-page=song]) .catalog-views button,body:not([data-page=song]) .load-more,body:not([data-page=song]) .text-link,body:not([data-page=song]) .platforms a{font-size:16px}
 body:not([data-page=song]) .filters button,body:not([data-page=song]) .discography-options button,body:not([data-page=song]) #latest-release .release-play,body:not([data-page=song]) #latest-release .release-page-link,body:not([data-page=song]) .track-links .track-play,body:not([data-page=song]) .release-open,body:not([data-page=song]) .release-song-play{font-size:15px}
 body:not([data-page=song]) .track-title .release-page-link,body:not([data-page=song]) .art-play>span,body:not([data-page=song]) .artwork-grid .release-card .art-play span{font-size:14px}
 body:not([data-page=song]) .search input{font-size:18px;width:280px}
@@ -27,10 +27,7 @@ body:not([data-page=song]) .results-status,body:not([data-page=song]) .release-d
 body:not([data-page=song]) .release-song-list h3{font-size:20px}
 body:not([data-page=song]) .release-dialog .eyebrow{font-size:15px}
 /* Paragraphs, roles and footer */
-body:not([data-page=song]) .people-grid p:not(.person-name),body:not([data-page=song]) .section-heading p,body:not([data-page=song]) .history-timeline p,body:not([data-page=song]) .label-bottom p,body:not([data-page=song]) .latest-copy p:not(.eyebrow){font-size:20px}
-body:not([data-page=song]) .people-grid p:not(.person-name){max-width:540px}
-body:not([data-page=song]) .history-timeline p{max-width:820px}
-body:not([data-page=song]) .role{font-size:16px;line-height:1.4}
+body:not([data-page=song]) .section-heading p,body:not([data-page=song]) .label-bottom p,body:not([data-page=song]) .latest-copy p:not(.eyebrow){font-size:20px}
 body:not([data-page=song]) footer,body:not([data-page=song]) footer>*{font-size:15px}
 /* Open player */
 body:not([data-page=song]) #listening-room:not(.is-minimized) #player-status{font-size:16px;line-height:1.3;letter-spacing:.01em}
@@ -45,7 +42,7 @@ body:not([data-page=song]) #listening-room .seek-time{font-size:15px;min-width:4
 @media(max-width:700px){
  body:not([data-page=song]) header nav>a{font-size:clamp(11px,3.5vw,16px)}
  body:not([data-page=song]) .hero.has-mosaic .hero-bottom p{font-size:clamp(12.5px,3.6vw,18px)}
- body:not([data-page=song]) .people-grid p:not(.person-name),body:not([data-page=song]) .section-heading p,body:not([data-page=song]) .history-timeline p,body:not([data-page=song]) .label-bottom p,body:not([data-page=song]) .latest-copy p:not(.eyebrow){font-size:19px}
+body:not([data-page=song]) .section-heading p,body:not([data-page=song]) .label-bottom p,body:not([data-page=song]) .latest-copy p:not(.eyebrow){font-size:19px}
  body:not([data-page=song]) .search input{width:100%}
  body:not([data-page=song]) .track h4,body:not([data-page=song]) .artwork-grid .track h4{font-size:21px}
  body:not([data-page=song]) .track p,body:not([data-page=song]) .artwork-grid .track p{font-size:18px}
