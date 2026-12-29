@@ -34,7 +34,8 @@ function createListener(){
 }
 
 // `strip` is the small version in the phone player: pixels of the same size as in the header,
-// just fewer rows, filling a wide strip in which the slime lies down.
+// just fewer rows. There the marbling covers the whole strip, with no white around it, and
+// the body only decides where the heat starts and how the pattern moves.
 export function createSlime(ctx,{strip=false}={}){
  const music=createListener(),nodes=[],lumps=[],spray=[],pointer={on:false,x:0,y:0,time:-9};
  let COLS=PANEL,width=0,height=0,ratio=1,cell=1,ch=1,cols=0,rows=0,offset=0,x0=0,grid=[],trail=[],tint=[],stamps=0;
@@ -81,19 +82,19 @@ export function createSlime(ctx,{strip=false}={}){
   }
   const ox=px-sumX/(NODES+1),oy=py-sumY/(NODES+1),any=()=>nodes[Math.floor(Math.random()*nodes.length)];
   const spit=(n,power)=>{const a=n.a+(Math.random()<.5?-1:1)*Math.PI/2+(Math.random()-.5),r=n.r+.3;spray.push({x:x0+ox+n.x+Math.cos(a)*r,y:oy+n.y+Math.sin(a)*r,vx:Math.cos(a)*power,vy:Math.sin(a)*power,life:.5+Math.random()*.7,c:Math.floor(Math.random()*9),burst:false});};
-  if(music.hat>.75)for(let i=0;i<3;i++)spit(any(),9+Math.random()*10);
-  shed-=dt;if(shed<0){shed=.8+Math.random()*1.4;spit(any(),4);}
+  if(!strip&&music.hat>.75)for(let i=0;i<3;i++)spit(any(),9+Math.random()*10);
+  shed-=dt;if(!strip&&shed<0){shed=.8+Math.random()*1.4;spit(any(),4);}
   if(burst)for(let i=0;i<150;i++){const a=Math.PI*(.6+Math.random()*.8);spray.push({x:x0+(strip?COLS:Math.random()*4),y:Math.random()*rows,vx:Math.cos(a)*(14+Math.random()*115),vy:Math.sin(a)*30,life:.8+Math.random()*1.2,c:Math.floor(Math.random()*9),burst:true});}
 
   const flood=music.drop>0?Math.pow(music.drop,1.4)*rows*.75*clamp((1-music.drop)*9+.15):0,grain=.55,spikes=(music.treble*1.1+music.hat*1.3)*(strip?.6:1);
   for(let gy=0;gy<rows;gy++)for(let gx=0;gx<COLS;gx++){
    let best=99,q=0;for(const n of nodes){const d=Math.hypot(gx+.5-ox-n.x,gy+.5-oy-n.y);if(d-n.r<best){best=d-n.r;q=d/n.r;}}
    const bristle=spikes>.15&&hash(gx+Math.floor(t*11)*7,gy)>.55?spikes:0;
-   if(best-bristle-flood>=0){set(x0+gx,gy,WHITE);continue;}
+   if(!strip&&best-bristle-flood>=0){set(x0+gx,gy,WHITE);continue;}
    // Marbled diagonal waves that drift through the body. Never rings around a centre: nested
    // ovals on a tall body looked anatomical.
-   const u=gx-ox,v=gy-oy,band=mod(Math.floor((u*.62+v*.3)*grain+.75*Math.sin(v*.42*grain+t*.8)+.55*Math.sin(u*.5*grain-v*.23*grain-t*.55)-flow*.8),3);
-   set(x0+gx,gy,(music.heat*1.35>.25+.3*Math.sin(u*.45+t)*Math.sin(v*.3-t*.7)+q*.2+hash(gx,gy)*.25?HOT:COLD)[band]);
+   const u=gx-ox,v=gy-oy,band=mod(Math.floor((u*.62+v*.3)*grain+.75*Math.sin(v*.42*grain+t*.8)+.55*Math.sin(u*.5*grain-v*.23*grain-t*.55)-flow*.8-(strip?music.bass*.9:0))+(strip&&bristle>.35&&hash(gy,gx+Math.floor(t*11))>.8?1:0),3);
+   set(x0+gx,gy,(music.heat*1.35>.25+.3*Math.sin(u*.45+t)*Math.sin(v*.3-t*.7)+(strip?Math.min(q,2)*.12:q*.2)+hash(gx,gy)*.25?HOT:COLD)[band]);
   }
   for(let i=spray.length;i--;){
    const d=spray[i],slow=Math.exp(-dt*2.6);d.life-=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=slow;d.vy*=slow;

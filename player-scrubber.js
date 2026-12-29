@@ -24,7 +24,7 @@
  function bind(){
   events?.abort();events=new AbortController();scrubbing=false;audio=playerScreen.querySelector('audio');controls.hidden=!audio;panel.classList.toggle('has-archive-audio',Boolean(audio));
   if(!audio)return;
-  audio.volume=savedVolume;audio.muted=savedMuted;
+  /* Phones have no volume controls here, so a saved mute must not apply. */const phone=matchMedia('(max-width:700px)').matches;audio.volume=phone?1:savedVolume;audio.muted=phone?false:savedMuted;
   download.href=currentTrack.audio;download.download=currentTrack.originalFilename||currentTrack.title+'.mp3';
   for(const event of ['loadedmetadata','durationchange','timeupdate','emptied'])audio.addEventListener(event,update,{signal:events.signal});
   audio.addEventListener('volumechange',rememberVolume,{signal:events.signal});
