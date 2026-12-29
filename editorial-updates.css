@@ -77,3 +77,12 @@ footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none
 :is(.artwork-grid .art-play,.featured-art):is(:hover,:focus-visible)>:is(span,.art-badge){background:var(--purple);color:var(--white)}
 body .theme-toggle:is(:hover,:focus-visible){color:var(--green)}
 body.dark-mode .theme-toggle:is(:hover,:focus-visible){color:var(--purple)}
+
+/* Mobile footer: one centred row, logo at the same size as in the header. */
+@media(max-width:700px){
+ footer{flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;font-size:11px;line-height:1;white-space:nowrap}
+ footer .wordmark{flex-shrink:0}
+ footer .wordmark .brand-symbol{width:58px}
+ footer>a[href="#top"]:not(.wordmark){order:3;margin:-16px 0;padding:16px 0}
+}
+@media(max-width:350px){footer{font-size:9.5px;gap:8px}footer .wordmark .brand-symbol{width:50px}}
