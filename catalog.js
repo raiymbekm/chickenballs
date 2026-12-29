@@ -16,7 +16,16 @@ const catalog = [
     "streamingLinks": {
       "spotify": "https://open.spotify.com/track/0tcL3xTBLVBBvuswSx0OmJ",
       "youtubeMusic": "https://music.youtube.com/watch?v=1NxO4dKyoPU",
-      "appleMusic": "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4"
+      "appleMusic": "https://music.apple.com/us/album/war-pipe/6851775845?i=6851775848&uo=4",
+      "tidal": "https://tidal.com/album/588552947",
+      "amazonMusic": "https://music.amazon.com/albums/B0HWJ3NQH5",
+      "soundcloud": "https://soundcloud.com/peacepipe04/war-pipe",
+      "qobuz": "https://www.qobuz.com/us-en/album/war-pipe-peacepipe04/xn4ozlqxn140u",
+      "pandora": "https://www.pandora.com/artist/peacepipe04/war-pipe/ALm7JPXgxPK5dqX",
+      "iheart": "https://www.iheart.com/artist/52864102/albums/456093671/",
+      "anghami": "https://play.anghami.com/album/1107086979",
+      "boomplay": "https://www.boomplay.com/albums/147385052",
+      "kkbox": "https://www.kkbox.com/tw/tc/album/8o427TOw3_AF6cC0-L"
     },
     "spotify": "0tcL3xTBLVBBvuswSx0OmJ",
     "spotifyKind": "track",
@@ -33,7 +42,12 @@ const catalog = [
       ]
     },
     "durationSeconds": 215.223,
-    "duration": "3:35"
+    "duration": "3:35",
+    "audio": "assets/audio/scheduled/war-pipe.mp3",
+    "audioBytes": 8608970,
+    "audioBitrateKbps": 320,
+    "audioSha256": "54a3fb42e4a3050d314e4c6a88d5992edf02aa8fa6469d34c00b8e2a14e52243",
+    "originalFilename": "war-pipe.mp3"
   },
   {
     "title": "Puppet Master",
@@ -50,7 +64,11 @@ const catalog = [
       "spotify": "https://open.spotify.com/track/5HK2OL2RTGQmqXt9jahbWL",
       "youtubeMusic": "https://music.youtube.com/watch?v=_c1djWOISHg",
       "tidal": "https://tidal.com/track/588554456",
-      "appleMusic": "https://music.apple.com/us/album/puppet-master/6851782897?i=6851782899&uo=4"
+      "appleMusic": "https://music.apple.com/us/album/puppet-master/6851782897?i=6851782899&uo=4",
+      "soundcloud": "https://soundcloud.com/peacepipe04/puppet-master",
+      "qobuz": "https://www.qobuz.com/us-en/album/puppet-master-peacepipe04/s8cghbfdm7i4y",
+      "anghami": "https://play.anghami.com/song/1319887553",
+      "kkbox": "https://www.kkbox.com/tw/tc/album/XZCci4TiigL065OzPz"
     },
     "releaseVerification": {
       "checkedAt": "2026-12-24",
@@ -1407,7 +1425,11 @@ const catalog = [
       "youtubeMusic": "https://music.youtube.com/watch?v=Zv5tb4Af7AE",
       "tidal": "https://tidal.com/track/571259301",
       "amazonMusic": "https://music.amazon.com/albums/B0HNLT46FJ?trackAsin=B0HNM91KTT",
-      "appleMusic": "https://music.apple.com/us/album/uzi-boomstick/6824657598?i=6824657729&uo=4"
+      "appleMusic": "https://music.apple.com/us/album/uzi-boomstick/6824657598?i=6824657729&uo=4",
+      "deezer": "https://www.deezer.com/track/4384710011",
+      "soundcloud": "https://soundcloud.com/peacepipe04/uzi-boomstick",
+      "qobuz": "https://www.qobuz.com/us-en/album/uzi-boomstick-peacepipe04/t0bg4t2bilgzb",
+      "kkbox": "https://www.kkbox.com/tw/tc/album/_Y5zOdK8PSh_XPrIzu"
     },
     "releaseVerification": {
       "checkedAt": "2026-10-19",
