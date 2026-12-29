@@ -68,10 +68,9 @@
   window.addEventListener('resize',()=>fit(),{passive:true,signal:events.signal});
   window.visualViewport?.addEventListener('resize',()=>fit(),{passive:true,signal:events.signal});
   document.fonts?.ready.then(()=>{if(!destroyed)fit();});
-  const themeObserver=new MutationObserver(()=>{if(motion.matches)draw(performance.now(),0);});themeObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();},{signal:events.signal});
   motion.addEventListener('change',()=>{stop();bands.fill(0);pointerTrail.length=0;beat=0;trebleHit=0;previousBass=0;previousHigh=0;bassFloor=0;draw(performance.now(),0);start();},{signal:events.signal});fit();
-  dispose=()=>{destroyed=true;stop();observer.disconnect();themeObserver.disconnect();intersection.disconnect();events.abort();canvas.remove();hero.classList.remove('has-mosaic');};
+  dispose=()=>{destroyed=true;stop();observer.disconnect();intersection.disconnect();events.abort();canvas.remove();hero.classList.remove('has-mosaic');};
  }
  window.addEventListener('pagenavigate',mount);mount();
 })();

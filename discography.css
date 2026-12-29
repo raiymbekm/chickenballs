@@ -7,9 +7,9 @@
 .discography-options button{border:1px solid currentColor;padding:14px 16px;min-height:48px;background:transparent;color:inherit;font-size:12px;font-weight:600}
 .discography-options button:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
 .discography-options select:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
-.dark-mode .discography-options select{background:#101318;color:#f7f7f2}
+body .discography-options select{background:#101318;color:#f7f7f2}
 .track-type{line-height:1.6}.track-type>span{display:block}.track-release-status{font-weight:500}.track-date,.track-length{font-size:12px}
-.dark-mode .track-type{color:#b9bdc5}.load-more[href]{display:table;text-align:center}.load-more[href]:hover{background:var(--purple);border-color:var(--purple);color:#fff}
+.artwork-grid .track-type,.track-type{color:#b9bdc5}.load-more[href]{display:table;text-align:center}.load-more[href]:hover{background:var(--purple);border-color:var(--purple);color:#fff}
 header nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 .filters button[hidden]{display:none}
 @media(max-width:900px){.discography-options{grid-template-columns:1fr 1fr}.discography-options button{align-self:end}}

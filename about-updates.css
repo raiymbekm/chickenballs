@@ -1,14 +1,8 @@
 /* Clear rectangular controls and personal links for About us. */
 
-
-
 .hero #hero-title{color:var(--black)}
-.dark-mode .hero #hero-title{color:var(--white)}
-#listening-room.is-floating{border:3px solid var(--purple)}
-.dark-mode #listening-room.is-floating{border-color:var(--white)}
-
-
-
+body .hero #hero-title{color:var(--white)}
+#listening-room.is-floating{border:3px solid var(--white)}
 
 .people-grid .person-name{font-family:'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:clamp(20px,2vw,28px);font-weight:600;line-height:1.35;color:var(--white);margin:-9px 0 22px}
 .person-links{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:26px}
@@ -49,7 +43,6 @@
  #listening-room .seek-elapsed{grid-column:1;grid-row:1}#listening-room .seek-range{grid-column:2;grid-row:1;width:100%;height:30px}
  #listening-room .seek-duration{grid-column:3;grid-row:1}#listening-room .seek-mute{grid-column:1;grid-row:2}
  #listening-room .volume-range{grid-column:2;grid-row:2;width:min(100%,120px);min-width:0;height:30px;justify-self:start}
- #listening-room .seek-download{grid-column:3;grid-row:2}
  #listening-room.has-archive-audio:not(.is-minimized) .player-spectrum{display:block;grid-area:spectrum;padding:0;border:0;min-width:0;height:auto}
  #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{display:block;height:56px;margin:0}
  #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto auto 40px!important;grid-template-areas:'media media' 'info info' 'links links' 'controls controls'!important}
