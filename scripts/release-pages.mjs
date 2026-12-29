@@ -121,7 +121,7 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 #enlarge{flex:none;width:56px;height:56px;padding:0;display:grid;place-items:center}@media(hover:hover){.btn:hover,#enlarge:hover{background:#f7f7f2;color:#101010}}
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
-body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options){display:none!important}
+body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options,.player-actions,#player-status){display:none!important}
 /* On phones the player here is bare: the visualizer, play/pause, the scrub bar and the button that
    closes it. The song's name is already on the page in big letters. */
 @media(max-width:700px){
@@ -133,7 +133,7 @@ body.has-floating-player[data-page=song]:has(#listening-room:not(.is-minimized))
 body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:15vw}
 body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
 body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px}
-body[data-page=song] #listening-room :is(.player-actions,.seek-mute,.volume-range){display:none!important}
+body[data-page=song] #listening-room :is(.seek-mute,.volume-range){display:none!important}
 body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 }
 @media(min-width:701px){body[data-page=song] #listening-room.is-floating.is-horizontal.has-archive-audio:not(.is-minimized){grid-template-columns:minmax(0,1fr) minmax(170px,24%)!important;grid-template-areas:'info spectrum' 'seek spectrum'!important}}
@@ -141,10 +141,20 @@ body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
    that into --side), and the player spans both columns. */
 @media(min-width:800px){
 :root{--col:clamp(360px,100vw - 80px - var(--side,540px),472px);--cover:min(var(--side,540px),100vw - 80px - var(--col));--wide:calc(var(--cover) + 48px + var(--col))}
-main{max-width:none;min-height:calc(100vh - 216px);padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
+main{max-width:none;min-height:calc(100vh - 168px);padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
 .logo{grid-column:1/-1;width:184px;height:48px;margin:0 auto}.song-cover{width:100%;margin:0}
 h1{font-size:104px;text-align:left;text-box:trim-both cap alphabetic}.artist{text-align:left;font-size:20px;margin:16px 0 20px}
-body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto}
+body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;height:136px!important;margin:0 auto}
+/* The page reserves the player's space from the start, and shows no scrollbar, so nothing moves
+   when the player opens. It still scrolls when the window is too short. */
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body[data-page=song]{padding-bottom:168px!important}
+}
+/* Short windows, such as a laptop's: smaller parts, so that the page and the player both fit. */
+@media(min-width:800px) and (max-height:830px){
+main{padding-top:20px;padding-bottom:12px;row-gap:20px}.logo{width:138px;height:36px}
+h1{font-size:84px}.artist{margin:12px 0 14px;font-size:18px}.btn{min-height:46px}#enlarge{width:46px;height:46px}
+.services{gap:8px;margin:8px 0 14px}.services a{min-height:42px}
 }`;
 
 const LINKS_CSS = `main{max-width:480px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
