@@ -217,7 +217,7 @@ for (const item of items) {
 if (changed) {
   const newest = catalog.filter(t => t.boardId && items.some(i => i.id === t.boardId)).sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))[0];
   if (newest && (newest.id === latest.id || newest.releaseDate >= latest.releaseDate)) {
-    latest = {...(newest.id === latest.id ? latest : {featureColor: latest.featureColor === 'green' ? 'purple' : 'green'}), ...newest, verifiedAt: new Date().toISOString()};
+    latest = {...(newest.id === latest.id ? latest : {}), ...newest, verifiedAt: new Date().toISOString()};
     await fs.writeFile(path.join(root, 'latest-release.json'), JSON.stringify(latest, null, 2) + '\n');
     await fs.writeFile(path.join(root, 'latest-release.js'), ('window.latestRelease = ' + JSON.stringify(latest, null, 2) + ';\n').replace(/\n/g, '\r\n'));
   }

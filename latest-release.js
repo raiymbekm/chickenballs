@@ -1,5 +1,4 @@
 window.latestRelease = {
-  "featureColor": "green",
   "title": "War Pipe",
   "id": "spotify-0tcL3xTBLVBBvuswSx0OmJ",
   "artist": "peacepipe04",
