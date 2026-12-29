@@ -20,7 +20,7 @@ Vivid violet and cool green lead the identity. Golden yellow provides a warm, sa
 
 - League Gothic (`assets/fonts/LeagueGothic-Regular.woff2`, SIL OFL): display headings, campaign titles and expressive artwork. Always set in all caps. It replaces the custom ChickenBallsFont.ttf.
 - Neue Haas Grotesk Display Pro (Adobe Fonts web project `pym3cdm`): body copy, track names and UI controls. 55 Roman is the main weight, 65 Medium is for buttons, labels and track names, and Bold is for display-size titles only. The hero label line is 45 Light in all caps. Adobe maps CSS 400 to 45 Light, 500 to 55 Roman, 600 to 65 Medium and 700 to 75 Bold. Falls back to Helvetica Neue, Helvetica, then Arial.
-- League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white in both themes. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
+- League Gothic: the website hero title, "CHICKEN BALLS RECORDS". It stays near-white on purple on desktop, and black on green on phones, in both themes. The subtitle is "INDEPENDENT ELECTRONIC MUSIC LABEL".
 
 ## Logo
 
@@ -47,5 +47,7 @@ The previous custom pixel icons are preserved as editable SVGs in `assets/icons/
 A uses two floating blooms with the original sound response, morphing between clover and organic forms mostly on the right. They drift and change size independently. Bass expands their centres; high notes create small outer ripples.
 
 B uses travelling rows and expanding streaks with the original sound response. Keep tiles fully opaque and saturated with sharp edges against the background. Do not add feathering or gradients.
+
+Phones use their own visualizer, "Cold to hot": a pixel slime on white that is blue, purple and pink when quiet and heats up to red, yellow and pink (#ff8ac9) with the bass. It never uses green, because the title panel beside it is green.
 
 Respect reduced-motion preferences. Keep hero text legible and idle motion calmer than music-driven motion.
