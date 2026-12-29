@@ -109,11 +109,11 @@ const SONG_CSS = `body[data-page=song] *{border-radius:0!important}
 body{background:var(--back);color:var(--ink)}
 .logo{margin:auto;height:24px;background:currentColor;-webkit-mask:url('../assets/chicken-balls-logo.svg') center/contain no-repeat;mask:url('../assets/chicken-balls-logo.svg') center/contain no-repeat}
 .btn,#enlarge{background:var(--accent);color:var(--on-accent)}.btn.y{background:var(--pop);color:var(--on-pop)}
-#listening-room.is-floating{--green:var(--player);border-color:var(--player)!important}
+#listening-room.is-floating{--green:var(--player);border-color:var(--accent)!important}
 #listening-room.is-floating .transport-play{background:var(--player)!important;color:var(--on-player)!important;border-color:var(--player)!important}
 body[data-page=song] #listening-room#listening-room.has-archive-audio :is(.player-screen,.player-artwork-open){display:none!important}
 main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
-.song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px;border:3px solid var(--ink)}
+.song-cover{display:block;width:100%;height:auto;margin:24px auto 20px;border:3px solid var(--ink)}
 h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{text-align:center;margin:8px 0 20px}
 .services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#101010;color:#f7f7f2}}
 .services li:last-child:nth-child(odd){grid-column:1/-1}
@@ -122,10 +122,15 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
 body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options){display:none!important}
-/* On phones the player here is bare: play/pause, the scrub bar and the button that closes it. */
+/* On phones the player here is bare: the visualizer, play/pause, the scrub bar and the button that
+   closes it. The song's name is already on the page in big letters. */
 @media(max-width:700px){
-body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto 56px!important;grid-template-areas:'info info' 'spectrum spectrum' 'controls seek'!important;gap:12px}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:30vw}
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:16px!important;right:16px!important;grid-template-columns:56px minmax(0,1fr) 40px!important;grid-template-rows:auto 56px!important;grid-template-areas:'spectrum spectrum spectrum' 'controls seek close'!important;gap:12px}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .now-playing>div:first-of-type{display:none!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-toolbar{position:static;grid-area:close;align-self:center}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .minimize-player{width:40px;height:40px;padding:9px}
+body.has-floating-player[data-page=song]:has(#listening-room:not(.is-minimized)){padding-bottom:180px!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:15vw}
 body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
 body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px}
 body[data-page=song] #listening-room :is(.player-actions,.seek-mute,.volume-range){display:none!important}
@@ -139,7 +144,7 @@ body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 main{max-width:none;min-height:calc(100vh - 216px);padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
 .logo{grid-column:1/-1;width:184px;height:48px;margin:0 auto}.song-cover{width:100%;margin:0}
 h1{font-size:104px;text-align:left;text-box:trim-both cap alphabetic}.artist{text-align:left;font-size:20px;margin:16px 0 20px}
-body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto;border-color:var(--accent)!important}
+body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto}
 }`;
 
 const LINKS_CSS = `main{max-width:480px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
