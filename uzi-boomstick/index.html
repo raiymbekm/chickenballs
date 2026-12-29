@@ -22,11 +22,11 @@ body[data-page=song] *{border-radius:0!important}
 body{background:var(--back);color:var(--ink)}
 .logo{margin:auto;height:24px;background:currentColor;-webkit-mask:url('assets/chicken-balls-logo.svg') center/contain no-repeat;mask:url('assets/chicken-balls-logo.svg') center/contain no-repeat}
 .btn,#enlarge{background:var(--accent);color:var(--on-accent)}.btn.y{background:var(--pop);color:var(--on-pop)}
-#listening-room.is-floating{--green:var(--player);border-color:var(--player)!important}
+#listening-room.is-floating{--green:var(--player);border-color:var(--accent)!important}
 #listening-room.is-floating .transport-play{background:var(--player)!important;color:var(--on-player)!important;border-color:var(--player)!important}
 body[data-page=song] #listening-room#listening-room.has-archive-audio :is(.player-screen,.player-artwork-open){display:none!important}
 main{max-width:440px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
-.song-cover{display:block;width:min(64vw,280px);height:auto;margin:24px auto 20px;border:3px solid var(--ink)}
+.song-cover{display:block;width:100%;height:auto;margin:24px auto 20px;border:3px solid var(--ink)}
 h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{text-align:center;margin:8px 0 20px}
 .services{margin:12px 0 24px}.services a{background:#f7f7f2;color:#101010}@media(hover:hover){.services a:hover{background:#101010;color:#f7f7f2}}
 .services li:last-child:nth-child(odd){grid-column:1/-1}
@@ -35,10 +35,15 @@ h1{font-size:clamp(60px,18vw,80px);text-align:center;text-wrap:balance}.artist{t
 #message{margin:10px 0 0;text-align:center}#message:empty{display:none}
 #listening-room.is-minimized{display:none!important}#listening-room .seek-download{display:none!important}
 body[data-page=song] #listening-room :is(.transport-prev,.transport-next,.queue-options){display:none!important}
-/* On phones the player here is bare: play/pause, the scrub bar and the button that closes it. */
+/* On phones the player here is bare: the visualizer, play/pause, the scrub bar and the button that
+   closes it. The song's name is already on the page in big letters. */
 @media(max-width:700px){
-body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto 56px!important;grid-template-areas:'info info' 'spectrum spectrum' 'controls seek'!important;gap:12px}
-body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:30vw}
+body[data-page=song] #listening-room.is-floating.has-archive-audio:not(.is-minimized){left:16px!important;right:16px!important;grid-template-columns:56px minmax(0,1fr) 40px!important;grid-template-rows:auto 56px!important;grid-template-areas:'spectrum spectrum spectrum' 'controls seek close'!important;gap:12px}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .now-playing>div:first-of-type{display:none!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-toolbar{position:static;grid-area:close;align-self:center}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .minimize-player{width:40px;height:40px;padding:9px}
+body.has-floating-player[data-page=song]:has(#listening-room:not(.is-minimized)){padding-bottom:180px!important}
+body[data-page=song] #listening-room.has-archive-audio:not(.is-minimized) .player-visualizer{height:15vw}
 body[data-page=song] #listening-room.is-floating:not(.has-archive-audio):not(.is-minimized){grid-template-rows:156px auto 56px!important;grid-template-areas:'media media' 'info info' 'controls controls'!important}
 body[data-page=song] #listening-room:not(.is-minimized) .player-transport .transport-play{width:56px;height:56px;padding:14px}
 body[data-page=song] #listening-room :is(.player-actions,.seek-mute,.volume-range){display:none!important}
@@ -52,7 +57,7 @@ body[data-page=song] #listening-room .player-seek{align-self:center;padding:0}
 main{max-width:none;min-height:calc(100vh - 216px);padding:32px 16px;display:grid;grid-template-columns:var(--cover) var(--col);grid-template-rows:auto 1fr;gap:32px 48px;justify-content:center;align-items:center}
 .logo{grid-column:1/-1;width:184px;height:48px;margin:0 auto}.song-cover{width:100%;margin:0}
 h1{font-size:104px;text-align:left;text-box:trim-both cap alphabetic}.artist{text-align:left;font-size:20px;margin:16px 0 20px}
-body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto;border-color:var(--accent)!important}
+body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right:0;width:var(--wide)!important;max-width:none;margin:0 auto}
 }
 </style></head>
 <body data-page="song">
@@ -71,5 +76,5 @@ body[data-page=song] #listening-room.is-floating:not(.is-minimized){left:0;right
 <li><a href="https://tidal.com/track/571259301"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.012 3.992L8.008 7.996 4.004 3.992 0 7.996 4.004 12l4.004-4.004L12.012 12l-4.004 4.004 4.004 4.004 4.004-4.004L12.012 12l4.004-4.004-4.004-4.004zM16.042 7.996l3.979-3.979L24 7.996l-3.979 3.979z"/></svg>TIDAL</a></li>
 </ul><a class="btn y" id="continue" href="./">Visit our website</a></div></main>
 <section class="listening-room" aria-label="Music player" id="listening-room"><div class="now-playing"><span class="eyebrow">ON THE DECK</span><div><h3 id="playing-title">generic indie pop song</h3><p id="playing-artist">peacepipe04</p></div><p id="player-status" role="status" aria-live="polite">Press play to listen here.</p><div class="player-actions"><button id="audio-mode" hidden aria-pressed="false">ARCHIVE AUDIO</button><button id="soundcloud-mode" hidden aria-pressed="false">SOUNDCLOUD</button><button id="youtube-mode" class="active" aria-pressed="true">YOUTUBE</button><button id="spotify-mode" hidden aria-pressed="false">SPOTIFY</button><button id="drive-mode" hidden aria-pressed="false">GOOGLE DRIVE</button><a id="original-track" href="https://music.youtube.com/watch?v=oasfLfWYgTo" target="_blank" rel="noopener">OPEN ORIGINAL</a></div></div><div class="player-screen"><div id="youtube-player"></div></div></section><div hidden><div class="archive-heading"></div><input id="search"><div class="list-header"></div><div id="tracks"></div><p id="results-status"></p><span id="total-count"></span><span id="year"></span></div>
-<script>window.initialTrack="G1nBOYhlirA"</script><script src="catalog.js?v=8be6e783d696"></script><script src="artwork.js?v=1c8f96cbbeba"></script><script src="catalog-tools.js?v=3ba21516ba80"></script><script src="platform-icons.js?v=7972b5b67f4c"></script><script src="release-groups.js?v=d557bcf7e37b"></script><script src="app.js?v=d480d52c79ba"></script><script src="player.js?v=626e4952666e"></script><script src="floating-player.js?v=5f971271f4c0"></script><script src="latest-release.js?v=0343baf03615"></script><script src="release-player.js?v=ff7f99d84f7b"></script><script src="player-scrubber.js?v=706728cbc079"></script><script src="streaming-links.js?v=ffabb229e06c"></script><script src="artwork-viewer.js?v=508ede4283bb"></script><script src="release-page.js?v=31e054460b67"></script>
+<script>window.initialTrack="G1nBOYhlirA"</script><script src="catalog.js?v=8be6e783d696"></script><script src="artwork.js?v=1c8f96cbbeba"></script><script src="catalog-tools.js?v=3ba21516ba80"></script><script src="platform-icons.js?v=7972b5b67f4c"></script><script src="release-groups.js?v=d557bcf7e37b"></script><script src="app.js?v=d480d52c79ba"></script><script src="player.js?v=626e4952666e"></script><script src="floating-player.js?v=5f971271f4c0"></script><script src="latest-release.js?v=0343baf03615"></script><script src="release-player.js?v=ff7f99d84f7b"></script><script src="player-scrubber.js?v=706728cbc079"></script><script src="streaming-links.js?v=ffabb229e06c"></script><script src="artwork-viewer.js?v=508ede4283bb"></script><script src="release-page.js?v=2d113c42e297"></script>
 </body></html>
