@@ -1,9 +1,14 @@
-/* Shared header: logo, navigation and theme button at equal steps, minimized player right.
-   The negative margin takes the theme button's own padding out of the step. */
-header{gap:24px;position:relative;--step:clamp(24px,5vw,112px)}
-.header-left{display:flex;align-items:center;gap:var(--step);flex:none}
-.header-left nav{margin:0;gap:var(--step);white-space:nowrap}
-.header-left .theme-toggle{margin:0 0 0 -7px;flex-shrink:0}
+/* Shared header: logo, one box with the menu and theme buttons, minimized player; equal gaps. */
+header{gap:24px;position:relative}
+.header-left{display:contents}
+header nav{display:flex;align-items:stretch;gap:0;margin:0;height:48px;border:3px solid var(--purple);white-space:nowrap}
+.dark-mode header nav{border-color:var(--white)}
+header nav>*{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,2vw,32px)}
+header nav>*+*{border-left:1px solid var(--line)}
+header nav .theme-toggle,header nav .theme-toggle[aria-pressed=true]{width:auto;height:auto;margin:0;padding:0 clamp(10px,1.4vw,22px);border:0;border-left:1px solid var(--line);flex:none}
+header nav .theme-toggle svg{width:26px;height:26px;flex:none}
+header nav>a:is(:hover,:focus-visible){background:var(--purple);color:var(--white)}
+.dark-mode header nav>a:is(:hover,:focus-visible){background:var(--green);color:var(--black)}
 .header-left .brand-symbol{width:148px;height:auto;transform:translateY(-12.5%)}
 .header-player-dock{flex:0 1 360px;height:48px}
 /* League Gothic starts a little inside its box; this puts the letters themselves on the page edge,
@@ -16,6 +21,7 @@ footer .wordmark .brand-symbol{width:124px;height:auto;padding:0;background:none
 .person-links svg,.platforms svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
 .history .section-heading p{max-width:340px}
 .history-timeline p+p{margin-top:20px}
+.history-timeline article:last-child{border-bottom:0;padding-bottom:0}
 .track-links .catalog-platform,.release-song-links .catalog-platform{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:6px;border:1px solid currentColor;color:inherit;transition:background .15s,color .15s,border-color .15s}
 .catalog-platform svg{width:100%;height:100%;fill:currentColor;display:block}
 .track-links .catalog-platform:hover,.release-song-links .catalog-platform:hover{color:var(--purple);background:#6322f210;border-color:var(--purple)}
