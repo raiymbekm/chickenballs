@@ -37,6 +37,12 @@ jobs:
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node scripts/board-releases.mjs
+      - name: Copy Google Drive tracks to Cloudflare R2
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
+        run: node scripts/drive-audio.mjs
       - name: Validate and version browser assets
         run: node scripts/version-assets.mjs
       - name: Save refreshed release

@@ -85,3 +85,14 @@ function openRelease(id){
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-release-open]');if(button)openRelease(button.dataset.releaseOpen);});
 window.addEventListener('pagenavigate',()=>document.getElementById('release-dialog')?.close());
+
+// Unreleased tracks play from cloud storage, where browsers ignore the download
+// attribute and would leave the page, so those files are saved from here.
+document.addEventListener('click',async event=>{
+ const link=event.target.closest?.('a[download][href^="https://"]');if(!link||link.origin===location.origin||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ event.preventDefault();if(link.getAttribute('aria-busy')==='true')return;link.setAttribute('aria-busy','true');
+ const name=link.download||decodeURIComponent(link.pathname.split('/').pop());
+ try{const response=await fetch(link.href);if(!response.ok)throw Error(response.status);const url=URL.createObjectURL(await response.blob()),save=document.createElement('a');save.href=url;save.download=name;save.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+ catch{window.open(link.href,'_blank','noopener');}
+ finally{link.removeAttribute('aria-busy');}
+});
