@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -312,9 +312,18 @@ body.has-player main{padding-bottom:260px}
 @media(max-width:760px){.top .logo{width:88px}}
 @media(max-width:600px){.fab{width:48px;height:48px;font-size:19px}.row{grid-template-columns:44px minmax(0,1fr);}.row .acts{grid-column:1/-1;justify-content:flex-start}.cov,.ph{width:44px;height:44px}.hc{width:60px;height:60px}.f .r2{grid-template-columns:1fr}.tier{grid-template-columns:44px minmax(0,1fr)}.tier>b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Nothing of the board shows before a member has signed in. */
+#gate{display:none}
+.locked #gate{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;padding:32px max(6vw,20px);background:#6322F2;color:#F7F7F2}
+#gate img{width:148px;height:auto}
+#gate h1{font:400 clamp(64px,12vw,150px)/.9 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:0}
+#gate p{margin:0;font-size:20px}
+#gate button{border:0;background:#27D47B;color:#101010;font:600 17px "neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;padding:15px 26px;cursor:pointer}
+.locked body>:not(#gate):not(.scrim):not(.toast){display:none!important}
 </style>
 </head>
 <body>
+<div id="gate"><img src="../assets/chicken-balls-logo-green.svg" width="148" height="39" alt="Chicken Balls Records"><h1>Release board</h1><p>This page is private.</p><button type="button" id="gate-in">Sign in</button></div>
 
 <header class="top pad"><div class="in">
   <svg class="logo" viewBox="0 0 818.4 213.333" role="img" aria-label="Chicken Balls Records logo"><path d="M53.333 53.333L264 53.333L264 106.667L53.333 106.667ZM0 106.667L53.333 106.667L53.333 160L264 160L264 213.333L0 213.333ZM310.2 0L363.533 0L363.533 53.333L574.2 53.333L574.2 160L520.867 160L520.867 106.667L363.533 106.667L363.533 160L520.867 160L520.867 213.333L310.2 213.333ZM673.733 53.333L818.4 53.333L818.4 106.667L673.733 106.667ZM620.4 106.667L673.733 106.667L673.733 213.333L620.4 213.333Z" fill="#27D47B"/></svg>
@@ -451,7 +460,7 @@ function pickMe(){
  if(!sb){sheet(`<h3>Almost ready</h3><p>This board isn’t connected to its database yet. Once the Supabase project details are added to <b>config.js</b>, sign-in and saving will work.</p><div class="sfoot"><span class="sp"></span><button class="btn" type="button" id="z-x">OK</button></div>`).querySelector('#z-x').onclick=closeSheet;return}
  if(session&&ME){const U=USERS[ME];const s=sheet(`<h3>Signed in as ${esc(U.name)}</h3><p class="drv">${esc(session.user.email||'')}</p><div class="sfoot"><span class="sp"></span><button class="btn ghost" type="button" id="z-c">Close</button><button class="btn danger" type="button" id="z-o">Sign out</button></div>`);s.querySelector('#z-c').onclick=closeSheet;s.querySelector('#z-o').onclick=()=>sb.auth.signOut();return}
  if(session&&!ME)return;
- const s=sheet(`<h3>Sign in</h3><p class="drv">Only Adli and Raim can edit this board. You stay signed in on this device.</p><form class="f" id="lf"><label>Email<input type="email" id="l-e" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="l-p" autocomplete="current-password" placeholder="Your board password"></label><p class="drv" id="l-msg" role="status"></p><div class="sfoot"><button class="btn ghost" type="button" id="l-link">Email me a link instead</button><span class="sp"></span><button class="btn" id="l-b">Sign in</button></div></form>`,true);
+ const s=sheet(`<h3>Sign in</h3><p class="drv">Only members can see this board. You stay signed in on this device.</p><form class="f" id="lf"><label>Email<input type="email" id="l-e" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="l-p" autocomplete="current-password" placeholder="Your board password"></label><p class="drv" id="l-msg" role="status"></p><div class="sfoot"><button class="btn ghost" type="button" id="l-link">Email me a link instead</button><span class="sp"></span><button class="btn" id="l-b">Sign in</button></div></form>`,true);
  const m=s.querySelector('#l-msg'),em=()=>s.querySelector('#l-e').value.trim();
  s.querySelector('#lf').addEventListener('submit',async e=>{e.preventDefault();const pw=s.querySelector('#l-p').value;if(!pw){m.textContent='Enter your password, or use “Email me a link instead”.';return}
   const b=s.querySelector('#l-b');b.disabled=true;b.textContent='Signing in…';const{data,error}=await sb.auth.signInWithPassword({email:em(),password:pw});
@@ -472,12 +481,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&scrim&&ME)closeSheet()});
 const DEFAULT_CHECKS=['Title final','Cover art','Uploaded to distributor','Teaser posted','Released','Added to chickenballsrecords.com'];
 const OLD_CHECKS={'Title final':'Title final','Mix & master done':null,'Cover art (3000 px, square)':'Cover art','Uploaded to distributor':'Uploaded to distributor','Added to chickenballsrecords.com':'Added to chickenballsrecords.com','Teaser posted':'Teaser posted'};
 function normChecks(ch){if(!Array.isArray(ch)||!ch.length||!ch.every(c=>Array.isArray(c)&&c[0] in OLD_CHECKS))return ch;const on={};ch.forEach(c=>{const k=OLD_CHECKS[c[0]];if(k&&c[1])on[k]=1});return DEFAULT_CHECKS.map(k=>[k,on[k]?1:0])}
-const SCHED_BASE=[
- {id:'s1',kind:'scheduled',t:'Knucke walking',alts:'Knucke walking / Lamia',d:'2026-12-16',au:'../assets/audio/scheduled/knucke-walking.mp3',a:'Fetch Quest',genre:'Deep dubstep with a creepy music-box melody',note:'Change title maybe, or keep the original.\nSpooky artwork.',checks:DEFAULT_CHECKS.map(c=>[c,0])},
- {id:'s2',kind:'scheduled',t:'War pipe',alts:'War pipe / Mastodon / Titanoboa',d:'2026-12-23',au:'../assets/audio/scheduled/war-pipe.mp3',a:'Fetch Quest',genre:'Jump-up DnB with uptempo hardstyle and an EDM melody',note:'Change title maybe.\n“War pipe” is more unusual and meme-y.',checks:DEFAULT_CHECKS.map(c=>[c,0])}
-];
-const IDEA_BASE=[['Accord cigar 12','Thumbs up on the board'],['Universe trumpet 16','Thumbs up on the board'],['Calmness vape 24','Thumbs up on the board'],['A toast with cheese','“Past lives” EP idea · “Noice”'],['2 nerds in audio','“Past lives” EP idea · “Noice”'],['Fetch quests we did along the way','“Past lives” EP idea · “Noice”'],['Past lives','EP title idea'],['meatlick',''],['groin juice','“? xD”'],['Lil tractor',''],['Танец одного пакета','Doodle next to it'],['RnB swaga No.67 in D# minor','Marked “TOP”'],['Gods prank','Marked “like”'],['Big kahuna','“heck yeah”'],['Knucke walking','16 Dec single'],['Lamia','16 Dec single'],['War pipe','23 Dec single · “more unusual and meme-y”'],['Mastodon','23 Dec single'],['Titanoboa','23 Dec single']]
- .map(([t,n],i)=>{let h=7;for(const c of t)h=(h*31+c.codePointAt(0))>>>0;return{id:'i-'+(t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x')+'-'+h.toString(36),t,n,tier:'U',ord:i}});
+// The board's own data (tracks, ideas, planned releases, concepts) is private: it arrives from the
+// database after sign-in. scripts/board-data.mjs keeps it there.
+let SCHED_BASE=[],IDEA_BASE=[],CC_BASE=[],PRIV={tracks:[],sync:null};
 let BASE={},O={},IO={},INK={},PAD={text:''},db=null,dl=null,assets=null,live=false;
 function items(){const out=[];const ids=new Set([...Object.keys(BASE),...Object.keys(O)]);for(const id of ids){const b=BASE[id],o=O[id];if(!b&&!o)continue;const it={...(b||{}),...(o||{}),id};if(!it.kind||it.del)continue;if(it.kind==='scheduled')it.checks=normChecks(it.checks);it._o=o;out.push(it)}return out}
 function ideas(){const out=[];const ids=new Set([...IDEA_BASE.map(i=>i.id),...Object.keys(IO)]);for(const id of ids){const b=IDEA_BASE.find(i=>i.id===id),o=IO[id];const it={...(b||{}),...(o||{}),id};if(!it.t||it.del)continue;it._o=o;out.push(it)}return out}
@@ -576,9 +582,6 @@ function renderArt(){const all=items().filter(x=>imgOk(x.img));const as=[...new 
 $('#artbar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){artA=b.dataset.a;renderArt()}});
 
 /* ---------- cover concepts: swipe + vote ---------- */
-const BPS='https://api.blueprintstudio.ai/storage/v1/',BPP='asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/';
-const CC_BASE=[['c-kw-hand','s1','Knucke walking','Giant knuckle-walking hand on a wind-up music box','1796780507020-m7g505'],['c-kw-hall','s1','Knucke walking','Shadow in a midnight toy shop, glowing music box','1796780509136-twyt3o'],['c-lamia','s1','Lamia','Porcelain serpent ballerina on a music box','1796780509183-bym1xm'],['c-warpipe','s2','War pipe','Tank-pipe firing yellow smoke rings','1796780506931-2wybym'],['c-mastodon','s2','Mastodon','Charging mastodon in rave shades','1796780506995-09nha1'],['c-titanoboa','s2','Titanoboa','Giant snake coiled round a sound system','1796780509155-3t6dpg']]
- .map(([id,track,title,idea,f])=>({id,track,title,idea,full:BPS+'object/public/'+BPP+f+'.png',img:BPS+'render/image/public/'+BPP+f+'.png?width=1400&height=1400&quality=80'}));
 const VAL={love:2,maybe:1,nope:-1},VL={love:'Love it',maybe:'Maybe',nope:'Nope'};
 let CV={},CO={},ccT='';const CCI={};
 function concepts(){const out=CC_BASE.filter(c=>!CO[c.id]?.del).map(c=>({...c}));for(const[id,o]of Object.entries(CO)){if(!o||o.del||CC_BASE.some(b=>b.id===id)||!imgOk(o.img))continue;out.push({id,track:o.track,title:o.title||'Untitled',idea:o.idea||'',img:o.img,full:o.img,up:1})}return out}
@@ -869,7 +872,7 @@ $('#sw').innerHTML=[['Vivid violet','#6322F2','#F7F7F2'],['Cool green','#27D47B'
 paintMe();
 let loaded=false,lastLoad=0,SYNC=null;
 async function loadTracks(){lastLoad=Date.now();const nc='?t='+Math.floor(Date.now()/6e4);
- const [T,C,S]=await Promise.all([fetch('tracks.json'+nc).then(r=>r.json()),fetch('../catalog.json'+nc).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('sync-status.json'+nc).then(r=>r.ok?r.json():null).catch(()=>null)]);
+ const C=await fetch('../catalog.json'+nc).then(r=>r.ok?r.json():[]).catch(()=>[]),T=PRIV.tracks,S=PRIV.sync;
  const NB={};
  for(const x of T){if(x.s==='official'&&x.a!=='Fetch Quest'&&x.a!=='peacepipe04')continue;NB[x.id]={kind:x.s==='official'?'released':'unreleased',t:x.t,a:x.a,d:x.d,dur:x.dur,ep:x.ep||(x.s==='official'?'Single':''),img:x.img?x.img.replace(/^art\//,'../assets/artwork/'):null,links:x.links,au:x.au,drive:x.drive,yt:x.yt,shared:x.shared}}
  /* the public site's catalog wins on release status, so tracks it marks official move to Released here too */
@@ -879,7 +882,6 @@ async function loadTracks(){lastLoad=Date.now();const nc='?t='+Math.floor(Date.n
  for(const s of SCHED_BASE)NB[s.id]=s;
  BASE=NB;SYNC=S;loaded=true;paintSync();route();renderAll()}
 function paintSync(){const el=$('#drvsync');if(!el)return;el.textContent=SYNC&&SYNC.lastSync?`Last new tracks from Drive ${ago(Date.parse(SYNC.lastSync))}${SYNC.added&&SYNC.added.length?' · '+SYNC.added.length+' added that time':''} · checks every 6 hours`:''}
-loadTracks().catch(()=>toast('The track list did not load. Reload the page.'));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&loaded&&Date.now()-lastLoad>120000)loadTracks().catch(()=>{})});
 setInterval(()=>{if(document.visibilityState==='visible'&&loaded)loadTracks().catch(()=>{})},10*6e4);
 
@@ -902,7 +904,7 @@ async function afterLogin(){
  const email=(session.user.email||'').toLowerCase();
  const{data,error}=await sb.from('members').select('handle').eq('email',email).maybeSingle();
  if(error||!data||!USERS[data.handle]){closeSheet();const s=sheet((error?`<h3>Couldn’t check membership</h3><p>Signed in as ${esc(email)}, but the members list couldn’t be read: ${esc(error.message||error.code||'unknown error')}.</p><p class="drv">If it says “permission denied”, run the grant lines from schema.sql in Supabase’s SQL Editor, then reload.</p>`:`<h3>Not on the list</h3><p>${esc(email)} isn’t one of this board’s members. Ask Raim to add it, then sign in again.</p>`)+`<div class="sfoot"><span class="sp"></span><button class="btn" type="button" id="z-o">Sign out</button></div>`,true);s.querySelector('#z-o').onclick=()=>sb.auth.signOut();return}
- ME=data.handle;paintMe();closeSheet();
+ ME=data.handle;paintMe();closeSheet();document.documentElement.classList.remove('locked');
  db=mkDb(sb);
  assets={async upload(file){const ext=((file.name.match(/\.(\w{2,5})$/)||[,'jpg'])[1]).toLowerCase();const path=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.'+ext;const{error}=await sb.storage.from('covers').upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});if(error)throw error;return{id:path,url:SB_PUBLIC+path}}};
  $('#sync').textContent='Connecting…';
@@ -911,10 +913,19 @@ async function afterLogin(){
  db.collection('chat').orderBy('at','desc').limit(200).onSnapshot(s=>{CHAT=s.docs.map(d=>d.data()).filter(m=>m&&m.text).reverse();renderChat()},()=>{});
  db.collection('notes').onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());const fresh=Object.entries(m).filter(([id,n])=>notesReady&&!seenNotes.has(id)&&n.to===ME&&!n.read);fresh.forEach(([,n])=>toast((USERS[n.from]?.name||'Someone')+' tagged you: '+n.text));Object.keys(m).forEach(id=>seenNotes.add(id));notesReady=true;NOTES=m;renderBell()},()=>{});
  db.collection('pad').doc('main').onSnapshot(s=>{if(!s.exists)return;const d=s.data();PAD={text:String(d.text||''),by:d.by,at:d.at};if(Date.now()-typing>2500&&document.activeElement!==ta)ta.value=PAD.text;renderPadWho()},()=>{});
+ const privateData=db.collection('base').doc('main');let asked=false;
+ privateData.onSnapshot(s=>{const d=s.exists?s.data():null;
+  if(d&&Array.isArray(d.tracks)&&d.tracks.length){SCHED_BASE=d.scheduled||[];IDEA_BASE=d.ideas||[];CC_BASE=d.concepts||[];PRIV={tracks:d.tracks,sync:d.sync||null}}
+  else{
+   // The website's updater may only fill a row that exists, so a member's first visit makes it.
+   if(!s.exists&&!asked){asked=true;privateData.set({tracks:[]}).catch(()=>{})}
+   toast('Your private track list and ideas are being moved to the database. They show here after the next update.')}
+  loadTracks().catch(()=>toast('The track list did not load. Reload the page.'))},()=>toast('The track list did not load. Reload the page.'));
  renderAll();renderBell();renderChat();
 }
 (async()=>{
- if(!CFG.url||!CFG.anonKey||!window.supabase){$('#sync').textContent='Not connected yet';return}
+ $('#gate-in').onclick=()=>{if(sb)pickMe();else location.reload()};
+ if(!CFG.url||!CFG.anonKey||!window.supabase){$('#sync').textContent='Not connected yet';$('#gate p').textContent='The board could not connect. Check your internet and try again.';$('#gate-in').textContent='Try again';return}
  sb=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  sb.auth.onAuthStateChange((ev,s2)=>{if(ev==='SIGNED_IN'&&s2&&!session){session=s2;afterLogin()}else if(ev==='SIGNED_OUT'){location.reload()}});
  const{data:{session:s0}}=await sb.auth.getSession();

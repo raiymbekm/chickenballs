@@ -1,2 +1,2 @@
 const headerLeft=document.createElement('div');headerLeft.className='header-left';const siteHeader=document.querySelector('header');siteHeader.prepend(headerLeft);headerLeft.append(siteHeader.querySelector('.wordmark'),siteHeader.querySelector('nav'));const miniDock=document.createElement('div');miniDock.className='header-player-dock';miniDock.setAttribute('aria-hidden','true');siteHeader.append(miniDock);
-const randomTracks=catalog.filter(track=>track.audio||track.youtube||track.soundcloud);const randomTrack=randomTracks[Math.floor(Math.random()*randomTracks.length)];if(randomTrack)playTrack(randomTrack.id);
+

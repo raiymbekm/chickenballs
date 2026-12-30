@@ -12,7 +12,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Vernyi - Final.jpg",
-    "driveFileId": "16Tt6JyDwxwYtlmF0IY6dlYp8hQQoYykQ"
+    "driveFileId": "16Tt6JyDwxwYtlmF0IY6dlYp8hQQoYykQ",
+    "small": "assets/artwork/small/drive-16Tt6JyDwxwYtlmF0IY6dlYp8hQQoYykQ-fd086cc2.jpg"
   },
   "3yLBYcHJ2VY": {
     "title": "Concentrated Madness",
@@ -21,7 +22,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "concentrated madness.jpg",
-    "driveFileId": "10CJcB5srL_XvdYvn6k-Q_9DlPGtVK-7S"
+    "driveFileId": "10CJcB5srL_XvdYvn6k-Q_9DlPGtVK-7S",
+    "small": "assets/artwork/small/drive-10CJcB5srL_XvdYvn6k-Q_9DlPGtVK-7S-0e40ce45.jpg"
   },
   "WrjCeMjexWc": {
     "title": "Waverider",
@@ -30,7 +32,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Waverider FINAL FINAL FINAL smaller.jpg",
-    "driveFileId": "10h7PleKawzDvDOkFE7bQUnqVSCU91oCR"
+    "driveFileId": "10h7PleKawzDvDOkFE7bQUnqVSCU91oCR",
+    "small": "assets/artwork/small/drive-10h7PleKawzDvDOkFE7bQUnqVSCU91oCR-fb9a440d.jpg"
   },
   "IDB6aJWg4lg": {
     "title": "Guesswork",
@@ -39,7 +42,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Guesswork Final.jpg",
-    "driveFileId": "1JmIN33okA_gSCIrCZR4sgxDBEyELeMsN"
+    "driveFileId": "1JmIN33okA_gSCIrCZR4sgxDBEyELeMsN",
+    "small": "assets/artwork/small/drive-1JmIN33okA_gSCIrCZR4sgxDBEyELeMsN-636afd0b.jpg"
   },
   "FPeV7PODP1s": {
     "title": "Zoology",
@@ -48,7 +52,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Zoology2.jpg",
-    "driveFileId": "1_ZqgwYc2L1XMojl5zYbw-jlGy9GA_KOB"
+    "driveFileId": "1_ZqgwYc2L1XMojl5zYbw-jlGy9GA_KOB",
+    "small": "assets/artwork/small/drive-1_ZqgwYc2L1XMojl5zYbw-jlGy9GA_KOB-eff16384.jpg"
   },
   "0jZfu7AWHM0": {
     "title": "Hotwire",
@@ -57,7 +62,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Fill in the blanks - Cover final.jpg",
-    "driveFileId": "1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_"
+    "driveFileId": "1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_",
+    "small": "assets/artwork/small/drive-1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_-c580da8d.jpg"
   },
   "ATNTVVZCWkU": {
     "title": "Flesh",
@@ -66,7 +72,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Flesh & Bones Final.jpg",
-    "driveFileId": "1n1qzejr59tcfEnnK8HtBHoSIGUmZZItf"
+    "driveFileId": "1n1qzejr59tcfEnnK8HtBHoSIGUmZZItf",
+    "small": "assets/artwork/small/drive-1n1qzejr59tcfEnnK8HtBHoSIGUmZZItf-8e1b813a.jpg"
   },
   "ZCJ1nJ3Q79E": {
     "title": "Framework",
@@ -75,7 +82,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Framework 2026.jpg",
-    "driveFileId": "1w3sTJDs5TDnVGyYLDj5SM83Z-Yy0P-QS"
+    "driveFileId": "1w3sTJDs5TDnVGyYLDj5SM83Z-Yy0P-QS",
+    "small": "assets/artwork/small/drive-1w3sTJDs5TDnVGyYLDj5SM83Z-Yy0P-QS-cc12f811.jpg"
   },
   "d7FTtwyaIcI": {
     "title": "Speedrun",
@@ -84,7 +92,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Speedrun.jpg",
-    "driveFileId": "1IyOXV84xhG2_c-yF7_hwITMgx-enqK61"
+    "driveFileId": "1IyOXV84xhG2_c-yF7_hwITMgx-enqK61",
+    "small": "assets/artwork/small/drive-1IyOXV84xhG2_c-yF7_hwITMgx-enqK61-7328cfa8.jpg"
   },
   "hL2ZWAv0278": {
     "title": "Touchstone",
@@ -93,7 +102,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "touchstone final.jpg",
-    "driveFileId": "1WQunHFdTawJeXEvJbVa19e4uIMBnafCS"
+    "driveFileId": "1WQunHFdTawJeXEvJbVa19e4uIMBnafCS",
+    "small": "assets/artwork/small/drive-1WQunHFdTawJeXEvJbVa19e4uIMBnafCS-dd2e6560.jpg"
   },
   "X5Rpm8JVQBg": {
     "title": "Zircon",
@@ -102,7 +112,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Zircon final.jpg",
-    "driveFileId": "17kf8bT0qT_g3gqOVFoBVNAIsPKozJMhw"
+    "driveFileId": "17kf8bT0qT_g3gqOVFoBVNAIsPKozJMhw",
+    "small": "assets/artwork/small/drive-17kf8bT0qT_g3gqOVFoBVNAIsPKozJMhw-8779b848.jpg"
   },
   "3wdB6cA1KX4": {
     "title": "Dog’s Dogma",
@@ -111,7 +122,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "AKO2T - Cover final.jpg",
-    "driveFileId": "1v_dPMrrXM5N_8bujxLkthgp9RfxxjE6L"
+    "driveFileId": "1v_dPMrrXM5N_8bujxLkthgp9RfxxjE6L",
+    "small": "assets/artwork/small/drive-1v_dPMrrXM5N_8bujxLkthgp9RfxxjE6L-c5cf22cd.jpg"
   },
   "KRCBjxM92Uk": {
     "title": "Omnipotence",
@@ -120,7 +132,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Omnipotence",
-    "driveFileId": "1owhHLXPJcRbRvc5AW7GVnBNmJ2-bskiB"
+    "driveFileId": "1owhHLXPJcRbRvc5AW7GVnBNmJ2-bskiB",
+    "small": "assets/artwork/small/drive-1owhHLXPJcRbRvc5AW7GVnBNmJ2-bskiB-1fa6dc84.jpg"
   },
   "BstitX2x7vM": {
     "title": "Pseudoscience",
@@ -129,7 +142,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Pseudoscience FINAL.jpg",
-    "driveFileId": "1OpTP7BmTQrzNopfbvgOC2r2S5EVGJYGK"
+    "driveFileId": "1OpTP7BmTQrzNopfbvgOC2r2S5EVGJYGK",
+    "small": "assets/artwork/small/drive-1OpTP7BmTQrzNopfbvgOC2r2S5EVGJYGK-66dd84c4.jpg"
   },
   "5OS3_Y8_raw": {
     "title": "Nanowire",
@@ -138,7 +152,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Fill in the blanks - Cover final.jpg",
-    "driveFileId": "1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_"
+    "driveFileId": "1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_",
+    "small": "assets/artwork/small/drive-1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_-c580da8d.jpg"
   },
   "JpVo3seANv0": {
     "title": "Kinship",
@@ -147,7 +162,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Kinship - Cover final.jpg",
-    "driveFileId": "1h94bmviO50PxcQOwj3qV6uOY1aaoiHfB"
+    "driveFileId": "1h94bmviO50PxcQOwj3qV6uOY1aaoiHfB",
+    "small": "assets/artwork/small/drive-1h94bmviO50PxcQOwj3qV6uOY1aaoiHfB-b951e4dc.jpg"
   },
   "Remok-ADVHM": {
     "title": "Ascendant Decade",
@@ -156,7 +172,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Ascendant Decade FINAL FINAL FINAL.jpg",
-    "driveFileId": "1vFxtmmss_DSl1PTbnF9TAW0E8JivUCAu"
+    "driveFileId": "1vFxtmmss_DSl1PTbnF9TAW0E8JivUCAu",
+    "small": "assets/artwork/small/drive-1vFxtmmss_DSl1PTbnF9TAW0E8JivUCAu-42b3acec.jpg"
   },
   "f0JpJon_YqM": {
     "title": "Angry Teenagers",
@@ -165,7 +182,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Angry teenagers new.jpeg",
-    "driveFileId": "1V016dtM5o60T9ltksFG1rypDv_m3zngy"
+    "driveFileId": "1V016dtM5o60T9ltksFG1rypDv_m3zngy",
+    "small": "assets/artwork/small/drive-1V016dtM5o60T9ltksFG1rypDv_m3zngy-d55e152d.jpg"
   },
   "s4lCTG9Pzq4": {
     "title": "Trapwire",
@@ -174,7 +192,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Fill in the blanks - Cover final.jpg",
-    "driveFileId": "1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_"
+    "driveFileId": "1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_",
+    "small": "assets/artwork/small/drive-1KEj6IrB7bsKd82boLg_qwsRp6Eshc3j_-c580da8d.jpg"
   },
   "Ruk54SRuRJg": {
     "title": "Ian Oliver ft. Eastenders - Vino Vino_-_slowed w reverb",
@@ -189,7 +208,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Flesh & Bones Final.jpg",
-    "driveFileId": "1n1qzejr59tcfEnnK8HtBHoSIGUmZZItf"
+    "driveFileId": "1n1qzejr59tcfEnnK8HtBHoSIGUmZZItf",
+    "small": "assets/artwork/small/drive-1n1qzejr59tcfEnnK8HtBHoSIGUmZZItf-8e1b813a.jpg"
   },
   "oasfLfWYgTo": {
     "title": "peacepipe04 - generic indie pop song",
@@ -280,7 +300,8 @@ const artwork = {
     "artwork": "assets/artwork/uzi-boomstick-cover-2026-12.jpg",
     "artworkSource": "Project owner",
     "provider": "Artist-supplied original",
-    "verifiedAt": "2026-10-20"
+    "verifiedAt": "2026-10-20",
+    "small": "assets/artwork/small/uzi-boomstick-cover-2026-12-1e4ffc49.jpg"
   },
   "TXr-XnyhmzQ": {
     "title": "peacepipe04 - a room of tools guided by marked knight",
@@ -313,7 +334,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "NATE.jpg",
-    "driveFileId": "1_Ix5oZevVOQFxgVUrzCRcX6C4TpfRioJ"
+    "driveFileId": "1_Ix5oZevVOQFxgVUrzCRcX6C4TpfRioJ",
+    "small": "assets/artwork/small/drive-1_Ix5oZevVOQFxgVUrzCRcX6C4TpfRioJ-e35f9a46.jpg"
   },
   "XoOoF6o3_wY": {
     "title": "daft punk - technologic (audionerds remix)",
@@ -328,7 +350,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Crossover 1.jpg",
-    "driveFileId": "1MKuYqXp1OtI6z0wyipFkeV5G1vmrkzOb"
+    "driveFileId": "1MKuYqXp1OtI6z0wyipFkeV5G1vmrkzOb",
+    "small": "assets/artwork/small/drive-1MKuYqXp1OtI6z0wyipFkeV5G1vmrkzOb-98d72462.jpg"
   },
   "V0oW0gPL5vo": {
     "title": "Glazed Curd",
@@ -337,7 +360,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Glazed Curd final.jpg",
-    "driveFileId": "1flMkSWSQ3aelRBLG4wx8dLYy4IHT0fwO"
+    "driveFileId": "1flMkSWSQ3aelRBLG4wx8dLYy4IHT0fwO",
+    "small": "assets/artwork/small/drive-1flMkSWSQ3aelRBLG4wx8dLYy4IHT0fwO-3debcc54.jpg"
   },
   "XP1oxENYnQ4": {
     "title": "Disco Mbobulate",
@@ -346,7 +370,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "AKO2T - Cover final.jpg",
-    "driveFileId": "1v_dPMrrXM5N_8bujxLkthgp9RfxxjE6L"
+    "driveFileId": "1v_dPMrrXM5N_8bujxLkthgp9RfxxjE6L",
+    "small": "assets/artwork/small/drive-1v_dPMrrXM5N_8bujxLkthgp9RfxxjE6L-c5cf22cd.jpg"
   },
   "AF9uT6lS8rI": {
     "title": "peacepipe04 - the unalived mouse & the gang of wolves",
@@ -367,7 +392,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "intruder4.jpg",
-    "driveFileId": "1NWPvPGNwCGOV2LpRPuiaT6QiLJ5SPOQJ"
+    "driveFileId": "1NWPvPGNwCGOV2LpRPuiaT6QiLJ5SPOQJ",
+    "small": "assets/artwork/small/drive-1NWPvPGNwCGOV2LpRPuiaT6QiLJ5SPOQJ-122e75a5.jpg"
   },
   "HFJkEa3rylQ": {
     "title": "audionerds - jaeger (1st version)",
@@ -382,7 +408,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Maledict-1.jpg",
-    "driveFileId": "1GlzYGP37D3HBKirw0Mu8NcVHyeqaigg0"
+    "driveFileId": "1GlzYGP37D3HBKirw0Mu8NcVHyeqaigg0",
+    "small": "assets/artwork/small/drive-1GlzYGP37D3HBKirw0Mu8NcVHyeqaigg0-34e786b0.jpg"
   },
   "3ouEy-bigYQ": {
     "title": "atomic punch",
@@ -391,7 +418,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Atomic Punch.jpg",
-    "driveFileId": "1FLyU6cAy7SGzMgdlF8yc_SMU34_jO8SL"
+    "driveFileId": "1FLyU6cAy7SGzMgdlF8yc_SMU34_jO8SL",
+    "small": "assets/artwork/small/drive-1FLyU6cAy7SGzMgdlF8yc_SMU34_jO8SL-9965b380.jpg"
   },
   "MkgNTNv5Bhw": {
     "title": "Soulja boy X piano fantasia - crank that song for Denise mashup",
@@ -412,7 +440,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Hitchhiker1.jpg",
-    "driveFileId": "1zzahfHPn5D3v_fDvodA58T7OImTRw67i"
+    "driveFileId": "1zzahfHPn5D3v_fDvodA58T7OImTRw67i",
+    "small": "assets/artwork/small/drive-1zzahfHPn5D3v_fDvodA58T7OImTRw67i-08351d0b.jpg"
   },
   "up0emSzVhuQ": {
     "title": "epic cheesy toast - art of war (peacepipe04 art of peace recolor)",
@@ -445,7 +474,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "unity.jpg",
-    "driveFileId": "1sj1yaT67aG5nZJSw1e5N6aOCvVUg4hEm"
+    "driveFileId": "1sj1yaT67aG5nZJSw1e5N6aOCvVUg4hEm",
+    "small": "assets/artwork/small/drive-1sj1yaT67aG5nZJSw1e5N6aOCvVUg4hEm-1d1e6582.jpg"
   },
   "COEG8DylnGk": {
     "title": "peacepipe04 - baccpacc",
@@ -478,7 +508,8 @@ const artwork = {
     "provider": "Label-supplied artwork",
     "missing": false,
     "originalArtworkFilename": "Remix - Cover_final.jpg",
-    "driveFileId": "1k_QY8_uy2wbWcshIo39HHFYqtU35KTFp"
+    "driveFileId": "1k_QY8_uy2wbWcshIo39HHFYqtU35KTFp",
+    "small": "assets/artwork/small/drive-1k_QY8_uy2wbWcshIo39HHFYqtU35KTFp-a59636e9.jpg"
   },
   "sf4qEpelhqQ": {
     "title": "sport 🏀🥊",
@@ -599,7 +630,8 @@ const artwork = {
     "artworkSource": "https://drive.google.com/file/d/1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m/view?usp=drivesdk",
     "provider": "Label-supplied artwork",
     "originalArtworkFilename": "wycba new.jpg",
-    "driveFileId": "1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m"
+    "driveFileId": "1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m",
+    "small": "assets/artwork/small/drive-1s_Y1hSJbt79N6VcIhmkG8XMKe8wIzj5m-06098a40.jpg"
   },
   "drive-1rIn_zRT1H1dT9oI2DGNjINC90cq0f38E": {
     "artwork": "assets/artwork/cover-not-on-file.svg",
@@ -720,7 +752,8 @@ const artwork = {
     "artworkSource": "https://drive.google.com/file/d/1TkdGRffIY3YaijkkC4aiPKHXYw_Be8hQ/view?usp=drivesdk",
     "provider": "Label-supplied artwork",
     "originalArtworkFilename": "Decoy Cover 1.jpg",
-    "driveFileId": "1TkdGRffIY3YaijkkC4aiPKHXYw_Be8hQ"
+    "driveFileId": "1TkdGRffIY3YaijkkC4aiPKHXYw_Be8hQ",
+    "small": "assets/artwork/small/drive-1TkdGRffIY3YaijkkC4aiPKHXYw_Be8hQ-78c8bd8b.jpg"
   },
   "drive-1EcHk60ZVhAA2G8q_Gw_ti-8TdKnSeh9b": {
     "artwork": "assets/artwork/cover-not-on-file.svg",
@@ -1142,6 +1175,7 @@ const artwork = {
     "title": "peacepipe04 - War Pipe",
     "artwork": "assets/artwork/board-s2.jpg",
     "artworkSource": "Release board",
-    "provider": "Official release artwork"
+    "provider": "Official release artwork",
+    "small": "assets/artwork/small/board-s2-b94b91f9.jpg"
   }
 };

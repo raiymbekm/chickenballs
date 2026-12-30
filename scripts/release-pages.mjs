@@ -237,8 +237,16 @@ await write('links', head({title: 'Chicken Balls Records: links', description: '
 <ul class="songs" aria-label="Releases">
 ${cards.join('\n')}
 </ul>
-<a class="btn" href="../">Visit our website</a><a class="btn y" href="../discography.html">Explore all our music</a>
+<a class="btn" href="../">Visit our website</a><a class="btn y" href="../discography.html">Music catalogue</a>
 <h2 class="follow">Follow peacepipe04</h2><ul class="services">
 ${Object.entries(PROFILES).map(([key, url]) => `<li><a href="${url}">${icons[key]}${key === 'instagram' ? 'Instagram' : SERVICES.find(s => s[0] === key)[1]}</a></li>`).join('\n')}
 </ul></main></body></html>
+`);
+
+// Search engines: every page of the site, so a new release is listed as soon as it has a page.
+const pages = [['', ''], ['discography.html', ''], ...releases.map(track => [slug(track.title) + '/', track.releaseDate]), ['links/', '']];
+await fs.writeFile(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([page, date]) => `  <url><loc>${SITE}${page}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('\n')}
+</urlset>
 `);

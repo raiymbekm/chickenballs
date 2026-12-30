@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Make sure ImageMagick is there for the web-sized covers
+        run: command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
       - name: Import and verify original MP3 archive
         run: node scripts/import-audio.mjs
       - name: Finalize archive titles and release status
@@ -43,6 +45,11 @@ jobs:
         env:
           CLOUDFLARE_R2_TOKEN: ${{ secrets.CLOUDFLARE_R2_TOKEN }}
         run: node scripts/drive-audio.mjs
+      - name: Send the board's own data to its private database
+        continue-on-error: true
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/board-data.mjs
       - name: Validate and version browser assets
         run: node scripts/version-assets.mjs
       - name: Save refreshed release
@@ -54,7 +61,7 @@ jobs:
         if: steps.save.outputs.publish == 'true'
         run: |
           mkdir _public
-          rsync -a --exclude='*.[wW][aA][vV]' --exclude='.git' --exclude='.github' --exclude='_public' --exclude='scripts' --exclude='assets/audio/drive-archive' --exclude='audio-upload-manifest.json' --exclude='README.md' --exclude='LATEST-RELEASE-SETUP.md' ./ _public/
+          rsync -a --exclude='*.[wW][aA][vV]' --exclude='.git' --exclude='.github' --exclude='_public' --exclude='scripts' --exclude='assets/audio/drive-archive' --exclude='audio-upload-manifest.json' --exclude='README.md' --exclude='*.md' --exclude='*.sql' --exclude='*.csv' --exclude='brand-guide.pdf' --exclude='archive-files.json' --exclude='artwork-imports.json' --exclude='audio-imports.json' --exclude='audio-import-audit.json' --exclude='release-settings.json' --exclude='release-sync-status.json' --exclude='brand-palette.json' --exclude='board/tracks.json' --exclude='board/sync-status.json' --exclude='board/base.json' ./ _public/
       - uses: actions/upload-pages-artifact@v3
         if: steps.save.outputs.publish == 'true'
         with:

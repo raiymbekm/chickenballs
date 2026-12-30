@@ -9,6 +9,7 @@ body:not([data-page=song]) .search input::placeholder{color:#b8bbc4;opacity:1}
 body:not([data-page=song]) .discography-options label{font-size:16px}
 body:not([data-page=song]) .discography-options select{font-size:16px}
 /* Latest release */
+body:not([data-page=song]) #latest-release .latest-copy h3{font:400 clamp(60px,7vw,124px)/.9 'League Gothic',Impact,sans-serif;font-synthesis:none;letter-spacing:0;text-transform:uppercase}
 body:not([data-page=song]) .latest-copy .eyebrow{font-size:18px;letter-spacing:.03em}
 body:not([data-page=song]) .release-details dt{font-size:14px}
 body:not([data-page=song]) .release-details dd{font-size:19px}

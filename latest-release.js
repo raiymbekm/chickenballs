@@ -29,7 +29,7 @@ window.latestRelease = {
   "spotify": "0tcL3xTBLVBBvuswSx0OmJ",
   "spotifyKind": "track",
   "youtube": "1NxO4dKyoPU",
-  "genre": "Jump-up DnB with uptempo hardstyle and an EDM melody",
+  "genre": "Drum & bass",
   "audio": "assets/audio/scheduled/war-pipe.mp3",
   "audioBytes": 8608970,
   "audioBitrateKbps": 320,

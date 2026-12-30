@@ -157,6 +157,14 @@ async function cover(item, spotifyArtwork) {
   return file;
 }
 
+// The board's genre can be a whole sentence; the site shows a short name.
+const GENRES = [[/drum\s*(&|and|n)\s*bass|\bdnb\b|\bd&b\b|jump[- ]?up/i, 'Drum & bass'], [/dubstep|brostep/i, 'Dubstep'], [/hardstyle/i, 'Hardstyle'], [/uk garage|\bukg\b|garage/i, 'UK garage'],
+  [/drumstep/i, 'Drumstep'], [/moombah/i, 'Moombahton'], [/future bass/i, 'Future bass'], [/bass house/i, 'Bass house'], [/electro house/i, 'Electro house'], [/techno/i, 'Techno'], [/trance/i, 'Trance'], [/house/i, 'House'], [/trap/i, 'Trap']];
+function shortGenre(text) {
+  const first = GENRES.map(([pattern, name]) => ({name, index: text.search(pattern)})).filter(g => g.index >= 0).sort((a, b) => a.index - b.index)[0];
+  return text.length <= 24 ? text : first ? first.name : 'Electronic';
+}
+
 // ---- Main ----
 const items = (await boardItems()).filter(item => !item.del && ['scheduled', 'released'].includes(item.kind) &&
   item.t && item.d && item.d <= today && daysSince(item.d) <= 90);
@@ -185,8 +193,7 @@ for (const item of items) {
     const id = found.spotify ? `spotify-${found.spotify.spotify}` : `board-${safe(item.id)}`;
     entry = {title: item.t, id, artist, type: 'Release', releaseStatus: 'official', label: 'Chicken Balls Records',
       releaseDate: item.d, officialReleaseDate: item.d, releaseDateSource: 'Release board', officialReleaseDateSource: 'Release board',
-      description: `${item.t}, the new ${String(item.ep || 'single').toLowerCase() === 'single' ? 'single' : 'release'} from ${artist}, released on Chicken Balls Records.`,
-      descriptionSource: 'Release information'};
+      description: `${item.t}, the new ${String(item.ep || 'single').toLowerCase() === 'single' ? 'single' : 'release'} from ${artist}, released on Chicken Balls Records.`};
     catalog.unshift(entry);
     published.push(item);
   }
@@ -195,7 +202,7 @@ for (const item of items) {
   entry.streamingLinks = links;
   if (found.spotify) Object.assign(entry, {spotify: found.spotify.spotify, spotifyKind: found.spotify.spotifyKind});
   if (found.youtubeMusic && !entry.youtube) entry.youtube = found.youtubeMusic.youtube;
-  if (item.genre && !entry.genre) entry.genre = item.genre;
+  if (item.genre && !entry.genre) entry.genre = shortGenre(String(item.genre).trim());
   const seconds = found.appleMusic?.durationSeconds;
   if (seconds && !entry.duration) Object.assign(entry, {durationSeconds: seconds, duration: `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`});
   if (!entry.audio) {

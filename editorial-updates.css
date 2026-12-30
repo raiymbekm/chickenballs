@@ -25,7 +25,7 @@ body .track-links .catalog-platform:hover{color:var(--green);border-color:var(--
 .release-open{background:transparent;color:inherit;border:1px solid currentColor;padding:8px 12px;font-size:11px;font-weight:600;min-height:34px}
 .release-open:hover{background:var(--purple);color:white;border-color:var(--purple)}
 .artwork-grid .release-card .art-play>span{width:auto;height:auto;padding:9px 12px;font:600 11px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif}
-.release-card.selected-track .art-play{outline:3px solid var(--purple);outline-offset:4px}
+.release-card.selected-track .art-play{outline:3px solid var(--green);outline-offset:4px}
 .release-dialog{position:fixed;width:min(740px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:32px;border:2px solid var(--purple);background:var(--white);color:var(--black);box-shadow:0 24px 90px #0006}
 .release-dialog::backdrop{background:#08060fcc;backdrop-filter:blur(6px)}
 body .release-dialog{background:#15181e;color:var(--white)}
