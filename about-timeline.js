@@ -1,13 +1,16 @@
 // The About us story. index.html holds the text and the track ids of each past year; the label's own
 // releases are added from the catalog, so a new release appears here without editing the page.
 (() => {
+ // Tracks shown with the cover of a longer release that is not in release-groups.js.
+ const PART_OF={'sc-105887583':'Sometimes Evolution Sucks EP'};
  const PIXEL_ROWS=7;let story=null,eras=[];
  const wide=()=>innerWidth>800;
  function cover(track,image,row={}){
+  const note=row.note||PART_OF[track.id];
   const title=window.releaseGroups?.find(group=>group.tracks[0]===track.id)?.title||track.title;
   const when=row.date||new Date(catalogTools.date(track)+'T12:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'});
   const button=document.createElement('button');button.className='about-cover';button.type='button';button.dataset.play=track.id;button.setAttribute('aria-label',`Play ${title}, ${when}`);
-  button.innerHTML=`<time>${escapeHTML(when)}</time><span class="about-cover-art"><img src="${escapeHTML(image)}" alt="" loading="lazy" width="480" height="480"><span aria-hidden="true">${window.platformIcon('play')}</span></span>${escapeHTML(title)}${row.note?`<br>${escapeHTML(row.note)}`:''}`;
+  button.innerHTML=`<time>${escapeHTML(when)}</time><span class="about-cover-art"><img src="${escapeHTML(image)}" alt="" loading="lazy" width="480" height="480"><span aria-hidden="true">${window.platformIcon('play')}</span></span>${escapeHTML(title)}${note?`<br>${escapeHTML(note)}`:''}`;
   return button;
  }
  function mount(){
