@@ -1,12 +1,12 @@
 .discography-page h1{font-family:'League Gothic',Impact,sans-serif;text-transform:uppercase;font-size:clamp(60px,8vw,120px);font-weight:400;line-height:.95;margin:30px 0 20px;overflow-wrap:anywhere}
 .discography-page .section-heading p{font-size:18px;line-height:1.5;max-width:650px}
 .discography-page .archive-heading{justify-content:flex-end;margin:24px 0 0}
-.discography-options{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:end;margin:22px 0}
+.discography-options{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end;margin:22px 0}
 .discography-options label{font:500 13px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;gap:9px}
 .discography-options select{width:100%;min-height:48px;border:1px solid currentColor;padding:12px 36px 12px 14px;font:500 14px 'neue-haas-grotesk-display','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--white);color:var(--black);cursor:pointer}
 .discography-options button{border:1px solid currentColor;padding:14px 16px;min-height:48px;background:transparent;color:inherit;font-size:12px;font-weight:600}
 .discography-options button:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
-.discography-options select:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+.discography-options select:focus-visible{outline:3px solid var(--white);outline-offset:4px}
 body .discography-options select{background:#101318;color:#f7f7f2}
 .track-type{line-height:1.6}.track-type>span{display:block}.track-release-status{font-weight:500}.track-date,.track-length{font-size:12px}
 .artwork-grid .track-type,.track-type{color:#b9bdc5}.load-more[href]{display:table;text-align:center}.load-more[href]:hover{background:var(--purple);border-color:var(--purple);color:#fff}
@@ -15,3 +15,10 @@ header nav a[aria-current="page"]{text-decoration:underline;text-underline-offse
 @media(max-width:900px){.discography-options{grid-template-columns:1fr 1fr}.discography-options button{align-self:end}}
 @media(max-width:550px){.discography-options{grid-template-columns:1fr}.discography-page h1{font-size:60px}.discography-page .section-heading p{font-size:16px}.discography-options select{min-width:0}.discography-page .archive-controls{gap:20px}.discography-page .archive-heading{justify-content:flex-start}}
 
+/* Collections: the main tabs of the catalogue. */
+.collections{display:flex;flex-wrap:wrap;gap:6px clamp(22px,3vw,48px);margin:10px 0 26px}
+.collections button{border:0;border-bottom:4px solid transparent;background:none;color:#b8bbc4;padding:6px 0 8px;font:400 clamp(30px,3vw,46px)/1 'League Gothic',Impact,sans-serif;text-transform:uppercase;cursor:pointer}
+.collections button span{font-size:.55em;vertical-align:.5em;margin-left:.15em}
+.collections button:hover{color:var(--white)}
+.collections button.active{color:var(--white);border-color:var(--green)}
+.archive-note a{color:inherit;text-decoration:underline;text-underline-offset:4px}

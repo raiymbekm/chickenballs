@@ -1,0 +1,263 @@
+{
+ "scheduled": [
+  {
+   "id": "s1",
+   "kind": "scheduled",
+   "t": "Knucke walking",
+   "alts": "Knucke walking / Lamia",
+   "d": "2026-12-16",
+   "au": "../assets/audio/scheduled/knucke-walking.mp3",
+   "a": "Fetch Quest",
+   "genre": "Deep dubstep with a creepy music-box melody",
+   "note": "Change title maybe, or keep the original.\nSpooky artwork.",
+   "checks": [
+    [
+     "Title final",
+     0
+    ],
+    [
+     "Cover art",
+     0
+    ],
+    [
+     "Uploaded to distributor",
+     0
+    ],
+    [
+     "Teaser posted",
+     0
+    ],
+    [
+     "Released",
+     0
+    ],
+    [
+     "Added to chickenballsrecords.com",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "scheduled",
+   "t": "War pipe",
+   "alts": "War pipe / Mastodon / Titanoboa",
+   "d": "2026-12-23",
+   "au": "../assets/audio/scheduled/war-pipe.mp3",
+   "a": "Fetch Quest",
+   "genre": "Jump-up DnB with uptempo hardstyle and an EDM melody",
+   "note": "Change title maybe.\n“War pipe” is more unusual and meme-y.",
+   "checks": [
+    [
+     "Title final",
+     0
+    ],
+    [
+     "Cover art",
+     0
+    ],
+    [
+     "Uploaded to distributor",
+     0
+    ],
+    [
+     "Teaser posted",
+     0
+    ],
+    [
+     "Released",
+     0
+    ],
+    [
+     "Added to chickenballsrecords.com",
+     0
+    ]
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "id": "i-accord-cigar-12-1gqimy0",
+   "t": "Accord cigar 12",
+   "n": "Thumbs up on the board",
+   "tier": "U",
+   "ord": 0
+  },
+  {
+   "id": "i-universe-trumpet-16-w7153k",
+   "t": "Universe trumpet 16",
+   "n": "Thumbs up on the board",
+   "tier": "U",
+   "ord": 1
+  },
+  {
+   "id": "i-calmness-vape-24-13vuh8f",
+   "t": "Calmness vape 24",
+   "n": "Thumbs up on the board",
+   "tier": "U",
+   "ord": 2
+  },
+  {
+   "id": "i-a-toast-with-cheese-8by73m",
+   "t": "A toast with cheese",
+   "n": "“Past lives” EP idea · “Noice”",
+   "tier": "U",
+   "ord": 3
+  },
+  {
+   "id": "i-2-nerds-in-audio-5jn3k6",
+   "t": "2 nerds in audio",
+   "n": "“Past lives” EP idea · “Noice”",
+   "tier": "U",
+   "ord": 4
+  },
+  {
+   "id": "i-fetch-quests-we-did-along-the-way-1j7gzgs",
+   "t": "Fetch quests we did along the way",
+   "n": "“Past lives” EP idea · “Noice”",
+   "tier": "U",
+   "ord": 5
+  },
+  {
+   "id": "i-past-lives-wu7n4w",
+   "t": "Past lives",
+   "n": "EP title idea",
+   "tier": "U",
+   "ord": 6
+  },
+  {
+   "id": "i-meatlick-1mqhg53",
+   "t": "meatlick",
+   "n": "",
+   "tier": "U",
+   "ord": 7
+  },
+  {
+   "id": "i-groin-juice-1i5osv6",
+   "t": "groin juice",
+   "n": "“? xD”",
+   "tier": "U",
+   "ord": 8
+  },
+  {
+   "id": "i-lil-tractor-1rm4i73",
+   "t": "Lil tractor",
+   "n": "",
+   "tier": "U",
+   "ord": 9
+  },
+  {
+   "id": "i-x-u9gpyp",
+   "t": "Танец одного пакета",
+   "n": "Doodle next to it",
+   "tier": "U",
+   "ord": 10
+  },
+  {
+   "id": "i-rnb-swaga-no-67-in-d-minor-1arzwab",
+   "t": "RnB swaga No.67 in D# minor",
+   "n": "Marked “TOP”",
+   "tier": "U",
+   "ord": 11
+  },
+  {
+   "id": "i-gods-prank-1d0ksnu",
+   "t": "Gods prank",
+   "n": "Marked “like”",
+   "tier": "U",
+   "ord": 12
+  },
+  {
+   "id": "i-big-kahuna-hi1ct",
+   "t": "Big kahuna",
+   "n": "“heck yeah”",
+   "tier": "U",
+   "ord": 13
+  },
+  {
+   "id": "i-knucke-walking-407jij",
+   "t": "Knucke walking",
+   "n": "16 Dec single",
+   "tier": "U",
+   "ord": 14
+  },
+  {
+   "id": "i-lamia-4ivyzt",
+   "t": "Lamia",
+   "n": "16 Dec single",
+   "tier": "U",
+   "ord": 15
+  },
+  {
+   "id": "i-war-pipe-bytsst",
+   "t": "War pipe",
+   "n": "23 Dec single · “more unusual and meme-y”",
+   "tier": "U",
+   "ord": 16
+  },
+  {
+   "id": "i-mastodon-9m8vm8",
+   "t": "Mastodon",
+   "n": "23 Dec single",
+   "tier": "U",
+   "ord": 17
+  },
+  {
+   "id": "i-titanoboa-151l2ne",
+   "t": "Titanoboa",
+   "n": "23 Dec single",
+   "tier": "U",
+   "ord": 18
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c-kw-hand",
+   "track": "s1",
+   "title": "Knucke walking",
+   "idea": "Giant knuckle-walking hand on a wind-up music box",
+   "full": "https://api.blueprintstudio.ai/storage/v1/object/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780507020-m7g505.png",
+   "img": "https://api.blueprintstudio.ai/storage/v1/render/image/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780507020-m7g505.png?width=1400&height=1400&quality=80"
+  },
+  {
+   "id": "c-kw-hall",
+   "track": "s1",
+   "title": "Knucke walking",
+   "idea": "Shadow in a midnight toy shop, glowing music box",
+   "full": "https://api.blueprintstudio.ai/storage/v1/object/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780509136-twyt3o.png",
+   "img": "https://api.blueprintstudio.ai/storage/v1/render/image/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780509136-twyt3o.png?width=1400&height=1400&quality=80"
+  },
+  {
+   "id": "c-lamia",
+   "track": "s1",
+   "title": "Lamia",
+   "idea": "Porcelain serpent ballerina on a music box",
+   "full": "https://api.blueprintstudio.ai/storage/v1/object/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780509183-bym1xm.png",
+   "img": "https://api.blueprintstudio.ai/storage/v1/render/image/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780509183-bym1xm.png?width=1400&height=1400&quality=80"
+  },
+  {
+   "id": "c-warpipe",
+   "track": "s2",
+   "title": "War pipe",
+   "idea": "Tank-pipe firing yellow smoke rings",
+   "full": "https://api.blueprintstudio.ai/storage/v1/object/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780506931-2wybym.png",
+   "img": "https://api.blueprintstudio.ai/storage/v1/render/image/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780506931-2wybym.png?width=1400&height=1400&quality=80"
+  },
+  {
+   "id": "c-mastodon",
+   "track": "s2",
+   "title": "Mastodon",
+   "idea": "Charging mastodon in rave shades",
+   "full": "https://api.blueprintstudio.ai/storage/v1/object/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780506995-09nha1.png",
+   "img": "https://api.blueprintstudio.ai/storage/v1/render/image/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780506995-09nha1.png?width=1400&height=1400&quality=80"
+  },
+  {
+   "id": "c-titanoboa",
+   "track": "s2",
+   "title": "Titanoboa",
+   "idea": "Giant snake coiled round a sound system",
+   "full": "https://api.blueprintstudio.ai/storage/v1/object/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780509155-3t6dpg.png",
+   "img": "https://api.blueprintstudio.ai/storage/v1/render/image/public/asset-generator/838d0c70-8f17-461a-9cbd-3d78e0a3afc5/1796780509155-3t6dpg.png?width=1400&height=1400&quality=80"
+  }
+ ]
+}

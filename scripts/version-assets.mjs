@@ -20,6 +20,8 @@ async function replaceAsync(text, expression, replacement) {
   }
   return text;
 }
+// Web-sized covers first: they change artwork.js, which is versioned below.
+await (await import('./covers.mjs')).shrinkCovers();
 for (const name of await readdir(root)) {
   if (!name.endsWith('.css')) continue;
   const file = path.join(root, name);

@@ -8,7 +8,7 @@ function iconButton(className,name,label,pressed){return '<button class="'+class
 const toolbar=document.createElement('div');toolbar.className='player-toolbar';toolbar.innerHTML=iconButton('player-grip','drag','Move player. Drag or use arrow keys.')+'<span class="minimized-title"></span>'+'<div class="player-view-buttons">'+iconButton('minimize-player','minimize','Minimize player')+'</div>';musicPanel.prepend(toolbar);
 const transport=document.createElement('div');transport.className='player-transport';transport.innerHTML='<div class="transport-main">'+iconButton('transport-prev','prev','Previous song')+iconButton('transport-play','play','Play current song')+iconButton('transport-next','next','Next song')+'</div><div class="queue-options">'+iconButton('shuffle-toggle','shuffle','Shuffle',false)+iconButton('autoplay-toggle','autoplay','Autoplay',true)+iconButton('repeat-toggle','repeat','Repeat: off',false)+'</div>';musicPanel.append(transport);
 const playButton=transport.querySelector('.transport-play');
-for(const [mode,button] of Object.entries(modeButtons)){button.innerHTML=playerIcon(mode);button.setAttribute('aria-label',mode.toUpperCase());button.title=mode==='audio'?'Saved archive audio':mode;}
+for(const [mode,button] of Object.entries(modeButtons)){button.innerHTML=playerIcon(mode);button.setAttribute('aria-label',mode.toUpperCase());button.title=mode==='audio'?'Play from this website':mode;}
 const originalButton=document.getElementById('original-track');originalButton.innerHTML=playerIcon('external');originalButton.setAttribute('aria-label','Open original track');originalButton.title='Open original track';
 let minimized=true,playerMotion=null;
 const minimizeButton=toolbar.querySelector('.minimize-player');
@@ -77,11 +77,47 @@ playButton.addEventListener('click',()=>{const audio=playerScreen.querySelector(
 function syncTransport(){
  toolbar.querySelector('.minimized-title').textContent=currentTrack.title;
  const limited=playerMode==='spotify';transport.querySelectorAll('.autoplay-toggle,.repeat-toggle').forEach(b=>{b.disabled=limited;b.title=limited?'Spotify controls playback inside its embedded player.':'';});
- if(limited){playButton.innerHTML=playerIcon('play');playButton.setAttribute('aria-label','Use Spotify player controls');return;}
+ if(limited){markPlayButtons(false);playButton.innerHTML=playerIcon('play');playButton.setAttribute('aria-label','Use Spotify player controls');return;}
  if(playerMode==='soundcloud'&&window.soundcloudWidget){const widget=window.soundcloudWidget;widget.isPaused(paused=>{if(widget===window.soundcloudWidget)setPlayLabel(!paused);});return;}
  const audio=playerScreen.querySelector('audio');setPlayLabel(audio?!audio.paused:playerMode==='youtube'&&youtubeReady&&youtubePlayer?.getPlayerState()===1);
 }
-function setPlayLabel(playing){playButton.innerHTML=playerIcon(playing?'pause':'play');playButton.title=playing?'Pause current song':'Play current song';playButton.setAttribute('aria-label',playing?'Pause current song':'Play current song');}
+// Pauses or resumes the song in the player; false when only its embedded player can do that.
+window.toggleCurrentTrack=()=>{
+ if(playerMode==='youtube'?!youtubeReady:playerMode==='soundcloud'?!window.soundcloudWidget:playerMode!=='audio')return false;
+ playButton.click();return true;
+};
+// Play buttons on cards, in lists and in the timeline show a pause icon while their song plays.
+function markPlayButtons(playing){
+ document.querySelectorAll('[data-play]').forEach(button=>{
+  const on=playing&&button.dataset.play===currentTrack.id;
+  if(on===button.classList.contains('is-playing'))return;
+  button.classList.toggle('is-playing',on);
+  const label=button.getAttribute('aria-label');
+  if(on&&label){button.dataset.playLabel=label;button.setAttribute('aria-label',label.replace(/^(Play|Listen to)\b/,'Pause'));}
+  else if(button.dataset.playLabel)button.setAttribute('aria-label',button.dataset.playLabel);
+  const icon=button.querySelector('svg');if(icon)icon.outerHTML=playerIcon(on?'pause':'play');
+  if(button.matches('.track-play'))button.textContent=on?'PAUSE':'PLAY';
+  if(button.matches('.release-play'))button.lastChild.textContent=on?'PAUSE':'PLAY THE RELEASE';
+ });
+}
+// The minimized player sits in the header. Once music has been started it follows the reader:
+// when the header scrolls away, it moves to the bottom of the screen.
+let hasPlayed=false,headerVisible=true;
+function pinPlayer(){
+ const pinned=hasPlayed&&!headerVisible;if(pinned===musicPanel.classList.contains('is-pinned'))return;
+ musicPanel.classList.toggle('is-pinned',pinned);dockMiniPlayer();
+ if(minimized&&pinned&&!matchMedia('(prefers-reduced-motion:reduce)').matches)musicPanel.animate([{transform:'translateY(90px)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.22,.8,.25,1)'});
+ window.dispatchEvent(new Event('playerpin'));
+}
+if(document.querySelector('header'))new IntersectionObserver(([entry])=>{headerVisible=entry.isIntersecting;pinPlayer();}).observe(document.querySelector('header'));
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||minimized||event.defaultPrevented||document.querySelector('dialog[open]'))return;
+ minimizeButton.click();
+});
+window.addEventListener('pagenavigate',()=>setTimeout(syncTransport));
+function setPlayLabel(playing){
+ if(playing&&!hasPlayed){hasPlayed=true;document.body.classList.add('has-played');pinPlayer();}
+ markPlayButtons(playing);playButton.innerHTML=playerIcon(playing?'pause':'play');playButton.title=playing?'Pause current song':'Play current song';playButton.setAttribute('aria-label',playing?'Pause current song':'Play current song');}
 window.syncPlayerTransport=syncTransport;musicPanel.addEventListener('play',syncTransport,true);musicPanel.addEventListener('pause',syncTransport,true);musicPanel.addEventListener('ended',syncTransport,true);new MutationObserver(syncTransport).observe(playerStatus,{childList:true,characterData:true,subtree:true});
 search.addEventListener('input',()=>{shuffleBag=[];shuffleCycleStarted=false;});document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{shuffleBag=[];shuffleCycleStarted=false;}));
 keepPlayerFloating();syncTransport();

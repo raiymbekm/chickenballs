@@ -3,7 +3,7 @@
  const open=document.createElement('button');open.type='button';open.className='player-artwork-open';
  const thumbnail=document.createElement('img');thumbnail.alt='';open.append(thumbnail);panel.append(open);
  function update(){
-  const cover=artwork[currentTrack.id];thumbnail.src=cover?.artwork||'assets/chicken-balls-logo-purple.svg';
+  thumbnail.src=catalogTools.cover(currentTrack.id);
   open.setAttribute('aria-label','View artwork for '+currentTrack.title);
   open.title='View and zoom artwork';
  }
@@ -12,9 +12,9 @@
   document.getElementById('artwork-dialog')?.close();
   const dialog=document.createElement('dialog');dialog.id='artwork-dialog';dialog.className='artwork-dialog';dialog.setAttribute('aria-labelledby','artwork-caption');
   dialog.innerHTML='<div class="artwork-dialog-toolbar"><button type="button" class="artwork-zoom-out" aria-label="Zoom out">−</button><span class="artwork-zoom-level" aria-live="polite">100%</span><button type="button" class="artwork-zoom-in" aria-label="Zoom in">+</button><button type="button" class="artwork-reset" aria-label="Reset artwork zoom">↺</button><button type="button" class="artwork-close" aria-label="Close artwork" autofocus>×</button></div><div class="artwork-viewport" tabindex="0" aria-label="Artwork. Use the zoom buttons or plus and minus keys to zoom."><div class="artwork-canvas"><img draggable="false"></div></div><h2 class="artwork-caption" id="artwork-caption"></h2><p class="artwork-credit"></p>';
-  const image=dialog.querySelector('img');image.src=thumbnail.src;image.alt='Cover artwork for '+currentTrack.title;
+  const image=dialog.querySelector('img');image.src=artwork[currentTrack.id]?.artwork||thumbnail.src;image.alt='Cover artwork for '+currentTrack.title;
   dialog.querySelector('.artwork-caption').textContent=currentTrack.title;
-  dialog.querySelector('.artwork-credit').textContent=currentTrack.credit||currentTrack.artist;
+  dialog.querySelector('.artwork-credit').textContent=catalogTools.artist(currentTrack);
   const viewport=dialog.querySelector('.artwork-viewport'),canvas=dialog.querySelector('.artwork-canvas');let zoom=1;
   function setZoom(value){
    zoom=Math.max(1,Math.min(4,value));canvas.style.width=zoom*100+'%';canvas.style.height=zoom*100+'%';

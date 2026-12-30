@@ -1,6 +1,6 @@
 -- CBR Release Tracker — database setup for Supabase.
 -- Run once: Supabase dashboard → SQL Editor → New query → paste all of this → Run.
--- Before running, put Adli's real email in the members list at the bottom.
+-- Before running, put both members' emails in the list at the bottom. Never commit them: this repository is public.
 
 -- Who may use the board, and which colour/name each email gets.
 create table if not exists public.members (
@@ -63,6 +63,6 @@ create policy "members upload covers" on storage.objects
 
 -- The two members. Emails must be lowercase.
 insert into public.members (email, handle) values
-  ('raiymbek.m@gmail.com', 'raim'),
+  ('RAIM-EMAIL-HERE',      'raim'),
   ('ADLI-EMAIL-HERE',      'adli')
 on conflict (email) do update set handle = excluded.handle;
