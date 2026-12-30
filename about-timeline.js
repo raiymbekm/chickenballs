@@ -2,7 +2,7 @@
 // releases are added from the catalog, so a new release appears here without editing the page.
 (() => {
  // Tracks shown with the cover of a longer release that is not in release-groups.js.
- const PART_OF={'sc-105887583':'Sometimes Evolution Sucks EP'};
+ const PART_OF={'sc-105887583':'Sometimes Evolution Sucks EP','drive-0B6qg46ChnRO7MjBra1pOeVVjNDg':'EP'};
  const PIXEL_ROWS=7;let story=null,eras=[],years=null;
  const wide=()=>innerWidth>800;
  function cover(track,image,row={}){

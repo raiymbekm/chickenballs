@@ -639,9 +639,8 @@ const artwork = {
     "missing": true
   },
   "drive-0B6qg46ChnRO7MjBra1pOeVVjNDg": {
-    "artwork": "assets/artwork/cover-not-on-file.svg",
-    "source": "https://drive.google.com/file/d/0B6qg46ChnRO7MjBra1pOeVVjNDg/view?usp=drivesdk&resourcekey=0-5ns2yGpwkdGzEsHu2MGChg",
-    "missing": true
+    "artwork": "assets/artwork/sc-105887583.jpg",
+    "source": "https://drive.google.com/file/d/0B6qg46ChnRO7MjBra1pOeVVjNDg/view?usp=drivesdk&resourcekey=0-5ns2yGpwkdGzEsHu2MGChg"
   },
   "drive-0B6qg46ChnRO7MkQyczU2TUVWUjg": {
     "artwork": "assets/artwork/cover-not-on-file.svg",
