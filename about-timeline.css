@@ -1,7 +1,7 @@
 /* About us: a color block for each member, then one color block per era with dated covers. */
 .about{padding-top:clamp(56px,6vw,90px);--about-gutter:max(4%,calc((100vw - 1500px)/2))}
 .about h2,.about h3,.about h4,.about-year,.about-era-name{font-family:'League Gothic',Impact,sans-serif;font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:0;line-height:.95;margin:0}
-.about p{margin:0;font-size:20px;line-height:1.55;letter-spacing:.018em}
+.about p{margin:0;font-size:20px;font-weight:400;line-height:1.55;letter-spacing:.018em}
 .about-green{background-color:var(--green);color:var(--black)}
 .about-white{background:var(--white);color:var(--black)}
 .about-yellow{background-color:#ffc42e;color:var(--black)}
@@ -18,7 +18,7 @@
 .about-members article{display:flex;flex-direction:column;min-width:0;padding:clamp(24px,3vw,44px)}
 .about-members h3{font-size:clamp(64px,8.4vw,132px);margin-bottom:10px}
 .about .about-name{font-size:clamp(22px,2vw,28px);font-weight:600;line-height:1.3;letter-spacing:0}
-.about .about-role{font-size:17px;line-height:1.4;margin:2px 0 24px}
+.about .about-role{font-weight:500;font-size:17px;line-height:1.4;margin:2px 0 24px}
 .about-bio{max-width:520px}
 .about-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:30px}
 .about-links a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 15px;border:2px solid;color:inherit;text-decoration:none;font-size:16px;font-weight:600}
@@ -37,7 +37,7 @@
 .about-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
 .about-covers:not(:first-child),.about-rows>div:not(.about-covers)>.about-covers+.about-covers{margin-top:56px}
 .about-cover{display:block;align-self:start;width:100%;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-size:17px;line-height:1.3;text-align:left;cursor:pointer;overflow-wrap:anywhere}
-.about-cover time{display:block;font-size:18px;font-weight:600;margin-bottom:9px}
+.about-cover time{display:block;font-size:18px;font-weight:700;margin-bottom:9px}
 .about-cover-art{position:relative;display:block;margin-bottom:9px}
 .about-cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .about-cover-art>span{position:absolute;left:0;bottom:0;display:grid;place-items:center;width:32px;height:32px;background:var(--black);color:var(--white)}
