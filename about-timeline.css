@@ -1,13 +1,13 @@
-/* About us: a color block for each member, then a story whose pinned year and color change as you scroll. */
+/* About us: a color block for each member, then one color block per era with dated covers. */
 .about{padding-top:clamp(56px,6vw,90px);--about-gutter:max(4%,calc((100vw - 1500px)/2))}
 .about h2,.about h3,.about h4,.about-year,.about-era-name{font-family:'League Gothic',Impact,sans-serif;font-weight:400;font-synthesis:none;text-transform:uppercase;letter-spacing:0;line-height:.95;margin:0}
 .about p{margin:0;font-size:20px;line-height:1.55;letter-spacing:.018em}
-.about-green{background:var(--green);color:var(--black)}
+.about-green{background-color:var(--green);color:var(--black)}
 .about-white{background:var(--white);color:var(--black)}
-.about-yellow{background:#ffc42e;color:var(--black)}
-.about-red{background:#f94a40;color:var(--black)}
-.about-blue{background:#2563eb;color:var(--white)}
-.about-purple{background:var(--purple);color:var(--white)}
+.about-yellow{background-color:#ffc42e;color:var(--black)}
+.about-red{background-color:#f94a40;color:var(--black)}
+.about-blue{background-color:#2563eb;color:var(--white)}
+.about-purple{background-color:var(--purple);color:var(--white)}
 .about :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 .about-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;padding:0 var(--about-gutter);margin-bottom:clamp(28px,3.4vw,48px)}
@@ -25,40 +25,42 @@
 .about-links a:hover{background:var(--black);border-color:var(--black);color:var(--white)}
 .about-links svg{width:19px;height:19px;fill:currentColor}
 
-.about-story{display:grid;grid-template-columns:44% minmax(0,1fr);margin-top:clamp(56px,6vw,90px)}
-.about-now{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:26px;padding:calc(44px + var(--player-top,0px)) 20px calc(44px + var(--player-bottom,0px)) var(--about-gutter)}
-.about-year{font-size:min(27vw,62vh,430px);line-height:.8}
-.about-era-name{font-size:clamp(44px,4.6vw,76px)}
-.about-progress{display:flex;gap:5px;margin-top:auto}
-.about-progress i{flex:1;max-width:26px;height:14px;border:2px solid}
-.about-progress i.is-past{background:currentColor}
-.about-eras{min-width:0;padding-right:var(--about-gutter)}
-.about-era{padding:9vh 0}
-.about-era>p{max-width:620px;margin-bottom:60px}
-/* The pinned year already shows this; it stays for screen readers and when scripts are off. */
-.about-story.is-live h4{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.about-story:not(.is-live) h4{font-size:60px;margin-bottom:18px}
-.about-story:not(.is-live) .about-now{visibility:hidden}
-.about-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:56px}
-.about-cover{display:block;width:100%;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.3;text-align:left;cursor:pointer;overflow-wrap:anywhere}
-.about-cover-art{position:relative;display:block;margin-bottom:8px}
+/* Each era: year, name and text stay pinned on the left while its covers scroll on the right. */
+.about-story{margin-top:clamp(56px,6vw,90px);overflow-x:clip;--about-pixel:40px}
+.about-era{position:relative;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);column-gap:clamp(40px,5vw,96px);min-height:100vh;padding:0 var(--about-gutter)}
+.about-era:not(:last-child){padding-bottom:calc(var(--about-pixel)*7)}
+.about-side{position:sticky;top:var(--about-side-top,0px);align-self:start;min-width:0;padding:64px 0}
+.about-year{font-size:clamp(120px,min(15vw,30vh),250px);line-height:.8;margin:0 0 26px -.02em}
+.about h4{font-size:clamp(44px,4vw,68px);margin-bottom:20px}
+.about-side p{max-width:540px}
+.about-rows{min-width:0;padding:64px 0 90px}
+.about-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.about-covers:not(:first-child),.about-rows>div:not(.about-covers)>.about-covers+.about-covers{margin-top:56px}
+.about-cover{display:block;align-self:start;width:100%;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-size:17px;line-height:1.3;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.about-cover time{display:block;font-size:18px;font-weight:600;margin-bottom:9px}
+.about-cover-art{position:relative;display:block;margin-bottom:9px}
 .about-cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.about-cover-art>span{position:absolute;left:0;bottom:0;display:grid;place-items:center;width:44px;height:44px;background:var(--black);color:var(--white)}
-.about-cover-art>span svg{width:20px;height:20px;fill:currentColor}
+.about-cover-art>span{position:absolute;left:0;bottom:0;display:grid;place-items:center;width:32px;height:32px;background:var(--black);color:var(--white)}
+.about-cover-art>span svg{width:16px;height:16px;fill:currentColor}
 .about-cover:is(:hover,:focus-visible) .about-cover-art>span{background:var(--white);color:var(--black)}
+/* The next era's color builds up in squares over the end of the one before it (drawn by about-timeline.js). */
+.about-pixels{position:absolute;left:0;bottom:100%;height:calc(var(--about-pixel)*7);image-rendering:pixelated;pointer-events:none}
+@media(min-width:1100px){.about-covers{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 @media(max-width:800px){
  .about p{font-size:19px}
  .about-heading{flex-direction:column;align-items:flex-start}
  .about-members{grid-template-columns:1fr}
- .about-story{display:block}
- .about-now{z-index:3;height:auto;background:inherit;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:end;padding:calc(14px + var(--player-top,0px)) var(--about-gutter) 12px}
- .about-year{font-size:104px}
- .about-era-name{font-size:38px}
- .about-progress{grid-column:1/-1;margin:0}
- .about-progress i{max-width:none;height:10px}
- .about-eras{padding:0 var(--about-gutter)}
- .about-era{padding:40px 0}
- .about-era>p{margin-bottom:36px}
- .about-covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:36px}
+ .about-story{--about-pixel:24px}
+ .about-era{display:block}
+ .about-side{display:contents}
+ .about-top{position:sticky;top:0;z-index:2;display:flex;align-items:flex-end;gap:16px;margin:0 calc(var(--about-gutter)*-1);padding:16px var(--about-gutter) 14px}
+ .about-yellow .about-top{background:#ffc42e}.about-red .about-top{background:#f94a40}.about-blue .about-top{background:#2563eb}.about-green .about-top{background:var(--green)}.about-purple .about-top{background:var(--purple)}
+ .about-year{font-size:84px;margin:0}
+ .about h4{font-size:36px;margin:0}
+ .about-side p{max-width:none;padding:18px 0 40px}
+ .about-rows{padding:0 0 60px}
+ .about-covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+ .about-covers:not(:first-child),.about-rows>div:not(.about-covers)>.about-covers+.about-covers{margin-top:40px}
+ .about-cover time{font-size:17px}
 }

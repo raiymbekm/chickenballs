@@ -22,8 +22,10 @@
    const music=document.querySelector('header nav a');music.toggleAttribute('aria-current',page==='discography');if(page==='discography')music.setAttribute('aria-current','page');
    document.querySelector('header nav a:nth-child(2)').href='index.html#people';
    window.mountCatalog();window.renderFeaturedRelease();window.renderFeaturedStreamingLinks();updateTrackDetails();
-   document.getElementById('navigation-status')?.remove();scrollPage(url,y);
+   document.getElementById('navigation-status')?.remove();
    window.dispatchEvent(new Event('pagenavigate'));
+   // Scroll last: the listeners above change the height of the page.
+   scrollPage(url,y);
   }catch(error){if(sequence!==pending)return;let status=document.getElementById('navigation-status');if(!status){status=document.createElement('p');status.id='navigation-status';status.setAttribute('role','alert');document.querySelector('main').prepend(status);}status.textContent='This page could not load. Please try the link again. Your music is still playing.';}
  }
  document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;const url=new URL(link.href);if(!supported(url))return;if(url.pathname===location.pathname&&url.hash)return;event.preventDefault();navigate(url);});
