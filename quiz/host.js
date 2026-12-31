@@ -216,6 +216,7 @@ function drawQ() {
   if (q.dataset.key !== key || q.hidden) {
     q.dataset.key = key; q.className = `q k${c}`; q.hidden = false;
     q.innerHTML = `<div class="qh"><span>${esc(Q.cat)}</span><b>${num(Q.value)}</b></div><div class="qb ${Object.keys(Q.media)[0] || (Q.text.length > 62 ? 'txt long' : 'txt')}">${media(Q.media)}<div class="qt"><p class="ask">${esc(Q.text)}</p><div class="ans" hidden></div></div></div><div class="st"></div>`;
+    const im = q.querySelector('.ph img'); if (im) im.onerror = () => { im.closest('.ph').classList.add('noimg'); im.remove(); };
     const t = document.querySelector(`.tile[data-c="${c}"][data-i="${i}"]`)?.getBoundingClientRect();
     if (t && !calm) q.animate([{ clipPath: `inset(${t.top}px ${innerWidth - t.right}px ${innerHeight - t.bottom}px ${t.left}px)` }, { clipPath: 'inset(0)' }], { duration: 480, easing: 'cubic-bezier(.7,0,.2,1)' });
   }

@@ -72,6 +72,7 @@ button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visi
 .ans small{display:block;color:var(--y);font-size:1.1vw}.ans strong{display:block;font:800 min(3.5vw,7vh)/1.12 Unbounded;overflow-wrap:break-word}.img .ans strong,.map .ans strong,.roles .ans strong{font-size:min(2.6vw,6vh)}.ans em{font-style:normal;font-size:1.3vw;color:#cfe0d6}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .ph{height:min(100%,58vh);min-height:0;position:relative}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--cream);font-weight:700;font-size:1.6vw;padding:.3em .8em}
+.noimg{background:var(--t);display:grid;place-items:center}.noimg figcaption{position:static!important;background:none!important;color:var(--i)!important;font:900 5vw Unbounded!important}
 .mp2{height:100%;min-height:0;display:grid;place-items:center}.mp2 svg{width:100%;height:56vh}.mp2 path{fill:var(--i)}
 .em{display:flex;justify-content:center;gap:2vw;font-size:min(12vw,25vh);line-height:1.1}
 .ro{list-style:none;display:grid;gap:1.4vh}.ro li{background:var(--t);font:700 min(2.5vw,5.4vh)/1.2 Unbounded;padding:.65em .8em}
