@@ -5,7 +5,7 @@ const local = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLS
 const RELAYS = local ? local.split(',') : [
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
-  'wss://mqtt.eclipseprojects.io:443/mqtt',
+  'wss://broker-cn.emqx.io:8084/mqtt',
 ];
 const ROOT = 'cbr-mandariny-2027';
 export const rid = (n = 10) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
