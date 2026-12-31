@@ -1,16 +1,16 @@
-import { STEPS, cats, question, value } from './questions.js?v=3';
-import { Net, rid } from './net.js?v=3';
-import { color, esc, num, signed, store, mandarin, keepAwake } from './shared.js?v=3';
+import { STEPS, cats, question, value } from './questions.js?v=4';
+import { Net, rid } from './net.js?v=4';
+import { color, esc, num, signed, store, mandarin, keepAwake } from './shared.js?v=4';
 
 const KEY = 'mandariny-me';
-let root, me, net, S = null, links = 0, joined = false, off = null, rtt = 1e9, pressed = -1, fouled = '', readAt = 0, tries = 0, pingT, joinT, lastAt = 0, showed = '';
+let root, me, net, S = null, links = 0, joined = false, off = null, rtt = 1e9, pressed = -1, tries = 0, pingT, joinT, lastAt = 0, showed = '';
 export const savedMe = () => { const m = store.get(KEY); return m && Date.now() - m.ts < 10 * 36e5 ? m : null; };
 export const forget = () => { const m = store.get(KEY); if (m) store.set(KEY, { ...m, on: false }); };
 
 export function startPhone(el, { name, code, role }, fresh, onFail) {
   root = el; document.body.className = 'ph-body';
   const old = store.get(KEY); me = { id: old?.id || rid(12), name, code, role, on: true, ts: Date.now() }; store.set(KEY, me);
-  S = null; joined = false; off = null; rtt = 1e9; tries = 0; pressed = -1; fouled = ''; showed = '';
+  S = null; joined = false; off = null; rtt = 1e9; tries = 0; pressed = -1; showed = '';
   net?.end(); net = new Net(code, 'p', onMsg, n => { links = n; draw(); });
   const hello = f => net.send({ t: 'j', p: me.id, n: me.name, role: me.role, v: 3, ...(f ? { fresh: 1 } : {}) });
   net.onup = () => { hello(fresh && !joined); ping(); };
@@ -27,7 +27,6 @@ export function startPhone(el, { name, code, role }, fresh, onFail) {
   setInterval(draw, 1500); draw();
 }
 const ping = () => net.send({ t: 'i', p: me.id, c: Date.now() });
-const qkey = s => s?.cur ? `${s.rd}.${s.cur.join('.')}` : '';
 const mine = () => S?.pl.find(p => p[0] === me.id);
 
 function onMsg(m) {
@@ -35,8 +34,6 @@ function onMsg(m) {
   if (m.t !== 's' || !Array.isArray(m.pl)) return;
   if (S && S.sid === m.sid && m.v < S.v) return;
   const prev = S; S = m; lastAt = Date.now();
-  if (m.sub === 'read' && (prev?.sub !== 'read' || qkey(prev) !== qkey(m))) { readAt = Date.now(); fouled = ''; }
-  if (prev?.fs?.includes(me.id) && !m.fs?.includes(me.id)) fouled = '';   // ведущий простил
   if (m.ko?.includes(me.id) && joined) { net.end(); clearInterval(joinT); clearInterval(pingT); forget(); return location.replace(location.pathname + location.search); }
   joined = me.role === 'host' ? m.hid === me.id : !!mine();
   if (m.last?.id === me.id && JSON.stringify(m.last) !== JSON.stringify(prev?.last)) navigator.vibrate?.(m.last.d > 0 ? [60, 50, 60, 50, 140] : [300]);
@@ -44,15 +41,7 @@ function onMsg(m) {
   if (m.buzz === me.id && prev?.buzz !== me.id) navigator.vibrate?.([90, 40, 90]);
   draw();
 }
-// Нажал до сигнала: вопрос пропускается. Первые 0,35 с после открытия вопроса не считаем, это случайные касания
-function foul(e) {
-  const u = qkey(S); if (fouled === u || Date.now() - readAt < 350) return;
-  e.preventDefault(); fouled = u; const msg = { t: 'e', p: me.id, u, ...(off === null ? {} : { at: Math.round(Date.now() + off) }) };
-  net.send(msg); navigator.vibrate?.([220, 60, 220]); draw();
-  for (const t of [250, 600, 1100, 1800]) setTimeout(() => { if (fouled === u && qkey(S) === u && !S.lock.includes(me.id) && S.buzz !== me.id) net.send({ ...msg }); }, t);
-}
 function down(e) {
-  if (e.target.closest('.buzz') && me.role !== 'host' && S?.ph === 'q' && S.sub === 'read' && !S.lock.includes(me.id)) return foul(e);
   if (!e.target.closest('.buzz') || me.role === 'host' || !S || S.sub !== 'armed' || S.lock.includes(me.id) || pressed === S.qk) return;
   e.preventDefault(); pressed = S.qk;
   const msg = { t: 'b', p: me.id, k: S.qk, ...(off === null ? {} : { at: Math.round(Date.now() + off) }) }, k = S.qk;
@@ -84,9 +73,8 @@ function player(lost) {
   else if (S.ph === 'board') { if (S.pick === me.id) { cls = 'pick'; a = 'Ваш выбор'; b = 'Назовите тему и очки'; } }
   else if (S.sub === 'buzzed') { if (S.buzz === me.id) { cls = 'win'; a = 'Отвечайте!'; b = 'Ваша кнопка была первой'; } else { a = who ? who[1] : ''; b = 'отвечает'; } }
   else if (S.sub === 'done') { if (L?.id === me.id) { cls = L.d > 0 ? 'win' : 'bad'; a = signed(L.d); } else a = 'Ждём вопрос'; }
-  else if (S.fs?.includes(me.id) || (S.sub === 'read' && fouled === qkey(S))) { cls = 'foul'; a = 'Рано!'; b = 'Вы пропускаете этот вопрос'; }
   else if (lk) { cls = L?.id === me.id ? 'bad' : 'idle'; a = L?.id === me.id ? signed(L.d) : 'Ждём'; b = 'Теперь отвечают другие'; }
-  else if (S.sub === 'read' || S.sub === 'pause') { cls = 'ready'; a = 'Не жмите'; b = 'Ждите, пока кнопка загорится'; }
+  else if (S.sub === 'read' || S.sub === 'pause') { cls = 'ready'; a = 'Готовьтесь'; b = 'Кнопка сейчас откроется'; }
   else if (S.sub === 'armed') { if (pressed === S.qk) { cls = 'sent'; a = 'Нажато'; } else { cls = 'live'; a = 'ЖМИ'; } }
   return top(p[1], p[2], c, lost) + `<button class="buzz ${cls}" style="--c:${c}">${mandarin()}<span class="lab"><b>${esc(a)}</b>${b ? `<i>${esc(b)}</i>` : ''}</span></button>`;
 }
@@ -99,6 +87,6 @@ function remote(lost) {
       ${done ? `<button class="ok" data-a="next">${S.rd + 1 < STEPS.length ? 'Следующий раунд' : 'Показать победителей'}</button>` : ''}<button data-a="undo">Отменить последнее действие</button></div>`; }
   const Q = question(S.deck, S.rd, ...S.cur);
   return hd + `<div class="rem qv"><p class="hint">${esc(Q.cat)}, ${num(Q.value)}</p><h2>${esc(Q.text)}</h2>${Q.media.word || Q.media.name || Q.media.roles || Q.media.emoji ? `<p class="hint">${esc(Q.media.word || Q.media.name || (Q.media.roles || Q.media.emoji).join(', '))}</p>` : ''}<div class="sec"><small>Ответ</small><strong>${esc(Q.answer)}</strong>${Q.note ? `<em>${esc(Q.note)}</em>` : ''}</div>
-    ${S.sub === 'buzzed' && who ? `<div class="now" style="--c:${color(who[3])}">${esc(who[1])}</div><div class="two"><button class="ok" data-a="right">Верно ${signed(Q.value)}</button><button class="no" data-a="wrong">Неверно ${signed(-Q.value)}</button></div>` : `<p class="hint">${{ read: 'Игроки читают, нажимать рано', armed: 'Кнопки открыты, ждём', pause: 'Неверно, кнопки сейчас откроются', over: 'Никто не угадал', done: 'Вопрос сыгран' }[S.sub] || ''}</p>`}
+    ${S.sub === 'buzzed' && who ? `<div class="now" style="--c:${color(who[3])}">${esc(who[1])}</div><div class="two"><button class="ok" data-a="right">Верно ${signed(Q.value)}</button><button class="no" data-a="wrong">Неверно ${signed(-Q.value)}</button></div>` : `<p class="hint">${{ read: 'Игроки читают вопрос', armed: 'Кнопки открыты, ждём', pause: 'Неверно, кнопки сейчас откроются', over: 'Никто не угадал', done: 'Вопрос сыгран' }[S.sub] || ''}</p>`}
     ${S.sub === 'read' ? '<button data-a="arm">Открыть кнопки сейчас</button>' : ''}${S.rev ? '' : '<button data-a="reveal">Показать ответ на экране</button>'}${S.sub === 'done' ? '<button class="ok" data-a="back">К таблице</button>' : ''}<button data-a="undo">Отменить последнее действие</button></div>`;
 }

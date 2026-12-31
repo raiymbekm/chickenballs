@@ -1,9 +1,9 @@
-import { STEPS, CLASSIC, cats, needs, draw as drawDeck, question, value } from './questions.js?v=3';
-import { MAPS } from './maps.js?v=3';
-import { Net, rid } from './net.js?v=3';
-import { color, esc, num, signed, plural, store, mandarin, keepAwake } from './shared.js?v=3';
-import { play, setSound, unlock } from './sound.js?v=3';
-import { mosaic } from './art.js?v=3';
+import { STEPS, CLASSIC, cats, needs, draw as drawDeck, question, value } from './questions.js?v=4';
+import { MAPS } from './maps.js?v=4';
+import { Net, rid } from './net.js?v=4';
+import { color, esc, num, signed, plural, store, mandarin, keepAwake } from './shared.js?v=4';
+import { play, setSound, unlock } from './sound.js?v=4';
+import { mosaic } from './art.js?v=4';
 
 const KEY = 'mandariny-host', SEEN = 'mandariny-seen', SETS = 'mandariny-set', SITE = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
 const $ = s => document.querySelector(s);
@@ -25,7 +25,8 @@ const fresh = () => ({
 
 export function startHost(el, resume) {
   migrate(); root = el; G = (resume && saved()) || fresh();
-  G.early ||= []; G.pl.forEach(p => seen[p.id] = Date.now());
+  if (G.early?.length) { G.lock = G.lock.filter(x => !G.early.includes(x)); if (G.sub === 'over' && !G.lock.length) G.sub = 'read'; }  // штрафы за ранние нажатия отменены
+  G.early = []; G.pl.forEach(p => seen[p.id] = Date.now());
   document.body.className = 'tv-body';
   if (G.sub === 'read' || G.sub === 'pause') { G.sub = 'armed'; G.qk++; G.armedAt = Date.now(); }
   setSound(G.set.snd); unlock(); keepAwake();
@@ -56,7 +57,6 @@ function onMsg(m) {
   if (m.t === 'j') join(m);
   else if (m.t === 'i') { net.send({ t: 'o', p: m.p, c: m.c, h: Date.now() }); if (!was) draw(); }
   else if (m.t === 'b') buzz(m);
-  else if (m.t === 'e') early(m);
   else if (m.t === 'c' && m.p === G.hid) act(m.a, m.x);
 }
 function join(m) {
@@ -101,23 +101,10 @@ function buzz(m) {
   }, 200);
 }
 
-/* ---------- фальстарт: нажал до сигнала — пропускает вопрос ---------- */
-const nobody = () => G.lock.length > 0 && G.pl.every(q => G.lock.includes(q.id) || !online(q.id));
-function early(m) {
-  if (G.ph !== 'q' || !P(m.p) || G.lock.includes(m.p) || m.u !== `${G.rd}.${G.cur.join('.')}`) return;
-  const at = typeof m.at === 'number' ? m.at : Date.now() - 60;
-  // Телефон узнаёт о сигнале чуть позже экрана: если на экране кнопки уже открылись, это честное нажатие
-  if (G.sub !== 'read' && at >= G.armedAt - 60) return buzz({ p: m.p, k: G.qk, at });
-  if (G.sub === 'buzzed' && G.buzz === m.p) return;
-  G.lock.push(m.p); G.early.push(m.p); play.foul();
-  if (G.sub === 'armed' && nobody()) { stop(); G.sub = 'over'; }
-  commit();
-}
-
 /* ---------- ход игры ---------- */
 const stop = () => { timers.forEach(clearTimeout); timers = []; };
-const snap = () => { const { hist, ...g } = G; G.hist.push(JSON.stringify({ ph: g.ph, rd: g.rd, used: g.used, cur: g.cur, sub: g.sub, lock: g.lock, early: g.early, buzz: g.buzz, order: g.order, rev: g.rev, pick: g.pick, sc: g.pl.map(p => [p.id, p.sc]) })); if (G.hist.length > 40) G.hist.shift(); };
-function arm() { stop(); pend = []; clearTimeout(pendT); pendT = 0; if (nobody()) { G.sub = 'over'; G.buzz = null; return commit(); } G.qk++; G.sub = 'armed'; G.buzz = null; G.order = []; G.armedAt = Date.now(); play.armed(); commit(); }
+const snap = () => { const { hist, ...g } = G; G.hist.push(JSON.stringify({ ph: g.ph, rd: g.rd, used: g.used, cur: g.cur, sub: g.sub, lock: g.lock, buzz: g.buzz, order: g.order, rev: g.rev, pick: g.pick, sc: g.pl.map(p => [p.id, p.sc]) })); if (G.hist.length > 40) G.hist.shift(); };
+function arm() { stop(); pend = []; clearTimeout(pendT); pendT = 0; G.qk++; G.sub = 'armed'; G.buzz = null; G.order = []; G.armedAt = Date.now(); play.armed(); commit(); }
 function reading() {
   stop(); G.sub = 'read'; const s = G.set.read;
   if (!s) return arm();
@@ -151,7 +138,8 @@ const A = {
   back() { if (G.ph !== 'q' || G.sub === 'buzzed') return; stop(); G.ph = 'board'; G.cur = null; G.sub = ''; G.buzz = null; G.rev = false; commit(); if (left() === 0) menuOpen('round'); },
   undo() {
     const h = G.hist.pop(); if (!h) return; stop(); const s = JSON.parse(h); const sc = Object.fromEntries(s.sc); delete s.sc;
-    Object.assign(G, s); G.early ||= []; G.pl.forEach(p => { if (p.id in sc) p.sc = sc[p.id]; }); G.last = null; $('.modal').hidden = true;
+    if (s.early?.length) s.lock = s.lock.filter(x => !s.early.includes(x)); s.early = [];
+    Object.assign(G, s); G.pl.forEach(p => { if (p.id in sc) p.sc = sc[p.id]; }); G.last = null; $('.modal').hidden = true;
     if (G.sub === 'buzzed') answerTimer(); else if (G.sub === 'read' || G.sub === 'armed' || G.sub === 'pause') { arm(); return; }
     commit();
   },
@@ -211,7 +199,7 @@ function lobby() {
   return `<div class="lob"><div class="info">
       <h1>Мандарины</h1><p class="sub">Новогодняя викторина</p>
       <div class="enter">${qr()}<div><p>Наведите камеру телефона на код или откройте</p><p class="url">${esc(SITE)}</p><p>и введите</p><p class="code">${G.code}</p></div></div>
-      <div class="opts"><div><span>Время прочитать вопрос</span>${seg('read', [0, 3, 5, 8], v => v ? v + ' с' : 'Нет')}</div><div><span>Время на ответ</span>${seg('ans', [10, 15, 30], v => v + ' с')}</div></div>${G.set.read ? '<p class="rule">Кто нажмёт раньше, чем загорится кнопка, пропускает вопрос</p>' : ''}
+      <div class="opts"><div><span>Время прочитать вопрос</span>${seg('read', [0, 3, 5, 8], v => v ? v + ' с' : 'Нет')}</div><div><span>Время на ответ</span>${seg('ans', [10, 15, 30], v => v + ' с')}</div></div>
     </div><div class="art">${mosaic()}</div>
     <div class="crew"><div class="names">${G.pl.length ? G.pl.map(p => `<button class="mp" data-a="edit" data-id="${esc(p.id)}" style="--m:${color(p.c)}">${mandarin()}<span>${esc(p.n)}</span>${(p.v || 1) < 3 ? '<em>обновите страницу</em>' : ''}</button>`).join('') : '<p class="empty">Здесь появятся имена игроков</p>'}${G.hid ? `<p class="hostis">Ведущий: ${esc(G.hname)}</p>` : ''}</div>
       <button class="go" data-a="start" ${G.pl.length ? '' : 'disabled'}>Начать игру</button></div></div>`;
