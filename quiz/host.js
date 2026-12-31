@@ -1,11 +1,11 @@
-import { STEPS, CLASSIC, cats, draw as drawDeck, question, value } from './questions.js?v=2';
-import { MAPS } from './maps.js?v=2';
-import { Net, rid } from './net.js?v=2';
-import { color, esc, num, signed, plural, store, mandarin, keepAwake } from './shared.js?v=2';
-import { play, setSound, unlock } from './sound.js?v=2';
-import { mosaic } from './art.js?v=2';
+import { STEPS, CLASSIC, cats, needs, draw as drawDeck, question, value } from './questions.js?v=3';
+import { MAPS } from './maps.js?v=3';
+import { Net, rid } from './net.js?v=3';
+import { color, esc, num, signed, plural, store, mandarin, keepAwake } from './shared.js?v=3';
+import { play, setSound, unlock } from './sound.js?v=3';
+import { mosaic } from './art.js?v=3';
 
-const KEY = 'mandariny-host', SEEN = 'mandariny-seen', SITE = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+const KEY = 'mandariny-host', SEEN = 'mandariny-seen', SETS = 'mandariny-set', SITE = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
 const $ = s => document.querySelector(s);
 let G, net, root, links = 0, timers = [], pend = [], pendT = 0, seen = {}, prevScores = {}, editing = null, menu = false;
 // Какие темы на этом экране уже играли: новая игра начинается с тех, что не играли
@@ -20,11 +20,12 @@ export const saved = () => { const g = store.get(KEY); return g && Date.now() - 
 const fresh = () => ({
   sid: rid(6), deck: null, hv: 2, code: String(1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000), v: 1, ph: 'lobby', rd: 0, used: [], cur: null, sub: '', qk: 0,
   lock: [], buzz: null, order: [], rev: false, pick: null, pl: [], ko: [], hid: null, hname: '', last: null, hist: [], ci: 0,
-  set: { read: 3, ans: 15, snd: true },
+  early: [], set: { read: 5, ans: 15, snd: true, ...(store.get(SETS) || {}) },
 });
 
 export function startHost(el, resume) {
   migrate(); root = el; G = (resume && saved()) || fresh();
+  G.early ||= []; G.pl.forEach(p => seen[p.id] = Date.now());
   document.body.className = 'tv-body';
   if (G.sub === 'read' || G.sub === 'pause') { G.sub = 'armed'; G.qk++; G.armedAt = Date.now(); }
   setSound(G.set.snd); unlock(); keepAwake();
@@ -39,9 +40,9 @@ export function startHost(el, resume) {
 }
 
 /* ---------- состояние и связь ---------- */
-function commit() { G.v++; G.saved = Date.now(); store.set(KEY, G); pub(); draw(); }
+function commit() { G.v++; G.saved = Date.now(); store.set(KEY, G); store.set(SETS, G.set); pub(); draw(); }
 function pub() {
-  net.send({ t: 's', sid: G.sid, v: G.v, ph: G.ph, rd: G.rd, cur: G.cur, sub: G.sub, qk: G.qk, lock: G.lock, buzz: G.buzz, rev: G.rev, pick: G.pick, used: G.used, deck: G.deck, last: G.last,
+  net.send({ t: 's', sid: G.sid, v: G.v, ph: G.ph, rd: G.rd, cur: G.cur, sub: G.sub, qk: G.qk, lock: G.lock, fs: G.early, buzz: G.buzz, rev: G.rev, pick: G.pick, used: G.used, deck: G.deck, last: G.last,
     hid: G.hid, hn: G.hname, ko: G.ko, pl: G.pl.map(p => [p.id, p.n, p.sc, p.c]) });
 }
 const P = id => G.pl.find(p => p.id === id);
@@ -55,28 +56,29 @@ function onMsg(m) {
   if (m.t === 'j') join(m);
   else if (m.t === 'i') { net.send({ t: 'o', p: m.p, c: m.c, h: Date.now() }); if (!was) draw(); }
   else if (m.t === 'b') buzz(m);
+  else if (m.t === 'e') early(m);
   else if (m.t === 'c' && m.p === G.hid) act(m.a, m.x);
 }
 function join(m) {
   const n = String(m.n || '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Игрок';
   if (m.fresh) G.ko = G.ko.filter(x => x !== m.p); else if (G.ko.includes(m.p)) return;
   if (m.role === 'host') {
-    if (G.deck && m.v !== 2) return pub();   // старая страница на телефоне не знает новых тем
+    if ((m.v || 1) < needs(G.deck)) return pub();   // старая страница на телефоне не знает новых тем
     if (G.hid === m.p) return pub();
     if (G.hid && online(G.hid)) return pub();
     G.hid = m.p; G.hname = n; G.hv = m.v || 1; G.pl = G.pl.filter(p => p.id !== m.p || p.sc);
     return commit();
   }
   if (G.hid === m.p) { G.hid = null; G.hname = ''; }
-  if (P(m.p)) return pub();
+  if (P(m.p)) { const p = P(m.p), v = m.v || 1; if ((p.v || 1) !== v) { p.v = v; return commit(); } return pub(); }
   const same = G.pl.find(p => p.n.toLowerCase() === n.toLowerCase());
   if (same && !online(same.id)) {           // тот же человек вернулся с другого браузера
-    const old = same.id; same.id = m.p; prevScores[m.p] = same.sc;
+    const old = same.id; same.id = m.p; same.v = m.v || 1; prevScores[m.p] = same.sc;
     G.lock = G.lock.map(x => x === old ? m.p : x); if (G.buzz === old) G.buzz = m.p; if (G.pick === old) G.pick = m.p;
     return commit();
   }
   let name = n; for (let k = 2; G.pl.some(p => p.n.toLowerCase() === name.toLowerCase()); k++) name = `${n.slice(0, 12)} ${k}`;
-  G.pl.push({ id: m.p, n: name, sc: 0, c: G.ci++ }); prevScores[m.p] = 0;
+  G.pl.push({ id: m.p, n: name, sc: 0, c: G.ci++, v: m.v || 1 }); prevScores[m.p] = 0;
   play.tick(); commit();
 }
 
@@ -99,10 +101,23 @@ function buzz(m) {
   }, 200);
 }
 
+/* ---------- фальстарт: нажал до сигнала — пропускает вопрос ---------- */
+const nobody = () => G.lock.length > 0 && G.pl.every(q => G.lock.includes(q.id) || !online(q.id));
+function early(m) {
+  if (G.ph !== 'q' || !P(m.p) || G.lock.includes(m.p) || m.u !== `${G.rd}.${G.cur.join('.')}`) return;
+  const at = typeof m.at === 'number' ? m.at : Date.now() - 60;
+  // Телефон узнаёт о сигнале чуть позже экрана: если на экране кнопки уже открылись, это честное нажатие
+  if (G.sub !== 'read' && at >= G.armedAt - 60) return buzz({ p: m.p, k: G.qk, at });
+  if (G.sub === 'buzzed' && G.buzz === m.p) return;
+  G.lock.push(m.p); G.early.push(m.p); play.foul();
+  if (G.sub === 'armed' && nobody()) { stop(); G.sub = 'over'; }
+  commit();
+}
+
 /* ---------- ход игры ---------- */
 const stop = () => { timers.forEach(clearTimeout); timers = []; };
-const snap = () => { const { hist, ...g } = G; G.hist.push(JSON.stringify({ ph: g.ph, rd: g.rd, used: g.used, cur: g.cur, sub: g.sub, lock: g.lock, buzz: g.buzz, order: g.order, rev: g.rev, pick: g.pick, sc: g.pl.map(p => [p.id, p.sc]) })); if (G.hist.length > 40) G.hist.shift(); };
-function arm() { stop(); pend = []; clearTimeout(pendT); pendT = 0; G.qk++; G.sub = 'armed'; G.buzz = null; G.order = []; G.armedAt = Date.now(); play.armed(); commit(); }
+const snap = () => { const { hist, ...g } = G; G.hist.push(JSON.stringify({ ph: g.ph, rd: g.rd, used: g.used, cur: g.cur, sub: g.sub, lock: g.lock, early: g.early, buzz: g.buzz, order: g.order, rev: g.rev, pick: g.pick, sc: g.pl.map(p => [p.id, p.sc]) })); if (G.hist.length > 40) G.hist.shift(); };
+function arm() { stop(); pend = []; clearTimeout(pendT); pendT = 0; if (nobody()) { G.sub = 'over'; G.buzz = null; return commit(); } G.qk++; G.sub = 'armed'; G.buzz = null; G.order = []; G.armedAt = Date.now(); play.armed(); commit(); }
 function reading() {
   stop(); G.sub = 'read'; const s = G.set.read;
   if (!s) return arm();
@@ -113,11 +128,11 @@ function reading() {
 function answerTimer() { stop(); G.ansEnd = Date.now() + G.set.ans * 1000; timers.push(setTimeout(() => { play.time(); $('.who')?.classList.add('late'); }, G.set.ans * 1000)); }
 
 const A = {
-  start() { if (!G.pl.length || G.ph !== 'lobby') return; snap(); G.deck = drawDeck(seenCats()); if (G.hv !== 2) { G.hid = null; G.hname = ''; } G.ph = 'board'; G.pick = G.pl[crypto.getRandomValues(new Uint32Array(1))[0] % G.pl.length].id; roundCard(); preload(); commit(); },
+  start() { if (!G.pl.length || G.ph !== 'lobby') return; snap(); G.deck = drawDeck(seenCats()); if ((G.hv || 1) < needs(G.deck)) { G.hid = null; G.hname = ''; } G.ph = 'board'; G.pick = G.pl[crypto.getRandomValues(new Uint32Array(1))[0] % G.pl.length].id; roundCard(); preload(); commit(); },
   open(x) {
     const [c, i] = x || []; if (G.ph !== 'board' || !cats(G.deck, G.rd)[c]?.q[i] || G.used.includes(`${G.rd}.${c}.${i}`)) return;
     if (!G.used.some(u => u.startsWith(`${G.rd}.${c}.`))) markSeen(cats(G.deck, G.rd)[c].id);
-    snap(); G.used.push(`${G.rd}.${c}.${i}`); G.ph = 'q'; G.cur = [c, i]; G.lock = []; G.rev = false; G.buzz = null; G.order = []; G.last = null;
+    snap(); G.used.push(`${G.rd}.${c}.${i}`); G.ph = 'q'; G.cur = [c, i]; G.lock = []; G.early = []; G.rev = false; G.buzz = null; G.order = []; G.last = null;
     play.open(); reading(); commit();
   },
   arm() { if (G.ph === 'q' && G.sub === 'read') arm(); },
@@ -136,12 +151,13 @@ const A = {
   back() { if (G.ph !== 'q' || G.sub === 'buzzed') return; stop(); G.ph = 'board'; G.cur = null; G.sub = ''; G.buzz = null; G.rev = false; commit(); if (left() === 0) menuOpen('round'); },
   undo() {
     const h = G.hist.pop(); if (!h) return; stop(); const s = JSON.parse(h); const sc = Object.fromEntries(s.sc); delete s.sc;
-    Object.assign(G, s); G.pl.forEach(p => { if (p.id in sc) p.sc = sc[p.id]; }); G.last = null; $('.modal').hidden = true;
+    Object.assign(G, s); G.early ||= []; G.pl.forEach(p => { if (p.id in sc) p.sc = sc[p.id]; }); G.last = null; $('.modal').hidden = true;
     if (G.sub === 'buzzed') answerTimer(); else if (G.sub === 'read' || G.sub === 'armed' || G.sub === 'pause') { arm(); return; }
     commit();
   },
   next() { if (G.ph !== 'board') return; snap(); $('.modal').hidden = true; if (G.rd + 1 < STEPS.length) { G.rd++; const min = [...G.pl].sort((a, b) => a.sc - b.sc)[0]; G.pick = min?.id; roundCard(); preload(); commit(); } else A.finish(); },
   finish() { if (G.ph !== 'board') return; snap(); $('.modal').hidden = true; G.ph = 'final'; play.round(); commit(); fireworks(); },
+  pardon(id) { if (G.ph !== 'q' || !G.early.includes(id)) return; G.early = G.early.filter(x => x !== id); G.lock = G.lock.filter(x => x !== id); if (G.sub === 'over') return arm(); commit(); },
   resume() { if (G.ph === 'final') { G.ph = 'board'; commit(); } },
   adj([id, d]) { const p = P(id); if (!p || ![100, -100].includes(d)) return; snap(); p.sc += d; commit(); },
 };
@@ -195,9 +211,9 @@ function lobby() {
   return `<div class="lob"><div class="info">
       <h1>Мандарины</h1><p class="sub">Новогодняя викторина</p>
       <div class="enter">${qr()}<div><p>Наведите камеру телефона на код или откройте</p><p class="url">${esc(SITE)}</p><p>и введите</p><p class="code">${G.code}</p></div></div>
-      <div class="opts"><div><span>Время прочитать вопрос</span>${seg('read', [0, 3, 5, 8], v => v ? v + ' с' : 'Нет')}</div><div><span>Время на ответ</span>${seg('ans', [10, 15, 30], v => v + ' с')}</div></div>
+      <div class="opts"><div><span>Время прочитать вопрос</span>${seg('read', [0, 3, 5, 8], v => v ? v + ' с' : 'Нет')}</div><div><span>Время на ответ</span>${seg('ans', [10, 15, 30], v => v + ' с')}</div></div>${G.set.read ? '<p class="rule">Кто нажмёт раньше, чем загорится кнопка, пропускает вопрос</p>' : ''}
     </div><div class="art">${mosaic()}</div>
-    <div class="crew"><div class="names">${G.pl.length ? G.pl.map(p => `<button class="mp" data-a="edit" data-id="${esc(p.id)}" style="--m:${color(p.c)}">${mandarin()}<span>${esc(p.n)}</span></button>`).join('') : '<p class="empty">Здесь появятся имена игроков</p>'}${G.hid ? `<p class="hostis">Ведущий: ${esc(G.hname)}</p>` : ''}</div>
+    <div class="crew"><div class="names">${G.pl.length ? G.pl.map(p => `<button class="mp" data-a="edit" data-id="${esc(p.id)}" style="--m:${color(p.c)}">${mandarin()}<span>${esc(p.n)}</span>${(p.v || 1) < 3 ? '<em>обновите страницу</em>' : ''}</button>`).join('') : '<p class="empty">Здесь появятся имена игроков</p>'}${G.hid ? `<p class="hostis">Ведущий: ${esc(G.hname)}</p>` : ''}</div>
       <button class="go" data-a="start" ${G.pl.length ? '' : 'disabled'}>Начать игру</button></div></div>`;
 }
 function board() {
@@ -235,15 +251,16 @@ function drawQ() {
   const st = q.querySelector('.st'), p = G.buzz && P(G.buzz), L = G.last && P(G.last.id);
   st.className = 'st ' + G.sub;
   const res = L ? `<span class="res ${G.last.d < 0 ? 'bad' : 'good'}">${esc(L.n)} ${signed(G.last.d)}</span>` : '';
+  const fs = G.early.length ? `<div class="fs"><span>Фальстарт</span>${G.early.map(id => P(id) && `<button data-a="pardon" data-id="${esc(id)}" title="Простить и вернуть в вопрос">${esc(P(id).n)}</button>`).filter(Boolean).join('')}</div>` : '';
   let h = '';
-  if (G.sub === 'read') h = `<div class="msg">Читаем вопрос <b class="count">${Math.max(1, Math.ceil((G.readEnd - Date.now()) / 1000))}</b></div><div class="ctl"><button data-a="arm">Открыть кнопки сейчас</button></div>`;
-  if (G.sub === 'armed') h = `<div class="msg live">${mandarin()}Жмите кнопку!</div>${res}<div class="ctl"><button data-a="reveal">Показать ответ</button></div>`;
+  if (G.sub === 'read') h = `<div class="msg">Читаем вопрос <b class="count">${Math.max(1, Math.ceil((G.readEnd - Date.now()) / 1000))}</b></div>${fs}<div class="ctl"><button data-a="arm">Открыть кнопки сейчас</button></div>`;
+  if (G.sub === 'armed') h = `<div class="msg live">${mandarin()}Жмите кнопку!</div>${res}${fs}<div class="ctl"><button data-a="reveal">Показать ответ</button></div>`;
   if (G.sub === 'pause') h = `<div class="msg">Неверно</div>${res}`;
-  if (G.sub === 'over') h = `<div class="msg">Никто не угадал</div>${res}<div class="ctl"><button class="big" data-a="reveal">Показать ответ</button></div>`;
+  if (G.sub === 'over') h = `<div class="msg">${G.last ? 'Никто не угадал' : 'Все поспешили'}</div>${res}${fs}<div class="ctl"><button class="big" data-a="reveal">Показать ответ</button></div>`;
   if (G.sub === 'done') h = `<div class="msg">${L ? '' : 'Без ответа'}${res}</div><div class="ctl"><button class="big" data-a="back">К таблице</button></div>`;
   if (G.sub === 'buzzed' && p) h = `<div class="who" style="--c:${color(p.c)};--t:${G.set.ans}s"><i class="tm" style="animation-delay:-${Math.max(0, G.set.ans * 1000 - (G.ansEnd - Date.now())) / 1000 | 0}s"></i><small>Первая кнопка</small><strong>${esc(p.n)}</strong></div>
       <div class="side"><div class="late-list"></div><div class="ctl"><button class="ok" data-a="right">Верно <b>${signed(Q.value)}</b></button><button class="no" data-a="wrong">Неверно <b>${signed(-Q.value)}</b></button>${G.rev ? '' : '<button data-a="reveal">Показать ответ</button>'}</div></div>`;
-  const k = G.sub + G.buzz + G.rev + G.qk + JSON.stringify(G.last);
+  const k = G.sub + G.buzz + G.rev + G.qk + JSON.stringify(G.last) + G.early;
   if (st._k !== k) { st._k = k; st.innerHTML = h; fit(); }
   const ll = q.querySelector('.late-list'); if (ll) put(ll, G.order.slice(0, 3).map(o => P(o.id) && `<span>${esc(P(o.id).n)} <b>+${(o.d / 1000).toFixed(2).replace('.', ',')} с</b></span>`).filter(Boolean).join(''));
 }
@@ -270,6 +287,7 @@ function onClick(e) {
   if (a === 'open') return A.open([+b.dataset.c, +b.dataset.i]);
   if (a === 'menu') return menuOpen();
   if (a === 'edit') return menuOpen('edit', b.dataset.id);
+  if (a === 'pardon') return A.pardon(b.dataset.id);
   if (a === 'close') return void ($('.modal').hidden = true);
   if (a === 'adj') { A.adj([editing, +b.dataset.d]); return menuOpen('edit', editing); }
   if (a === 'kick') { const id = editing; G.pl = G.pl.filter(p => p.id !== id); G.ko.push(id); if (G.pick === id) G.pick = G.pl[0]?.id; $('.modal').hidden = true; if (G.buzz === id) return arm(); return commit(); }
