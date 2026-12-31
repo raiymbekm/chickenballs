@@ -1,6 +1,6 @@
-import { ROUNDS, question, value } from './questions.js';
-import { Net, rid } from './net.js';
-import { color, esc, num, signed, store, mandarin, keepAwake } from './shared.js';
+import { STEPS, cats, question, value } from './questions.js?v=2';
+import { Net, rid } from './net.js?v=2';
+import { color, esc, num, signed, store, mandarin, keepAwake } from './shared.js?v=2';
 
 const KEY = 'mandariny-me';
 let root, me, net, S = null, links = 0, joined = false, off = null, rtt = 1e9, pressed = -1, tries = 0, pingT, joinT, lastAt = 0, showed = '';
@@ -12,7 +12,7 @@ export function startPhone(el, { name, code, role }, fresh, onFail) {
   const old = store.get(KEY); me = { id: old?.id || rid(12), name, code, role, on: true, ts: Date.now() }; store.set(KEY, me);
   S = null; joined = false; off = null; rtt = 1e9; tries = 0; pressed = -1; showed = '';
   net?.end(); net = new Net(code, 'p', onMsg, n => { links = n; draw(); });
-  const hello = f => net.send({ t: 'j', p: me.id, n: me.name, role: me.role, ...(f ? { fresh: 1 } : {}) });
+  const hello = f => net.send({ t: 'j', p: me.id, n: me.name, role: me.role, v: 2, ...(f ? { fresh: 1 } : {}) });
   net.onup = () => { hello(fresh && !joined); ping(); };
   clearInterval(joinT); clearInterval(pingT);
   joinT = setInterval(() => {
@@ -83,10 +83,10 @@ function remote(lost) {
   if (S.ph === 'lobby') return hd + `<div class="rem"><h2>Игроков: ${S.pl.length}</h2><p class="hint">Здесь вы видите ответы и засчитываете очки. Не показывайте экран игрокам.</p><button class="ok" data-a="start" ${S.pl.length ? '' : 'disabled'}>Начать игру</button></div>`;
   if (S.ph === 'final') return hd + `<div class="rem"><h2>Игра окончена</h2></div>`;
   if (S.ph === 'board') { const pk = S.pl.find(q => q[0] === S.pick), done = S.used.filter(u => u.startsWith(S.rd + '.')).length === 30;
-    return hd + `<div class="rem"><h2>Раунд ${S.rd + 1}</h2>${pk && !done ? `<p class="hint">Выбирает ${esc(pk[1])}</p>` : ''}${ROUNDS[S.rd].cats.map((c, ci) => `<div class="rc k${ci}"><h3>${esc(c[0])}</h3><div>${c[1].map((_, i) => `<button data-a="open" data-x="${ci},${i}" ${S.used.includes(`${S.rd}.${ci}.${i}`) ? 'disabled' : ''}>${value(S.rd, i)}</button>`).join('')}</div></div>`).join('')}
-      ${done ? `<button class="ok" data-a="next">${S.rd + 1 < ROUNDS.length ? 'Следующий раунд' : 'Показать победителей'}</button>` : ''}<button data-a="undo">Отменить последнее действие</button></div>`; }
-  const Q = question(S.rd, ...S.cur);
-  return hd + `<div class="rem qv"><p class="hint">${esc(Q.cat)}, ${num(Q.value)}</p><h2>${esc(Q.text)}</h2><div class="sec"><small>Ответ</small><strong>${esc(Q.answer)}</strong>${Q.note ? `<em>${esc(Q.note)}</em>` : ''}</div>
+    return hd + `<div class="rem"><h2>Раунд ${S.rd + 1}</h2>${pk && !done ? `<p class="hint">Выбирает ${esc(pk[1])}</p>` : ''}${cats(S.deck, S.rd).map((c, ci) => `<div class="rc k${ci}"><h3>${esc(c.t)}</h3><div>${c.q.map((_, i) => `<button data-a="open" data-x="${ci},${i}" ${S.used.includes(`${S.rd}.${ci}.${i}`) ? 'disabled' : ''}>${value(S.rd, i)}</button>`).join('')}</div></div>`).join('')}
+      ${done ? `<button class="ok" data-a="next">${S.rd + 1 < STEPS.length ? 'Следующий раунд' : 'Показать победителей'}</button>` : ''}<button data-a="undo">Отменить последнее действие</button></div>`; }
+  const Q = question(S.deck, S.rd, ...S.cur);
+  return hd + `<div class="rem qv"><p class="hint">${esc(Q.cat)}, ${num(Q.value)}</p><h2>${esc(Q.text)}</h2>${Q.media.word || Q.media.name || Q.media.roles || Q.media.emoji ? `<p class="hint">${esc(Q.media.word || Q.media.name || (Q.media.roles || Q.media.emoji).join(', '))}</p>` : ''}<div class="sec"><small>Ответ</small><strong>${esc(Q.answer)}</strong>${Q.note ? `<em>${esc(Q.note)}</em>` : ''}</div>
     ${S.sub === 'buzzed' && who ? `<div class="now" style="--c:${color(who[3])}">${esc(who[1])}</div><div class="two"><button class="ok" data-a="right">Верно ${signed(Q.value)}</button><button class="no" data-a="wrong">Неверно ${signed(-Q.value)}</button></div>` : `<p class="hint">${{ read: 'Игроки читают вопрос', armed: 'Кнопки открыты, ждём', pause: 'Неверно, кнопки сейчас откроются', over: 'Никто не угадал', done: 'Вопрос сыгран' }[S.sub] || ''}</p>`}
     ${S.sub === 'read' ? '<button data-a="arm">Открыть кнопки сейчас</button>' : ''}${S.rev ? '' : '<button data-a="reveal">Показать ответ на экране</button>'}${S.sub === 'done' ? '<button class="ok" data-a="back">К таблице</button>' : ''}<button data-a="undo">Отменить последнее действие</button></div>`;
 }

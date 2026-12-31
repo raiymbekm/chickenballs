@@ -1,7 +1,7 @@
-import { startHost, saved } from './host.js';
-import { startPhone, savedMe } from './phone.js';
-import { esc, mandarin, store } from './shared.js';
-import { mosaic } from './art.js';
+import { startHost, saved } from './host.js?v=2';
+import { startPhone, savedMe } from './phone.js?v=2';
+import { esc, mandarin, store } from './shared.js?v=2';
+import { mosaic } from './art.js?v=2';
 
 const app = document.getElementById('app');
 const hash = () => (location.hash.match(/^#(\d{4})$/) || [])[1] || '';
