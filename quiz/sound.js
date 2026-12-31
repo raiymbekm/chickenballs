@@ -21,6 +21,7 @@ export const play = {
   right() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .08, .42, 'triangle', .2)); bells(.1, 7); },
   wrong() { tone(220, 0, .3, 'sawtooth', .16, 160); tone(165, .24, .6, 'sawtooth', .18, 82); },
   time() { tone(620, 0, .14, 'square', .12); tone(620, .22, .14, 'square', .12); tone(466, .44, .4, 'square', .12); },
+  foul() { tone(300, 0, .12, 'square', .13); tone(190, .13, .32, 'square', .13); },
   reveal() { tone(523, 0, .18); tone(698, .1, .3); },
   round() { [392, 523, 659, 784, 659, 1047].forEach((f, i) => tone(f, i * .13, .4, 'triangle', .2)); bells(0, 9); },
 };
