@@ -1,23 +1,30 @@
-import { ROUNDS, question, value } from './questions.js';
-import { MAPS } from './maps.js';
-import { Net, rid } from './net.js';
-import { color, esc, num, signed, plural, store, mandarin, keepAwake } from './shared.js';
-import { play, setSound, unlock } from './sound.js';
-import { mosaic } from './art.js';
+import { STEPS, CLASSIC, cats, draw as drawDeck, question, value } from './questions.js?v=2';
+import { MAPS } from './maps.js?v=2';
+import { Net, rid } from './net.js?v=2';
+import { color, esc, num, signed, plural, store, mandarin, keepAwake } from './shared.js?v=2';
+import { play, setSound, unlock } from './sound.js?v=2';
+import { mosaic } from './art.js?v=2';
 
-const KEY = 'mandariny-host', SITE = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+const KEY = 'mandariny-host', SEEN = 'mandariny-seen', SITE = location.host + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
 const $ = s => document.querySelector(s);
 let G, net, root, links = 0, timers = [], pend = [], pendT = 0, seen = {}, prevScores = {}, editing = null, menu = false;
+// Какие темы на этом экране уже играли: новая игра начинается с тех, что не играли
+const seenCats = () => store.get(SEEN) || {};
+const markSeen = id => { const s = seenCats(); s[id] = (s[id] || 0) + 1; store.set(SEEN, s); };
+function migrate() {  // партия, начатая в первой версии: её темы тоже считаются сыгранными
+  const g = store.get(KEY); if (store.get(SEEN) || !g || g.deck !== undefined) return;
+  store.set(SEEN, {}); new Set((g.used || []).map(u => u.split('.').slice(0, 2).join('.'))).forEach(k => { const [a, b] = k.split('.'); if (CLASSIC[a]?.[b]) markSeen(CLASSIC[a][b]); });
+}
 export const saved = () => { const g = store.get(KEY); return g && Date.now() - g.saved < 24 * 36e5 ? g : null; };
 
 const fresh = () => ({
-  sid: rid(6), code: String(1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000), v: 1, ph: 'lobby', rd: 0, used: [], cur: null, sub: '', qk: 0,
+  sid: rid(6), deck: null, hv: 2, code: String(1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000), v: 1, ph: 'lobby', rd: 0, used: [], cur: null, sub: '', qk: 0,
   lock: [], buzz: null, order: [], rev: false, pick: null, pl: [], ko: [], hid: null, hname: '', last: null, hist: [], ci: 0,
   set: { read: 3, ans: 15, snd: true },
 });
 
 export function startHost(el, resume) {
-  root = el; G = (resume && saved()) || fresh();
+  migrate(); root = el; G = (resume && saved()) || fresh();
   document.body.className = 'tv-body';
   if (G.sub === 'read' || G.sub === 'pause') { G.sub = 'armed'; G.qk++; G.armedAt = Date.now(); }
   setSound(G.set.snd); unlock(); keepAwake();
@@ -34,12 +41,12 @@ export function startHost(el, resume) {
 /* ---------- состояние и связь ---------- */
 function commit() { G.v++; G.saved = Date.now(); store.set(KEY, G); pub(); draw(); }
 function pub() {
-  net.send({ t: 's', sid: G.sid, v: G.v, ph: G.ph, rd: G.rd, cur: G.cur, sub: G.sub, qk: G.qk, lock: G.lock, buzz: G.buzz, rev: G.rev, pick: G.pick, used: G.used, last: G.last,
+  net.send({ t: 's', sid: G.sid, v: G.v, ph: G.ph, rd: G.rd, cur: G.cur, sub: G.sub, qk: G.qk, lock: G.lock, buzz: G.buzz, rev: G.rev, pick: G.pick, used: G.used, deck: G.deck, last: G.last,
     hid: G.hid, hn: G.hname, ko: G.ko, pl: G.pl.map(p => [p.id, p.n, p.sc, p.c]) });
 }
 const P = id => G.pl.find(p => p.id === id);
 const online = id => Date.now() - (seen[id] || 0) < 12000;
-const cat = () => question(G.rd, ...G.cur);
+const cat = () => question(G.deck, G.rd, ...G.cur);
 
 function onMsg(m) {
   if (typeof m.p !== 'string' || m.p.length > 24) return;
@@ -54,9 +61,10 @@ function join(m) {
   const n = String(m.n || '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Игрок';
   if (m.fresh) G.ko = G.ko.filter(x => x !== m.p); else if (G.ko.includes(m.p)) return;
   if (m.role === 'host') {
+    if (G.deck && m.v !== 2) return pub();   // старая страница на телефоне не знает новых тем
     if (G.hid === m.p) return pub();
     if (G.hid && online(G.hid)) return pub();
-    G.hid = m.p; G.hname = n; G.pl = G.pl.filter(p => p.id !== m.p || p.sc);
+    G.hid = m.p; G.hname = n; G.hv = m.v || 1; G.pl = G.pl.filter(p => p.id !== m.p || p.sc);
     return commit();
   }
   if (G.hid === m.p) { G.hid = null; G.hname = ''; }
@@ -105,9 +113,10 @@ function reading() {
 function answerTimer() { stop(); G.ansEnd = Date.now() + G.set.ans * 1000; timers.push(setTimeout(() => { play.time(); $('.who')?.classList.add('late'); }, G.set.ans * 1000)); }
 
 const A = {
-  start() { if (!G.pl.length) return; snap(); G.ph = 'board'; G.pick = G.pl[crypto.getRandomValues(new Uint32Array(1))[0] % G.pl.length].id; roundCard(); commit(); },
+  start() { if (!G.pl.length || G.ph !== 'lobby') return; snap(); G.deck = drawDeck(seenCats()); if (G.hv !== 2) { G.hid = null; G.hname = ''; } G.ph = 'board'; G.pick = G.pl[crypto.getRandomValues(new Uint32Array(1))[0] % G.pl.length].id; roundCard(); preload(); commit(); },
   open(x) {
-    const [c, i] = x || []; if (G.ph !== 'board' || !ROUNDS[G.rd].cats[c]?.[1][i] || G.used.includes(`${G.rd}.${c}.${i}`)) return;
+    const [c, i] = x || []; if (G.ph !== 'board' || !cats(G.deck, G.rd)[c]?.q[i] || G.used.includes(`${G.rd}.${c}.${i}`)) return;
+    if (!G.used.some(u => u.startsWith(`${G.rd}.${c}.`))) markSeen(cats(G.deck, G.rd)[c].id);
     snap(); G.used.push(`${G.rd}.${c}.${i}`); G.ph = 'q'; G.cur = [c, i]; G.lock = []; G.rev = false; G.buzz = null; G.order = []; G.last = null;
     play.open(); reading(); commit();
   },
@@ -131,7 +140,7 @@ const A = {
     if (G.sub === 'buzzed') answerTimer(); else if (G.sub === 'read' || G.sub === 'armed' || G.sub === 'pause') { arm(); return; }
     commit();
   },
-  next() { if (G.ph !== 'board') return; snap(); $('.modal').hidden = true; if (G.rd + 1 < ROUNDS.length) { G.rd++; const min = [...G.pl].sort((a, b) => a.sc - b.sc)[0]; G.pick = min?.id; roundCard(); preload(); commit(); } else A.finish(); },
+  next() { if (G.ph !== 'board') return; snap(); $('.modal').hidden = true; if (G.rd + 1 < STEPS.length) { G.rd++; const min = [...G.pl].sort((a, b) => a.sc - b.sc)[0]; G.pick = min?.id; roundCard(); preload(); commit(); } else A.finish(); },
   finish() { if (G.ph !== 'board') return; snap(); $('.modal').hidden = true; G.ph = 'final'; play.round(); commit(); fireworks(); },
   resume() { if (G.ph === 'final') { G.ph = 'board'; commit(); } },
   adj([id, d]) { const p = P(id); if (!p || ![100, -100].includes(d)) return; snap(); p.sc += d; commit(); },
@@ -139,7 +148,7 @@ const A = {
 function act(a, x) { if (['start', 'open', 'arm', 'right', 'wrong', 'reveal', 'back', 'undo', 'next', 'finish'].includes(a)) A[a](x); }
 const left = () => 30 - G.used.filter(u => u.startsWith(G.rd + '.')).length;
 
-function preload() { for (const r of [G.rd, G.rd + 1]) ROUNDS[r]?.cats.forEach(c => c[1].forEach(q => { if (q[3]?.img) new Image().src = `img/${q[3].img}.jpg`; })); }
+function preload() { if (G.ph === 'lobby') return; for (const r of [G.rd, G.rd + 1]) if (r < STEPS.length) cats(G.deck, r).forEach(c => c.q.forEach(q => { const f = q[3]?.img ? `img/${q[3].img}.jpg` : q[3]?.flag ? `img/flag-${q[3].flag}.svg` : ''; if (f) new Image().src = f; })); }
 function roundCard() {
   const f = $('.flash'); play.round();
   f.innerHTML = `<b>Раунд ${G.rd + 1}</b><span>от ${num(value(G.rd, 0))} до ${num(value(G.rd, 4))} очков</span>`; f.hidden = false;
@@ -168,7 +177,7 @@ function clock() { const e = $('.ny'); if (e) e.innerHTML = ny(); drawScore(); }
 function drawBar() {
   const net = links ? '' : `<span class="off">Нет связи с телефонами. Проверьте интернет</span>`;
   if (put($('.bar'), `<div class="brand">${mandarin()}<b>Мандарины</b></div>
-    ${G.ph === 'board' || G.ph === 'q' ? `<div class="rd">Раунд ${G.rd + 1} из ${ROUNDS.length}</div>` : ''}${net}
+    ${G.ph === 'board' || G.ph === 'q' ? `<div class="rd">Раунд ${G.rd + 1} из ${STEPS.length}</div>` : ''}${net}
     <div class="ny"></div>
     ${G.ph !== 'lobby' ? `<div class="join">${esc(SITE)} <b>${G.code}</b></div>` : ''}
     <div class="tools">
@@ -192,8 +201,7 @@ function lobby() {
       <button class="go" data-a="start" ${G.pl.length ? '' : 'disabled'}>Начать игру</button></div></div>`;
 }
 function board() {
-  const R = ROUNDS[G.rd];
-  return `<div class="grid">${R.cats.map((c, ci) => `<div class="col k${ci}"><h2>${esc(c[0])}</h2>${c[1].map((_, i) => { const u = G.used.includes(`${G.rd}.${ci}.${i}`); return `<button class="tile s${(ci * 2 + i * 3) % 6}" data-a="open" data-c="${ci}" data-i="${i}" ${u ? 'disabled aria-label="Сыграно"' : ''}>${u ? '' : num(value(G.rd, i))}</button>`; }).join('')}</div>`).join('')}</div>`;
+  return `<div class="grid">${cats(G.deck, G.rd).map((c, ci) => `<div class="col k${ci}"><h2>${esc(c.t)}</h2>${c.q.map((_, i) => { const u = G.used.includes(`${G.rd}.${ci}.${i}`); return `<button class="tile s${(ci * 2 + i * 3) % 6}" data-a="open" data-c="${ci}" data-i="${i}" ${u ? 'disabled aria-label="Сыграно"' : ''}>${u ? '' : num(value(G.rd, i))}</button>`; }).join('')}</div>`).join('')}</div>`;
 }
 function final() {
   const s = [...G.pl].sort((a, b) => b.sc - a.sc), top = s.slice(0, 3), ord = [top[1], top[0], top[2]], pos = p => 1 + s.filter(q => q.sc > p.sc).length;
@@ -203,7 +211,9 @@ function final() {
     <div class="ends"><button class="go" data-a="again">Сыграть ещё раз</button></div></div>`;
 }
 function media(m) {
-  if (m.img) return `<figure class="ph"><img src="img/${m.img}.jpg" alt="Фото блюда"><figcaption>${esc(m.name)}</figcaption></figure>`;
+  if (m.img) return `<figure class="ph"><img src="img/${m.img}.jpg" alt="Фото к вопросу">${m.name ? `<figcaption>${esc(m.name)}</figcaption>` : ''}</figure>`;
+  if (m.flag) return `<figure class="fl"><img src="img/flag-${m.flag}.svg" alt="Флаг"></figure>`;
+  if (m.word) return `<figure class="wd">${esc(m.word)}</figure>`;
   if (m.map) return `<figure class="mp2"><svg viewBox="${MAPS[m.map].vb}" role="img" aria-label="Контур страны"><path d="${MAPS[m.map].d}"/></svg></figure>`;
   if (m.emoji) return `<figure class="em">${m.emoji.map(e => `<span>${e}</span>`).join('')}</figure>`;
   if (m.roles) return `<ul class="ro">${m.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
@@ -242,7 +252,7 @@ function fit() { const s = $('.who strong'); if (!s) return; let f = 100; s.styl
 /* ---------- меню и управление ---------- */
 function menuOpen(kind, id) {
   const m = $('.modal'); editing = id;
-  const last = G.rd + 1 >= ROUNDS.length, p = P(id);
+  const last = G.rd + 1 >= STEPS.length, p = P(id);
   const box = kind === 'edit' && p ? `<h3>${esc(p.n)}</h3><p>Счёт: <b>${num(p.sc)}</b></p><div class="row"><button data-a="adj" data-d="-100">−100</button><button data-a="adj" data-d="100">+100</button></div><button data-a="kick">Убрать из игры</button>`
     : kind === 'round' ? `<h3>Раунд ${G.rd + 1} сыгран</h3>${last ? '' : `<p>Дальше от ${num(value(G.rd + 1, 0))} до ${num(value(G.rd + 1, 4))} очков.</p>`}<button class="go" data-a="next">${last ? 'Показать победителей' : `Начать раунд ${G.rd + 2}`}</button>${last ? '' : '<button data-a="finish">Закончить игру сейчас</button>'}`
     : `<h3>Меню</h3>${G.ph === 'board' ? `<button data-a="next">${last ? 'Показать победителей' : `Перейти к раунду ${G.rd + 2}`}</button>${last ? '' : '<button data-a="finish">Закончить и показать победителей</button>'}` : ''}
@@ -267,7 +277,7 @@ function onClick(e) {
   if (a === 'snd') { G.set.snd = !G.set.snd; setSound(G.set.snd); play.tick(); commit(); return menuOpen(); }
   if (a === 'full') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); return void ($('.modal').hidden = true); }
   if (a === 'unhost') { G.ko.push(G.hid); G.hid = null; G.hname = ''; $('.modal').hidden = true; return commit(); }
-  if (a === 'again') { const keep = G.pl.map(p => ({ ...p, sc: 0 })); Object.assign(G, { ph: 'lobby', rd: 0, used: [], cur: null, sub: '', lock: [], buzz: null, order: [], rev: false, pick: null, last: null, hist: [], pl: keep }); return commit(); }
+  if (a === 'again') { const keep = G.pl.map(p => ({ ...p, sc: 0 })); Object.assign(G, { ph: 'lobby', rd: 0, deck: null, used: [], cur: null, sub: '', lock: [], buzz: null, order: [], rev: false, pick: null, last: null, hist: [], pl: keep }); return commit(); }
   if (a === 'new') { if (Date.now() - sureNew > 4000) { sureNew = Date.now(); b.textContent = 'Точно? Счёт пропадёт. Нажмите ещё раз'; return; } store.del(KEY); return location.reload(); }
   A[a]?.();
 }
